@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia'
 import axios from 'axios'
+import { API_URL } from '../services/api'
 
 export const useAuthStore = defineStore('auth', {
   state: () => ({
@@ -17,7 +18,7 @@ export const useAuthStore = defineStore('auth', {
       this.loading = true;
       this.error = null;
       try {
-        const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+        const apiUrl = API_URL;
         const res = await axios.post(`${apiUrl}/api/auth/login`, { email, password });
         this.token = res.data.token;
         this.user = res.data.user;
@@ -34,7 +35,7 @@ export const useAuthStore = defineStore('auth', {
       this.loading = true;
       this.error = null;
       try {
-        const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+        const apiUrl = API_URL;
         const res = await axios.get(`${apiUrl}/api/auth/me`, {
           headers: { Authorization: `Bearer ${this.token}` }
         });
@@ -64,7 +65,7 @@ export const useAuthStore = defineStore('auth', {
       this.loading = true;
       this.error = null;
       try {
-        const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+        const apiUrl = API_URL;
         const res = await axios.put(`${apiUrl}/api/auth/updateprofile`, profileData, {
           headers: { Authorization: `Bearer ${this.token}` }
         });
@@ -84,7 +85,7 @@ export const useAuthStore = defineStore('auth', {
       this.loading = true;
       this.error = null;
       try {
-        const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+        const apiUrl = API_URL;
         const res = await axios.put(`${apiUrl}/api/auth/uploadphoto`, formData, {
           headers: { 
             Authorization: `Bearer ${this.token}`,

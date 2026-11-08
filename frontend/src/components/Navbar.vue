@@ -204,7 +204,7 @@ const fetchNotifications = async () => {
   }
   loadingNotifications.value = true;
   try {
-    const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
     const res = await axios.get(`${apiUrl}/api/notifications`, {
       headers: { Authorization: `Bearer ${authStore.token}` }
     });
@@ -239,7 +239,7 @@ const toggleNotifModal = async () => {
 const markAllAsRead = async () => {
   notifications.value.forEach(n => n.read = true);
   try {
-    const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
     await axios.put(`${apiUrl}/api/notifications/read-all`, {}, {
       headers: { Authorization: `Bearer ${authStore.token}` }
     });
@@ -252,7 +252,7 @@ const markAllAsRead = async () => {
 const markAsReadAndNavigate = async (notif) => {
   notif.read = true;
   try {
-    const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
     await axios.put(`${apiUrl}/api/notifications/${notif.id}/read`, {}, {
       headers: { Authorization: `Bearer ${authStore.token}` }
     });

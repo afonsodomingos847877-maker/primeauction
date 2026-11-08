@@ -118,7 +118,7 @@ const messagesContainer = ref(null);
 
 let socket = null;
 
-const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
 
 const fetchConversations = async () => {
   try {

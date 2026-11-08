@@ -284,7 +284,7 @@ const uploadFiles = async (files) => {
   }
 
   try {
-    const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
     const res = await axios.post(`${apiUrl}/api/proposals/upload-images`, formData, {
       headers: {
         'Content-Type': 'multipart/form-data',
@@ -316,7 +316,7 @@ const submitProposal = async () => {
 
   submitting.value = true;
   try {
-    const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
     const res = await axios.post(`${apiUrl}/api/proposals`, form.value, {
       headers: {
         Authorization: `Bearer ${authStore.token}`

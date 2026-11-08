@@ -316,7 +316,7 @@ let vehicleFilterTimeout = null;
 
 const fetchCategories = async () => {
   try {
-    const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
     const res = await axios.get(`${apiUrl}/api/categories`);
     categories.value = res.data.data;
   } catch (err) {
@@ -327,7 +327,7 @@ const fetchCategories = async () => {
 const fetchAuctions = async () => {
   loading.value = true;
   try {
-    const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
     const searchVal = route.query.search || '';
     const statusVal = route.query.status || '';
     const categoryVal = route.query.category || '';

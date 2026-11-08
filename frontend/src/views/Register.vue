@@ -152,7 +152,7 @@ const passwordStrength = computed(() => {
 const handleRegister = async () => {
   loading.value = true;
   try {
-    const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
     const res = await axios.post(`${apiUrl}/api/auth/register`, {
       name: name.value,
       email: email.value,

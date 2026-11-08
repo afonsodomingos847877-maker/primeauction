@@ -220,7 +220,7 @@ const loading = ref(true);
 const overview = ref(null);
 const selectedPeriod = ref('month');
 
-const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
 
 const fetchAnalytics = async () => {
   loading.value = true;

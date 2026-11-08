@@ -153,7 +153,8 @@ const callVodacomMpesaApi = async ({ phoneNumber, amount, reference }) => {
   const publicKey = process.env.MPESA_PUBLIC_KEY;
   const c2bUrl = process.env.MPESA_C2B_URL || 'https://api.sandbox.vm.co.mz:18352/ipg/v1x/c2bPayment/singleStage/';
   const shortcode = process.env.MPESA_SERVICE_PROVIDER_CODE || '171717';
-  const callbackUrl = process.env.MPESA_CALLBACK_URL || 'https://primeauction.onrender.com/api/payments/mpesa/callback';
+  const defaultHost = process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'https://primeauction.vercel.app';
+  const callbackUrl = process.env.MPESA_CALLBACK_URL || `${defaultHost}/api/payments/mpesa/callback`;
   const formattedMSISDN = '258' + phoneNumber.replace(/\D/g, '').slice(-9);
 
   const bearerToken = getMpesaBearerToken(apiKey, publicKey);

@@ -269,7 +269,7 @@ exports.forgotPassword = async (req, res) => {
     await user.save();
 
     // Try to send email via nodemailer (if configured)
-    const frontendUrl = process.env.FRONTEND_URL || 'https://primeauction.vercel.app';
+    const frontendUrl = process.env.FRONTEND_URL || (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'https://primeauction.vercel.app');
     const resetUrl = `${frontendUrl}/reset-password?token=${resetToken}&email=${encodeURIComponent(email)}`;
 
     try {
