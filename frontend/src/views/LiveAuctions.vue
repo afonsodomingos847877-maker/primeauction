@@ -235,8 +235,10 @@ const goToAuction = (id) => {
 const fetchAuctions = async () => {
   try {
     loading.value = true
-    const response = await axios.get('http://localhost:5000/api/auctions')
-    const allAuctions = response.data.filter(a => a.status === 'upcoming' || a.status === 'active')
+    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '')
+    const response = await axios.get(`${apiUrl}/api/auctions`)
+    const list = Array.isArray(response.data) ? response.data : (response.data?.data || [])
+    const allAuctions = list.filter(a => a.status === 'upcoming' || a.status === 'active')
     
     auctions.value = allAuctions
     
