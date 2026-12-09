@@ -1273,6 +1273,7 @@
 </template>
 
 <script setup>
+import { API_URL } from '../services/api';
 import { ref, onMounted, computed, watch } from 'vue';
 import { useAuthStore } from '../stores/authStore';
 import { useRouter } from 'vue-router';
@@ -1375,7 +1376,7 @@ const getWithdrawalStatusLabel = (status) => {
 const fetchWalletSummary = async () => {
   if (!authStore.isAuthenticated) return;
   try {
-    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
+    const apiUrl = API_URL;
     const res = await axios.get(`${apiUrl}/api/wallet/summary`, {
       headers: { Authorization: `Bearer ${authStore.token}` }
     });
@@ -1391,7 +1392,7 @@ const fetchWalletTransactions = async () => {
   if (!authStore.isAuthenticated) return;
   loadingWalletTransactions.value = true;
   try {
-    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
+    const apiUrl = API_URL;
     const res = await axios.get(`${apiUrl}/api/wallet/transactions`, {
       headers: { Authorization: `Bearer ${authStore.token}` }
     });
@@ -1409,7 +1410,7 @@ const fetchWithdrawals = async () => {
   if (!authStore.isAuthenticated) return;
   loadingWithdrawals.value = true;
   try {
-    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
+    const apiUrl = API_URL;
     const res = await axios.get(`${apiUrl}/api/wallet/withdrawals`, {
       headers: { Authorization: `Bearer ${authStore.token}` }
     });
@@ -1463,7 +1464,7 @@ const handleSubmitWithdrawal = async () => {
 
   submittingWithdraw.value = true;
   try {
-    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
+    const apiUrl = API_URL;
     const res = await axios.post(`${apiUrl}/api/wallet/withdraw`, withdrawForm.value, {
       headers: { Authorization: `Bearer ${authStore.token}` }
     });
@@ -1491,7 +1492,7 @@ const handleCancelWithdrawal = async (id) => {
     return;
   }
   try {
-    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
+    const apiUrl = API_URL;
     const res = await axios.put(`${apiUrl}/api/wallet/withdrawals/${id}/cancel`, {}, {
       headers: { Authorization: `Bearer ${authStore.token}` }
     });
@@ -1540,7 +1541,7 @@ const fetchMyReviews = async () => {
   if (!authStore.user) return;
   loadingReviews.value = true;
   try {
-    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
+    const apiUrl = API_URL;
     const userId = authStore.user._id || authStore.user.id;
     const res = await axios.get(`${apiUrl}/api/reviews/user/${userId}`);
     userReviews.value = res.data.data;
@@ -1570,7 +1571,7 @@ const changeTab = (tab) => {
 const fetchMyPayments = async () => {
   loadingPayments.value = true;
   try {
-    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
+    const apiUrl = API_URL;
     const res = await axios.get(`${apiUrl}/api/payments/my-payments`, {
       headers: { Authorization: `Bearer ${authStore.token}` }
     });
@@ -1586,7 +1587,7 @@ const fetchMyPayments = async () => {
 const fetchWatchlist = async () => {
   loadingWatchlist.value = true;
   try {
-    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
+    const apiUrl = API_URL;
     const res = await axios.get(`${apiUrl}/api/users/watchlist`, {
       headers: { Authorization: `Bearer ${authStore.token}` }
     });
@@ -1601,7 +1602,7 @@ const fetchWatchlist = async () => {
 
 const removeFromWatchlist = async (auctionId) => {
   try {
-    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
+    const apiUrl = API_URL;
     const res = await axios.post(`${apiUrl}/api/users/watchlist/${auctionId}`, {}, {
       headers: { Authorization: `Bearer ${authStore.token}` }
     });
@@ -1618,7 +1619,7 @@ const removeFromWatchlist = async (auctionId) => {
 const fetchMyProposals = async () => {
   loadingProposals.value = true;
   try {
-    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
+    const apiUrl = API_URL;
     const res = await axios.get(`${apiUrl}/api/proposals/myproposals`, {
       headers: { Authorization: `Bearer ${authStore.token}` }
     });
@@ -1680,7 +1681,7 @@ const totalBid = computed(() => {
 
 const fetchMyBids = async () => {
   try {
-    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
+    const apiUrl = API_URL;
     const res = await axios.get(`${apiUrl}/api/bids/mybids`, {
       headers: { Authorization: `Bearer ${authStore.token}` }
     });

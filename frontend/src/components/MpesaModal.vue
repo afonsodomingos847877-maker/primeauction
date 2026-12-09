@@ -517,6 +517,7 @@
 </template>
 
 <script setup>
+import { API_URL } from '../services/api';
 import { ref, watch, nextTick, onUnmounted } from 'vue';
 import axios from 'axios';
 import { io } from 'socket.io-client';
@@ -576,7 +577,7 @@ const stopStatusChecking = () => {
 
 const fetchReceiptData = async (paymentId) => {
   try {
-    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
+    const apiUrl = API_URL;
     const res = await axios.get(`${apiUrl}/api/payments/receipt/${paymentId}`, {
       headers: { Authorization: `Bearer ${authStore.token}` }
     });
@@ -608,7 +609,7 @@ const startStatusChecking = () => {
   
   // 1. Socket.io real-time listener
   try {
-    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
+    const apiUrl = API_URL;
     socket = io(apiUrl);
     const userId = authStore.user?.id || authStore.user?._id;
     if (userId) {
@@ -637,7 +638,7 @@ const startStatusChecking = () => {
       return;
     }
     try {
-      const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
+      const apiUrl = API_URL;
       const res = await axios.get(`${apiUrl}/api/payments/${paymentData.value.paymentId}/status`, {
         headers: { Authorization: `Bearer ${authStore.token}` }
       });
@@ -737,7 +738,7 @@ const formatDate = (dateStr) => {
 const fetchPaymentConfig = async () => {
   if (!authStore.isAuthenticated) return;
   try {
-    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
+    const apiUrl = API_URL;
     const res = await axios.get(`${apiUrl}/api/payments/config`, {
       headers: { Authorization: `Bearer ${authStore.token}` }
     });
@@ -755,7 +756,7 @@ const lookupCustomerName = async () => {
   checkingCustomerName.value = true;
   maskedCustomerName.value = '';
   try {
-    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
+    const apiUrl = API_URL;
     const res = await axios.post(`${apiUrl}/api/payments/mpesa/customer-name`, {
       phoneNumber: cleaned
     }, {
@@ -775,7 +776,7 @@ const checkPaymentStatusOnce = async () => {
   if (!paymentData.value?.paymentId) return;
   loading.value = true;
   try {
-    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
+    const apiUrl = API_URL;
     const res = await axios.get(`${apiUrl}/api/payments/${paymentData.value.paymentId}/status`, {
       headers: { Authorization: `Bearer ${authStore.token}` }
     });
@@ -816,7 +817,7 @@ const checkPaymentStatusOnce = async () => {
 const fetchWalletSummary = async () => {
   if (!authStore.isAuthenticated) return;
   try {
-    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
+    const apiUrl = API_URL;
     const res = await axios.get(`${apiUrl}/api/wallet/summary`, {
       headers: { Authorization: `Bearer ${authStore.token}` }
     });
@@ -835,7 +836,7 @@ const fetchWalletSummary = async () => {
 const handlePayWithWallet = async () => {
   loading.value = true;
   try {
-    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
+    const apiUrl = API_URL;
     const res = await axios.post(`${apiUrl}/api/wallet/pay-fee`, {
       auctionId: props.auctionId
     }, {
@@ -889,7 +890,7 @@ const handleInitiatePayment = async () => {
 
   loading.value = true;
   try {
-    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
+    const apiUrl = API_URL;
     const res = await axios.post(`${apiUrl}/api/payments/mpesa/initiate`, {
       auctionId: props.auctionId,
       amount: customAmount.value,
@@ -920,7 +921,7 @@ const handleSimulatedSuccess = async () => {
   if (!paymentData.value?.paymentId) return;
   loading.value = true;
   try {
-    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
+    const apiUrl = API_URL;
     
     // Check if status in DB is already completed from Vodacom Callback
     const checkRes = await axios.get(`${apiUrl}/api/payments/receipt/${paymentData.value.paymentId}`, {

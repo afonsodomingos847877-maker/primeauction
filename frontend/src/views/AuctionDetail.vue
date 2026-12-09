@@ -1163,6 +1163,7 @@
 </template>
 
 <script setup>
+import { API_URL } from '../services/api';
 import { ref, onMounted, onUnmounted, computed, nextTick } from 'vue';
 import { useRoute } from 'vue-router';
 import axios from 'axios';
@@ -1203,7 +1204,7 @@ const relatedAuctions = ref([]);
 
 const fetchRelatedAuctions = async () => {
   try {
-    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
+    const apiUrl = API_URL;
     const res = await axios.get(`${apiUrl}/api/auctions`, {
       params: { limit: 5, exclude: auction.value?._id }
     });
@@ -1250,7 +1251,7 @@ const counterpartyRole = computed(() => {
 const fetchExistingReview = async () => {
   if (!canReview.value || !auction.value) return;
   try {
-    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
+    const apiUrl = API_URL;
     const res = await axios.get(`${apiUrl}/api/reviews/auction/${auction.value._id}`, {
       headers: { Authorization: `Bearer ${authStore.token}` }
     });
@@ -1267,7 +1268,7 @@ const submitReview = async () => {
   }
   submittingReview.value = true;
   try {
-    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
+    const apiUrl = API_URL;
     const res = await axios.post(`${apiUrl}/api/reviews`, {
       auctionId: auction.value._id,
       rating: reviewRating.value,
@@ -1472,7 +1473,7 @@ const userWatchlist = ref([]);
 const fetchUserWatchlist = async () => {
   if (!authStore.isAuthenticated) return;
   try {
-    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
+    const apiUrl = API_URL;
     const res = await axios.get(`${apiUrl}/api/users/watchlist`, {
       headers: { Authorization: `Bearer ${authStore.token}` }
     });
@@ -1490,7 +1491,7 @@ const isLiked = computed(() => {
 const toggleWatchlist = async () => {
   if (!auction.value) return;
   try {
-    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
+    const apiUrl = API_URL;
     const res = await axios.post(`${apiUrl}/api/users/watchlist/${auction.value._id}`, {}, {
       headers: { Authorization: `Bearer ${authStore.token}` }
     });
@@ -1835,7 +1836,7 @@ const setBidIncrement = (increment) => {
 
 const fetchAuctionData = async () => {
   try {
-    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
+    const apiUrl = API_URL;
     const headers = authStore.token ? { Authorization: `Bearer ${authStore.token}` } : {};
     const [auctionRes, bidsRes] = await Promise.all([
       axios.get(`${apiUrl}/api/auctions/${route.params.id}`, { headers }),
@@ -1963,7 +1964,7 @@ const placeBid = async () => {
 
 const executePlaceBid = async () => {
   try {
-    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
+    const apiUrl = API_URL;
     const bidVal = bidAmount.value;
     const res = await axios.post(
       `${apiUrl}/api/bids/${route.params.id}`,
@@ -2004,7 +2005,7 @@ const submittingComment = ref(false);
 
 const fetchComments = async () => {
   try {
-    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
+    const apiUrl = API_URL;
     const res = await axios.get(`${apiUrl}/api/comments/${route.params.id}`);
     comments.value = res.data.data;
   } catch (err) {
@@ -2016,7 +2017,7 @@ const submitComment = async () => {
   if (!newCommentText.value.trim()) return;
   submittingComment.value = true;
   try {
-    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
+    const apiUrl = API_URL;
     const res = await axios.post(
       `${apiUrl}/api/comments/${route.params.id}`,
       { text: newCommentText.value.trim() },
@@ -2036,7 +2037,7 @@ const submitComment = async () => {
 const handleDeleteComment = async (commentId) => {
   if (!confirm('Tem a certeza que deseja eliminar este comentário?')) return;
   try {
-    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
+    const apiUrl = API_URL;
     await axios.delete(`${apiUrl}/api/comments/item/${commentId}`, {
       headers: { Authorization: `Bearer ${authStore.token}` }
     });
@@ -2052,7 +2053,7 @@ const handleToggleCommentLike = async (comment) => {
     return;
   }
   try {
-    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
+    const apiUrl = API_URL;
     const res = await axios.post(
       `${apiUrl}/api/comments/item/${comment._id}/like`,
       {},
@@ -2116,7 +2117,7 @@ onMounted(() => {
     now.value = new Date();
   }, 1000);
 
-  const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
+  const apiUrl = API_URL;
   socket = io(apiUrl);
   socket.emit('join_auction', route.params.id);
 

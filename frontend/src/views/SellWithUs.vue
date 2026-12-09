@@ -215,6 +215,7 @@
 </template>
 
 <script setup>
+import { API_URL } from '../services/api';
 import { ref, onMounted, computed } from 'vue';
 import axios from 'axios';
 import { useAuthStore } from '../stores/authStore';
@@ -284,7 +285,7 @@ const uploadFiles = async (files) => {
   }
 
   try {
-    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
+    const apiUrl = API_URL;
     const res = await axios.post(`${apiUrl}/api/proposals/upload-images`, formData, {
       headers: {
         'Content-Type': 'multipart/form-data',
@@ -316,7 +317,7 @@ const submitProposal = async () => {
 
   submitting.value = true;
   try {
-    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
+    const apiUrl = API_URL;
     const res = await axios.post(`${apiUrl}/api/proposals`, form.value, {
       headers: {
         Authorization: `Bearer ${authStore.token}`

@@ -145,6 +145,7 @@
 </template>
 
 <script setup>
+import { API_URL } from '../services/api';
 import { ref, onMounted, nextTick, watch } from 'vue';
 import axios from 'axios';
 
@@ -173,7 +174,7 @@ const ticketForm = ref({
 const sendingForm = ref(false);
 const formSubmitted = ref(false);
 
-const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
+const apiUrl = API_URL;
 
 const toggleChat = () => {
   isOpen.value = !isOpen.value;

@@ -126,6 +126,7 @@
 </template>
 
 <script setup>
+import { API_URL } from '../services/api';
 import { ref, computed, onMounted } from 'vue';
 import { useAuthStore } from '../stores/authStore';
 import { useRouter } from 'vue-router';
@@ -152,7 +153,7 @@ const passwordStrength = computed(() => {
 const handleRegister = async () => {
   loading.value = true;
   try {
-    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
+    const apiUrl = API_URL;
     const res = await axios.post(`${apiUrl}/api/auth/register`, {
       name: name.value,
       email: email.value,
@@ -171,7 +172,7 @@ const handleRegister = async () => {
 };
 
 const handleGoogleLogin = () => {
-  const backendUrl = import.meta.env.VITE_BACKEND_URL || import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
+  const backendUrl = import.meta.env.VITE_BACKEND_URL || API_URL;
   window.location.href = `${backendUrl}/api/auth/google`;
 };
 

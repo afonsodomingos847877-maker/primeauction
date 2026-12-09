@@ -286,6 +286,7 @@
 </template>
 
 <script setup>
+import { API_URL } from '../services/api';
 import { ref, onMounted, onUnmounted, watch, computed } from 'vue';
 import axios from 'axios';
 import { useRouter, useRoute } from 'vue-router';
@@ -316,7 +317,7 @@ let vehicleFilterTimeout = null;
 
 const fetchCategories = async () => {
   try {
-    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
+    const apiUrl = API_URL;
     const res = await axios.get(`${apiUrl}/api/categories`);
     categories.value = res.data.data;
   } catch (err) {
@@ -327,7 +328,7 @@ const fetchCategories = async () => {
 const fetchAuctions = async () => {
   loading.value = true;
   try {
-    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
+    const apiUrl = API_URL;
     const searchVal = route.query.search || '';
     const statusVal = route.query.status || '';
     const categoryVal = route.query.category || '';

@@ -126,6 +126,7 @@
 </template>
 
 <script setup>
+import { API_URL } from '../services/api';
 import { ref, computed, onMounted } from 'vue';
 import axios from 'axios';
 import { useRouter } from 'vue-router';
@@ -153,7 +154,7 @@ const monthLabel = computed(() => {
 const fetchAuctions = async () => {
   loading.value = true;
   try {
-    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
+    const apiUrl = API_URL;
     
     // Pass authentication token so backend can determine if user is admin
     const headers = {};

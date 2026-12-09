@@ -100,6 +100,7 @@
 </template>
 
 <script setup>
+import { API_URL } from '../services/api';
 import { ref, onMounted, onUnmounted, nextTick, watch } from 'vue';
 import { useAuthStore } from '../stores/authStore';
 import { useToastStore } from '../stores/toastStore';
@@ -118,7 +119,7 @@ const messagesContainer = ref(null);
 
 let socket = null;
 
-const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
+const apiUrl = API_URL;
 
 const fetchConversations = async () => {
   try {

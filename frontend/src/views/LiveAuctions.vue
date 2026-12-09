@@ -158,6 +158,7 @@
 </template>
 
 <script setup>
+import { API_URL } from '../services/api';
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import axios from 'axios'
 import { useRouter } from 'vue-router'
@@ -235,7 +236,7 @@ const goToAuction = (id) => {
 const fetchAuctions = async () => {
   try {
     loading.value = true
-    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '')
+    const apiUrl = API_URL
     const response = await axios.get(`${apiUrl}/api/auctions`)
     const list = Array.isArray(response.data) ? response.data : (response.data?.data || [])
     const allAuctions = list.filter(a => a.status === 'upcoming' || a.status === 'active')

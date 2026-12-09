@@ -2315,6 +2315,7 @@
 </template>
 
 <script setup>
+import { API_URL } from '../services/api';
 import { ref, onMounted, onUnmounted, computed } from 'vue';
 import axios from 'axios';
 import { useAuthStore } from '../stores/authStore';
@@ -2658,7 +2659,7 @@ const setCoverImage = (url) => {
   form.value.imageUrl = url;
 };
 
-const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
+const apiUrl = API_URL;
 
 // showAlert defined above
 
@@ -3916,7 +3917,7 @@ const handleCreate = async () => {
 
 const activateAuctionImmediately = async (id) => {
   try {
-    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
+    const apiUrl = API_URL;
     await axios.put(`${apiUrl}/api/auctions/${id}/activate`, {}, {
       headers: { Authorization: `Bearer ${authStore.token}` }
     });

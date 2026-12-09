@@ -808,6 +808,7 @@
 </template>
 
 <script setup>
+import { API_URL } from '../services/api';
 import { ref, onMounted, onUnmounted, computed, nextTick } from 'vue';
 import axios from 'axios';
 import { useRouter } from 'vue-router';
@@ -971,7 +972,7 @@ const handleNewsletterSubscribe = async () => {
   if (!newsletterEmail.value.trim()) return;
   subscribingNewsletter.value = true;
   try {
-    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
+    const apiUrl = API_URL;
     const res = await axios.post(`${apiUrl}/api/newsletter/subscribe`, {
       email: newsletterEmail.value.trim()
     });
@@ -1290,7 +1291,7 @@ const userWatchlist = ref([]);
 const fetchWatchlist = async () => {
   if (!authStore.isAuthenticated) return;
   try {
-    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
+    const apiUrl = API_URL;
     const res = await axios.get(`${apiUrl}/api/users/watchlist`, {
       headers: { Authorization: `Bearer ${authStore.token}` }
     });
@@ -1326,7 +1327,7 @@ const toggleLike = async (id) => {
   }
   
   try {
-    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
+    const apiUrl = API_URL;
     const res = await axios.post(`${apiUrl}/api/users/watchlist/${id}`, {}, {
       headers: { Authorization: `Bearer ${authStore.token}` }
     });
@@ -1360,7 +1361,7 @@ const upcomingAuctions = ref([]);
 // Fetch Active Auctions
 const fetchActiveAuctions = async () => {
   try {
-    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
+    const apiUrl = API_URL;
     const headers = {};
     if (authStore.token) {
       headers['Authorization'] = `Bearer ${authStore.token}`;
@@ -1409,7 +1410,7 @@ const fetchActiveAuctions = async () => {
 // Fetch Upcoming Auctions
 const fetchUpcomingAuctions = async () => {
   try {
-    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
+    const apiUrl = API_URL;
     const headers = {};
     if (authStore.token) {
       headers['Authorization'] = `Bearer ${authStore.token}`;
@@ -1435,7 +1436,7 @@ const fetchUpcomingAuctions = async () => {
 // Fetch partners from backend
 const fetchPartners = async () => {
   try {
-    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
+    const apiUrl = API_URL;
     const res = await axios.get(`${apiUrl}/api/partners`);
     partners.value = res.data;
   } catch (err) {
@@ -1447,7 +1448,7 @@ const fetchPartners = async () => {
 // Fetch hero banners from settings API
 const fetchHeroBanners = async () => {
   try {
-    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
+    const apiUrl = API_URL;
     // 1. Check homepage settings (configured via Admin Dashboard)
     const homeRes = await axios.get(`${apiUrl}/api/settings/homepage`).catch(() => null);
     if (homeRes?.data?.success && homeRes.data.data) {

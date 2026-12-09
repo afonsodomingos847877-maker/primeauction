@@ -102,6 +102,7 @@
 </template>
 
 <script setup>
+import { API_URL } from '../services/api';
 import { ref, onMounted } from 'vue';
 import { useAuthStore } from '../stores/authStore';
 import { useRouter } from 'vue-router';
@@ -125,7 +126,7 @@ const handleLogin = async () => {
 };
 
 const handleGoogleLogin = () => {
-  const backendUrl = import.meta.env.VITE_BACKEND_URL || import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
+  const backendUrl = import.meta.env.VITE_BACKEND_URL || API_URL;
   window.location.href = `${backendUrl}/api/auth/google`;
 };
 
