@@ -47,7 +47,8 @@ if (process.env.NODE_ENV === 'development') {
   app.use(morgan('dev'));
 }
 
-// Make io accessible to our router
+// Make io accessible via both req.io and req.app.get('io')
+app.set('io', io);
 app.use((req, res, next) => {
   req.io = io;
   next();

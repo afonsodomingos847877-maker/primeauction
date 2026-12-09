@@ -21,7 +21,8 @@ const walletTransactionSchema = new mongoose.Schema({
       'fee_retention_winner',   // Caução retida/creditada para liquidação do vencedor
       'fee_deduction',          // Pagamento de taxa de leilão debitado do saldo da carteira
       'withdrawal',             // Levantamento de fundos da carteira
-      'manual_adjustment'       // Ajuste administrativo
+      'manual_adjustment',      // Ajuste administrativo
+      'payment_reversal'        // Reversão M-Pesa de pagamento anteriormente concluído
     ],
     required: true
   },

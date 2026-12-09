@@ -1045,11 +1045,12 @@
                   <th>Valor Pago</th>
                   <th>Estado</th>
                   <th>Data</th>
+                  <th>Acções</th>
                 </tr>
               </thead>
               <tbody>
                 <tr v-if="mpesaPayments.length === 0">
-                  <td colspan="9" class="empty-row">Nenhum pagamento M-Pesa registado até ao momento.</td>
+                  <td colspan="10" class="empty-row">Nenhum pagamento M-Pesa registado até ao momento.</td>
                 </tr>
                 <tr v-for="pay in mpesaPayments" :key="pay._id">
                   <td>
@@ -1063,19 +1064,46 @@
                   </td>
                   <td>
                     <span class="badge" style="background: rgba(16, 185, 129, 0.15); color: #059669; font-weight: 700; font-size: 0.75rem; border-radius: 6px;">
-                      🎫 Taxa de Participação
+                      {{ pay.type === 'auction_settlement' ? '🏆 Liquidação' : '🎫 Taxa de Participação' }}
                     </span>
                   </td>
-                  <td><code style="color: #e60000; font-weight: 700; background: #fff1f2; padding: 0.2rem 0.4rem; border-radius: 4px;">{{ pay.mpesaTransactionId }}</code></td>
-                  <td>{{ pay.reference }}</td>
+                  <td>
+                    <code style="color: #e60000; font-weight: 700; background: #fff1f2; padding: 0.2rem 0.4rem; border-radius: 4px;">
+                      {{ pay.mpesaTransactionId || pay.providerTransactionId || 'Aguardando' }}
+                    </code>
+                  </td>
+                  <td>{{ pay.thirdPartyReference || pay.reference }}</td>
                   <td>{{ pay.phoneNumber }}</td>
                   <td class="price-cell" style="color: #16a34a; font-weight: 700;">{{ formatCurrency(pay.amount) }}</td>
                   <td>
-                    <span :class="['badge', pay.status === 'completed' ? 'badge-active' : 'badge-upcoming']">
-                      {{ pay.status === 'completed' ? 'COMPLETADO ✓' : 'PENDENTE' }}
+                    <span :class="['badge', pay.status === 'completed' ? 'badge-active' : ['failed', 'cancelled', 'expired'].includes(pay.status) ? 'badge-ended' : 'badge-upcoming']">
+                      {{ pay.internalState || (pay.status === 'completed' ? 'COMPLETADO ✓' : pay.status.toUpperCase()) }}
                     </span>
                   </td>
                   <td>{{ new Date(pay.createdAt).toLocaleString('pt-MZ') }}</td>
+                  <td>
+                    <div class="action-btns" style="display: flex; gap: 4px; flex-wrap: wrap;">
+                      <button
+                        v-if="pay.provider === 'mpesa_open_api_v2' && ['pending'].includes(pay.status)"
+                        @click="handleCheckPaymentStatus(pay._id)"
+                        class="btn btn-sm btn-secondary"
+                        style="padding: 0.2rem 0.45rem; font-size: 0.72rem;"
+                        title="Consultar estado na M-Pesa Open API"
+                      >
+                        🔄 Estado
+                      </button>
+                      <button
+                        v-if="pay.provider === 'mpesa_open_api_v2' && ['completed', 'partially_reversed'].includes(pay.status)"
+                        @click="handleReversePayment(pay)"
+                        class="btn btn-sm btn-danger"
+                        style="padding: 0.2rem 0.45rem; font-size: 0.72rem;"
+                        title="Solicitar reversão M-Pesa"
+                      >
+                        ↩ Reverter
+                      </button>
+                      <span v-if="pay.provider !== 'mpesa_open_api_v2'" style="font-size: 0.72rem; color: var(--text-light);">Sandbox</span>
+                    </div>
+                  </td>
                 </tr>
               </tbody>
             </table>
@@ -2820,6 +2848,49 @@ const fetchAdminFinancials = async () => {
     }
   } catch (err) {
     console.error('Error fetching admin financials:', err);
+  }
+};
+
+const handleCheckPaymentStatus = async (paymentId) => {
+  try {
+    const res = await axios.get(`${apiUrl}/api/payments/${paymentId}/status`, {
+      headers: { Authorization: `Bearer ${authStore.token}` }
+    });
+    if (res.data?.success) {
+      showAlert(`Estado atualizado: ${res.data.data.internalState || res.data.data.status}`);
+      await fetchData();
+    }
+  } catch (err) {
+    showAlert('Erro ao consultar estado: ' + (err.response?.data?.error || err.message), 'error');
+  }
+};
+
+const handleReversePayment = async (pay) => {
+  const remaining = Number((pay.amount - (pay.reversedAmount || 0)).toFixed(2));
+  const reason = prompt(`Motivo da reversão M-Pesa (valor máximo reversível: ${remaining} MZN):`);
+  if (!reason || reason.trim().length < 5) return;
+
+  const amountInput = prompt(`Montante a reverter em MZN (deixe ${remaining} para reversão total):`, String(remaining));
+  if (amountInput === null) return;
+  const parsedAmount = Number(amountInput);
+  if (!parsedAmount || parsedAmount <= 0 || parsedAmount > remaining) {
+    showAlert('Montante inválido para reversão.', 'error');
+    return;
+  }
+
+  try {
+    const res = await axios.post(`${apiUrl}/api/payments/${pay._id}/reverse`, {
+      reason: reason.trim(),
+      amount: parsedAmount
+    }, {
+      headers: { Authorization: `Bearer ${authStore.token}` }
+    });
+    if (res.data?.success) {
+      showAlert(res.data.message || 'Pedido de reversão submetido!');
+      await fetchData();
+    }
+  } catch (err) {
+    showAlert('Erro ao reverter pagamento: ' + (err.response?.data?.error || err.message), 'error');
   }
 };
 

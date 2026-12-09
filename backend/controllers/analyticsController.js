@@ -59,7 +59,7 @@ exports.getOverview = async (req, res) => {
 
     // Direct platform revenue from completed participation fees
     const completedPayments = await Payment.aggregate([
-      { $match: { status: 'completed' } },
+      { $match: { status: { $in: ['completed', 'COMPLETED'] } } },
       { $group: { _id: null, totalFees: { $sum: '$amount' } } }
     ]);
     const totalFeeRevenue = completedPayments[0]?.totalFees || 0;

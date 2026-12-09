@@ -688,18 +688,36 @@
                   <td>
                     <strong class="prop-table-title">{{ pay.auction?.title || 'Leilão' }}</strong>
                   </td>
-                  <td><code style="color: #e60000; font-weight: 700; background: #fff1f2; padding: 0.25rem 0.5rem; border-radius: 4px;">{{ pay.mpesaTransactionId }}</code></td>
-                  <td>{{ pay.reference }}</td>
+                  <td><code style="color: #e60000; font-weight: 700; background: #fff1f2; padding: 0.25rem 0.5rem; border-radius: 4px;">{{ pay.mpesaTransactionId || pay.providerTransactionId || 'Aguardando' }}</code></td>
+                  <td>{{ pay.thirdPartyReference || pay.reference }}</td>
                   <td>{{ pay.phoneNumber }}</td>
                   <td><strong style="color: #16a34a;">{{ formatCurrency(pay.amount) }}</strong></td>
                   <td>
                     <span style="font-size: 0.75rem; color: #059669; font-weight: 700; background: #dcfce7; padding: 2px 6px; border-radius: 4px;">
-                      Garantia Reembolsável ✓
+                      {{ pay.type === 'auction_settlement' ? 'Liquidação de Lote' : 'Garantia Reembolsável ✓' }}
                     </span>
                   </td>
                   <td>
-                    <span class="status-badge" :style="{ background: pay.status === 'completed' ? '#dcfce7' : '#fef3c7', color: pay.status === 'completed' ? '#15803d' : '#b45309', padding: '0.25rem 0.6rem', borderRadius: '6px', fontWeight: '700', fontSize: '0.75rem' }">
-                      {{ pay.status === 'completed' ? 'COMPLETADO ✓' : 'PENDENTE' }}
+                    <span
+                      class="status-badge"
+                      :style="{
+                        background: pay.status === 'completed' ? '#dcfce7' : ['failed', 'cancelled', 'expired'].includes(pay.status) ? '#fee2e2' : ['reversed', 'partially_reversed'].includes(pay.status) ? '#e0e7ff' : '#fef3c7',
+                        color: pay.status === 'completed' ? '#15803d' : ['failed', 'cancelled', 'expired'].includes(pay.status) ? '#b91c1c' : ['reversed', 'partially_reversed'].includes(pay.status) ? '#3730a3' : '#b45309',
+                        padding: '0.25rem 0.6rem',
+                        borderRadius: '6px',
+                        fontWeight: '700',
+                        fontSize: '0.75rem'
+                      }"
+                    >
+                      {{
+                        pay.status === 'completed' ? 'COMPLETADO ✓' :
+                        pay.status === 'failed' ? 'FALHADO' :
+                        pay.status === 'cancelled' ? 'CANCELADO' :
+                        pay.status === 'expired' ? 'EXPIRADO' :
+                        pay.status === 'reversed' ? 'REVERTIDO' :
+                        pay.status === 'partially_reversed' ? 'REVERTIDO PARCIAL' :
+                        'PENDENTE'
+                      }}
                     </span>
                   </td>
                   <td>{{ new Date(pay.createdAt).toLocaleString('pt-MZ') }}</td>

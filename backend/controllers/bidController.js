@@ -85,7 +85,7 @@ exports.placeBid = async (req, res) => {
         const paymentRecord = await Payment.exists({
           user: req.user.id,
           auction: auctionId,
-          status: 'completed'
+          status: { $in: ['completed', 'COMPLETED'] }
         });
         hasPaid = Boolean(paymentRecord);
       }

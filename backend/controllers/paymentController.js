@@ -1,198 +1,83 @@
+const crypto = require('crypto');
 const Payment = require('../models/Payment');
+const PaymentReversal = require('../models/PaymentReversal');
+const PaymentLog = require('../models/PaymentLog');
 const Auction = require('../models/Auction');
 const Bid = require('../models/Bid');
-const User = require('../models/User');
-const WalletTransaction = require('../models/WalletTransaction');
-const Notification = require('../models/Notification');
-const axios = require('axios');
-const crypto = require('crypto');
+const {
+  getActiveProviderName,
+  getPaymentProvider,
+  isSimulationAllowed,
+  getPublicPaymentCapabilities
+} = require('../services/payments/paymentGateway');
+const {
+  PAYMENT_STATES,
+  transitionPaymentState,
+  resolveLegacyInternalState
+} = require('../services/payments/paymentStateMachine');
+const {
+  fulfillSuccessfulPayment,
+  applyReversalFinancialAdjustment,
+  reconcileSinglePayment,
+  reconcilePendingPayments
+} = require('../services/payments/paymentReconciliationService');
+const { recordPaymentLog } = require('../services/payments/paymentAuditLogger');
 
-// Helper to fulfill participation fee and optional initial bid upon successful payment
-const fulfillSuccessfulPayment = async (payment, io) => {
-  try {
-    const auction = await Auction.findById(payment.auction);
-    if (!auction) return;
+const PENDING_WINDOW_MS = 10 * 60 * 1000; // 10 minutes validity window for pending USSD push
 
-    const userId = payment.user?._id || payment.user;
-
-    // 1. Add user to auction participants if not already added
-    if (!auction.participants) auction.participants = [];
-    const alreadyParticipant = auction.participants.some(
-      p => p.user && p.user.toString() === userId.toString()
-    );
-
-    if (!alreadyParticipant) {
-      auction.participants.push({
-        user: userId,
-        payment: payment._id,
-        paidAt: payment.completedAt || new Date()
-      });
-      await auction.save();
-
-      // Update user wallet reserved balance atomically
-      const updatedUser = await User.findByIdAndUpdate(
-        userId,
-        { $inc: { 'wallet.reservedBalance': payment.amount } },
-        { new: true }
-      );
-
-      // Create WalletTransaction record for audit trail & receipts
-      await WalletTransaction.create({
-        user: userId,
-        auction: auction._id,
-        type: 'fee_reservation',
-        amount: payment.amount,
-        balanceAfter: {
-          available: updatedUser?.wallet?.availableBalance || 0,
-          reserved: updatedUser?.wallet?.reservedBalance || payment.amount
-        },
-        status: 'completed',
-        isRefundableFee: true,
-        description: `Garantia de participação reservada via ${payment.paymentMethod || 'M-Pesa'} para o leilão: ${auction.title}`,
-        reference: payment.reference || `REF-${Date.now()}`,
-        relatedPayment: payment._id,
-        mpesaTransactionId: payment.mpesaTransactionId,
-        metadata: {
-          phoneNumber: payment.phoneNumber,
-          paymentMethod: payment.paymentMethod,
-          auctionTitle: auction.title,
-          refundableNotice: 'Garantia reembolsável após encerramento do leilão conforme regras contratuais'
-        }
-      });
-
-      // Send in-app notification explaining refundable guarantee
-      await Notification.create({
-        user: userId,
-        title: 'Taxa de Inscrição Registada',
-        message: `Pagamento de ${payment.amount.toLocaleString('pt-MZ')} MZN confirmado como garantia reembolsável para o leilão "${auction.title}". O valor será libertado para a sua carteira após o encerramento.`,
-        type: 'payment',
-        link: `/auction/${auction._id}`
-      });
-    }
-
-    // 2. If an initial bid was proposed and auction is still active, register it!
-    if (payment.initialBidAmount && auction.status === 'active' && !auction.isEnded) {
-      if (payment.initialBidAmount > auction.currentPrice) {
-        const bid = await Bid.create({
-          auction: auction._id,
-          user: userId,
-          amount: payment.initialBidAmount
-        });
-
-        auction.currentPrice = payment.initialBidAmount;
-        await auction.save();
-        await bid.populate({ path: 'user', select: 'name profilePhoto' });
-
-        if (io) {
-          io.to(auction._id.toString()).emit('new_bid', {
-            auctionId: auction._id.toString(),
-            currentPrice: payment.initialBidAmount,
-            bid,
-            endTime: auction.endTime,
-            wasExtended: false,
-            extendedMinutes: 3
-          });
-        }
-      }
-    }
-
-    // 3. Emit real-time participation confirmed event to the user
-    if (io) {
-      io.to(`user_${userId}`).emit('participation_confirmed', {
-        auctionId: auction._id.toString(),
-        paymentId: payment._id,
-        amount: payment.amount,
-        status: 'completed'
-      });
-    }
-  } catch (err) {
-    console.error('Error fulfilling successful payment:', err);
-  }
+const generateUniqueThirdPartyRef = () => {
+  return `PA${crypto.randomBytes(6).toString('hex').toUpperCase()}`;
 };
 
-// Helper to generate unique M-Pesa Transaction ID (Vodacom Mozambique format)
-const generateMpesaTxId = () => {
+const generateUniqueTransactionRef = () => {
+  const ts = Date.now().toString(36).toUpperCase();
+  const rnd = crypto.randomBytes(3).toString('hex').toUpperCase();
+  return `TX${ts}${rnd}`;
+};
+
+const generateLegacySandboxTxId = () => {
   const dateStr = new Date().toISOString().slice(2, 10).replace(/-/g, '');
-  const randomChars = Math.random().toString(36).substring(2, 7).toUpperCase();
+  const randomChars = crypto.randomBytes(3).toString('hex').toUpperCase();
   return `MP${dateStr}.${randomChars}`;
 };
 
-// Helper to format phone number
 const formatMpesaPhone = (phone) => {
   if (!phone) return '';
-  let cleaned = phone.replace(/\D/g, '');
+  let cleaned = String(phone).replace(/\D/g, '');
   if (cleaned.startsWith('258')) {
     cleaned = cleaned.substring(3);
   }
   return cleaned;
 };
 
-// Encrypt API Key using RSA Public Key (Vodacom Mozambique Standard)
-const getMpesaBearerToken = (apiKey, publicKeyPem) => {
-  if (!publicKeyPem) return apiKey;
+const timingSafeEqualString = (a, b) => {
+  if (!a || !b) return false;
+  const bufA = Buffer.from(String(a));
+  const bufB = Buffer.from(String(b));
+  if (bufA.length !== bufB.length) return false;
+  return crypto.timingSafeEqual(bufA, bufB);
+};
+
+// @desc    Get non-secret payment gateway capabilities for UI
+// @route   GET /api/payments/config
+// @access  Private
+exports.getPaymentConfig = async (req, res) => {
   try {
-    const formattedKey = publicKeyPem.replace(/\\n/g, '\n');
-    const buffer = Buffer.from(apiKey, 'utf8');
-    const encrypted = crypto.publicEncrypt(
-      {
-        key: formattedKey,
-        padding: crypto.constants.RSA_PKCS1_PADDING
-      },
-      buffer
-    );
-    return encrypted.toString('base64');
+    res.status(200).json({
+      success: true,
+      data: getPublicPaymentCapabilities()
+    });
   } catch (err) {
-    console.error('RSA Token Encryption Notice:', err.message);
-    return apiKey;
+    res.status(500).json({ success: false, error: err.message });
   }
 };
 
-// Vodacom M-Pesa C2B API Integration Helper
-const callVodacomMpesaApi = async ({ phoneNumber, amount, reference }) => {
-  const apiKey = process.env.MPESA_API_KEY || 'k5pn7gsxqncpl4hz0200twavasp5b3tw';
-  const publicKey = process.env.MPESA_PUBLIC_KEY;
-  const c2bUrl = process.env.MPESA_C2B_URL || 'https://api.sandbox.vm.co.mz:18352/ipg/v1x/c2bPayment/singleStage/';
-  const shortcode = process.env.MPESA_SERVICE_PROVIDER_CODE || '171717';
-  const defaultHost = process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'https://primeauction.vercel.app';
-  const callbackUrl = process.env.MPESA_CALLBACK_URL || `${defaultHost}/api/payments/mpesa/callback`;
-  const formattedMSISDN = '258' + phoneNumber.replace(/\D/g, '').slice(-9);
-
-  const bearerToken = getMpesaBearerToken(apiKey, publicKey);
-
-  try {
-    const vodacomRes = await axios.post(
-      c2bUrl,
-      {
-        input_TransactionReference: reference.replace('-', ''),
-        input_CustomerMSISDN: formattedMSISDN,
-        input_Amount: String(amount),
-        input_ThirdPartyReference: reference.replace('-', ''),
-        input_ServiceProviderCode: shortcode,
-        input_ThirdPartyCallbackURL: callbackUrl
-      },
-      {
-        headers: {
-          'Content-Type': 'application/json',
-          'Origin': 'developer.mpesa.vm.co.mz',
-          'Authorization': `Bearer ${bearerToken}`
-        },
-        timeout: 8000
-      }
-    );
-    return vodacomRes.data;
-  } catch (err) {
-    console.log('Vodacom M-Pesa Sandbox API Response/Notice:', err.response?.data || err.message);
-    return err.response?.data || null;
-  }
-};
-
-// @desc    Initiate M-Pesa STK Push Payment (Sandbox)
+// @desc    Initiate M-Pesa C2B Payment
 // @route   POST /api/payments/mpesa/initiate
 // @access  Private
 exports.initiateMpesaPayment = async (req, res) => {
   try {
     const { auctionId, phoneNumber, initialBidAmount, type } = req.body;
-    let amount = req.body.amount;
 
     if (!auctionId || !phoneNumber) {
       return res.status(400).json({
@@ -209,11 +94,74 @@ exports.initiateMpesaPayment = async (req, res) => {
       });
     }
 
-    const paymentType = type || 'participation_fee';
-    if (!amount || amount <= 0) {
-      amount = auction.participationFee !== undefined && auction.participationFee !== null 
-        ? auction.participationFee 
+    const paymentType = type === 'auction_settlement' ? 'auction_settlement' : 'participation_fee';
+
+    // Server-side authoritative amount calculation (never trust client-supplied amount)
+    let authoritativeAmount = 0;
+    if (paymentType === 'participation_fee') {
+      if (auction.status === 'finished' || auction.isEnded) {
+        return res.status(400).json({
+          success: false,
+          error: 'Este leilão já se encontra encerrado.'
+        });
+      }
+
+      const alreadyParticipant = (auction.participants || []).some(
+        (p) => p.user && p.user.toString() === req.user.id.toString()
+      );
+      const alreadyPaid = await Payment.exists({
+        user: req.user.id,
+        auction: auction._id,
+        type: 'participation_fee',
+        status: { $in: ['completed', 'COMPLETED'] }
+      });
+
+      if (alreadyParticipant || alreadyPaid) {
+        return res.status(400).json({
+          success: false,
+          error: 'Já efectuou o pagamento da taxa de participação para este leilão.'
+        });
+      }
+
+      authoritativeAmount = auction.participationFee !== undefined && auction.participationFee !== null
+        ? Number(auction.participationFee)
         : 1000;
+
+      if (authoritativeAmount <= 0) {
+        return res.status(400).json({
+          success: false,
+          error: 'Este leilão possui participação gratuita e não requer pagamento M-Pesa.'
+        });
+      }
+    } else {
+      // auction_settlement: only winner of finished auction may settle
+      if (auction.status !== 'finished') {
+        return res.status(400).json({
+          success: false,
+          error: 'A liquidação final só está disponível após o encerramento do leilão.'
+        });
+      }
+      if (!auction.winner || auction.winner.toString() !== req.user.id.toString()) {
+        return res.status(403).json({
+          success: false,
+          error: 'Apenas o vencedor do leilão pode liquidar este lote.'
+        });
+      }
+
+      const highestBid = await Bid.findOne({ auction: auction._id }).sort('-amount');
+      const basePrice = highestBid ? highestBid.amount : auction.currentPrice;
+      const taxAmount = auction.applyTax && !auction.taxInclusive
+        ? basePrice * ((auction.taxRate || 0) / 100)
+        : 0;
+      const retainedDeposit = Number(auction.participationFee) || 0;
+      authoritativeAmount = Math.max(0, Number((basePrice + taxAmount - retainedDeposit).toFixed(2)));
+
+      if (authoritativeAmount <= 0) {
+        return res.status(400).json({
+          success: false,
+          error: 'Não existe saldo pendente a liquidar para este leilão.'
+        });
+      }
     }
 
     const cleanedPhone = formatMpesaPhone(phoneNumber);
@@ -224,42 +172,147 @@ exports.initiateMpesaPayment = async (req, res) => {
       });
     }
 
-    const mpesaTransactionId = generateMpesaTxId();
-    const reference = `PA-${auctionId.substring(auctionId.length - 6).toUpperCase()}`;
-
-    // Attempt real Vodacom M-Pesa Sandbox API dispatch
-    const apiResult = await callVodacomMpesaApi({
-      phoneNumber: cleanedPhone,
-      amount,
-      reference
-    });
-
-    const payment = await Payment.create({
+    // Prevent duplicate concurrent C2B pushes for the same user + auction + type
+    const activePending = await Payment.findOne({
       user: req.user.id,
       auction: auction._id,
-      amount: Number(amount),
-      phoneNumber: `+258 ${cleanedPhone.substring(0, 2)} ${cleanedPhone.substring(2, 5)} ${cleanedPhone.substring(5)}`,
-      mpesaTransactionId,
-      reference,
-      status: 'pending',
       type: paymentType,
-      initialBidAmount: initialBidAmount ? Number(initialBidAmount) : null
+      internalState: { $in: [PAYMENT_STATES.INITIATED, PAYMENT_STATES.PENDING, PAYMENT_STATES.PROCESSING] },
+      createdAt: { $gte: new Date(Date.now() - 2 * 60 * 1000) }
+    }).sort('-createdAt');
+
+    if (activePending) {
+      return res.status(200).json({
+        success: true,
+        reusedPending: true,
+        message: 'Já existe uma solicitação M-Pesa activa a aguardar confirmação no seu telemóvel.',
+        data: {
+          paymentId: activePending._id,
+          reference: activePending.thirdPartyReference || activePending.reference,
+          thirdPartyReference: activePending.thirdPartyReference || activePending.reference,
+          amount: activePending.amount,
+          phoneNumber: activePending.phoneNumber,
+          mpesaTransactionId: activePending.mpesaTransactionId || activePending.providerTransactionId,
+          status: activePending.status,
+          internalState: activePending.internalState,
+          provider: activePending.provider,
+          type: activePending.type,
+          initialBidAmount: activePending.initialBidAmount,
+          promptMessage: `Prime Auction: Confirmar pagamento de ${activePending.amount.toLocaleString('pt-MZ')} MZN para o leilão "${auction.title}"?`
+        }
+      });
+    }
+
+    const providerName = getActiveProviderName();
+    const provider = getPaymentProvider(providerName);
+    const environment = provider.getConfig ? provider.getConfig().environment : 'sandbox';
+    const thirdPartyReference = generateUniqueThirdPartyRef();
+    const transactionReference = generateUniqueTransactionRef();
+    const formattedMSISDN = `258${cleanedPhone}`;
+
+    // Create Payment record first in INITIATED state (never COMPLETED on initiation!)
+    const paymentDoc = await Payment.create({
+      user: req.user.id,
+      auction: auction._id,
+      amount: authoritativeAmount,
+      phoneNumber: `+258 ${cleanedPhone.substring(0, 2)} ${cleanedPhone.substring(2, 5)} ${cleanedPhone.substring(5)}`,
+      mpesaTransactionId: providerName === 'legacy_v1x_sandbox' ? generateLegacySandboxTxId() : undefined,
+      reference: thirdPartyReference,
+      thirdPartyReference,
+      transactionReference,
+      provider: providerName,
+      environment,
+      status: 'pending',
+      internalState: PAYMENT_STATES.INITIATED,
+      paymentMethod: 'M-Pesa (Vodacom)',
+      type: paymentType,
+      initialBidAmount: initialBidAmount ? Number(initialBidAmount) : null,
+      expiresAt: new Date(Date.now() + PENDING_WINDOW_MS),
+      statusHistory: [{
+        fromState: null,
+        toState: PAYMENT_STATES.INITIATED,
+        reason: 'Pagamento iniciado pelo utilizador',
+        source: 'initiate',
+        actor: req.user.id,
+        timestamp: new Date()
+      }]
     });
+
+    // Dispatch C2B payment request via selected provider
+    const c2bResult = await provider.initiateC2bPayment({
+      paymentId: paymentDoc._id,
+      transactionReference,
+      thirdPartyReference,
+      amount: authoritativeAmount,
+      customerMsisdn: formattedMSISDN
+    });
+
+    const nextState = c2bResult.outcome === 'FAILED'
+      ? PAYMENT_STATES.FAILED
+      : c2bResult.outcome === 'UNKNOWN'
+        ? PAYMENT_STATES.UNKNOWN
+        : PAYMENT_STATES.PENDING;
+
+    const extraSet = {
+      providerResponseCode: c2bResult.responseCode || null,
+      providerResponseDesc: c2bResult.responseDesc || null,
+      conversationId: c2bResult.conversationId || null,
+      providerTransactionId: c2bResult.transactionId || null
+    };
+
+    if (c2bResult.transactionId) {
+      extraSet.mpesaTransactionId = c2bResult.transactionId;
+    }
+
+    const transitioned = await transitionPaymentState({
+      paymentId: paymentDoc._id,
+      allowedFromStates: [PAYMENT_STATES.INITIATED],
+      toState: nextState,
+      reason: c2bResult.responseDesc || `Resposta inicial C2B (${c2bResult.outcome})`,
+      source: 'c2b_initiate',
+      actor: req.user.id,
+      responseCode: c2bResult.responseCode,
+      extraSet
+    });
+
+    const finalPayment = transitioned.payment || paymentDoc;
+
+    if (nextState === PAYMENT_STATES.FAILED) {
+      return res.status(502).json({
+        success: false,
+        error: c2bResult.responseDesc || 'Não foi possível iniciar o pedido de pagamento na M-Pesa.',
+        data: {
+          paymentId: finalPayment._id,
+          reference: thirdPartyReference,
+          status: finalPayment.status,
+          internalState: finalPayment.internalState
+        }
+      });
+    }
 
     res.status(200).json({
       success: true,
-      message: 'Solicitação M-Pesa STK Push enviada com sucesso.',
+      message: 'Solicitação M-Pesa enviada. Por favor confirme a operação no seu telemóvel.',
       data: {
-        paymentId: payment._id,
-        reference: payment.reference,
-        amount: payment.amount,
-        phoneNumber: payment.phoneNumber,
-        mpesaTransactionId: payment.mpesaTransactionId,
-        status: payment.status,
-        type: payment.type,
-        initialBidAmount: payment.initialBidAmount,
-        vodacomResponse: apiResult || { ResponseCode: 'INS-0', ResponseDesc: 'Sandbox Test Mode Active' },
-        promptMessage: `Prime Auction: Confirmar pagamento da taxa de participação de ${payment.amount.toLocaleString('pt-MZ')} MZN para o leilão "${auction.title}"?`
+        paymentId: finalPayment._id,
+        reference: thirdPartyReference,
+        thirdPartyReference,
+        transactionReference,
+        amount: finalPayment.amount,
+        phoneNumber: finalPayment.phoneNumber,
+        mpesaTransactionId: finalPayment.mpesaTransactionId || finalPayment.providerTransactionId || null,
+        conversationId: finalPayment.conversationId || null,
+        status: finalPayment.status,
+        internalState: finalPayment.internalState,
+        provider: finalPayment.provider,
+        type: finalPayment.type,
+        initialBidAmount: finalPayment.initialBidAmount,
+        vodacomResponse: {
+          ResponseCode: c2bResult.responseCode,
+          ResponseDesc: c2bResult.responseDesc,
+          ConversationID: c2bResult.conversationId
+        },
+        promptMessage: `Prime Auction: Confirmar pagamento de ${finalPayment.amount.toLocaleString('pt-MZ')} MZN para o leilão "${auction.title}"?`
       }
     });
   } catch (err) {
@@ -268,24 +321,74 @@ exports.initiateMpesaPayment = async (req, res) => {
   }
 };
 
-// @desc    Confirm M-Pesa Payment with PIN (Sandbox SIMULATION)
+// @desc    Query & reconcile payment status (active check via API 03 when applicable)
+// @route   GET /api/payments/:id/status
+// @access  Private
+exports.getPaymentStatus = async (req, res) => {
+  try {
+    let payment = await Payment.findById(req.params.id)
+      .populate('auction', 'title imageUrl currentPrice category')
+      .populate('user', 'name email phone');
+
+    if (!payment) {
+      return res.status(404).json({ success: false, error: 'Pagamento não encontrado.' });
+    }
+
+    if (payment.user._id.toString() !== req.user.id && req.user.role !== 'admin') {
+      return res.status(403).json({ success: false, error: 'Sem permissão para consultar este pagamento.' });
+    }
+
+    const currentState = resolveLegacyInternalState(payment);
+    const shouldQueryRemote =
+      payment.provider === 'mpesa_open_api_v2' &&
+      [PAYMENT_STATES.INITIATED, PAYMENT_STATES.PENDING, PAYMENT_STATES.PROCESSING, PAYMENT_STATES.UNKNOWN].includes(currentState);
+
+    if (shouldQueryRemote) {
+      await reconcileSinglePayment(payment, {
+        source: req.user.role === 'admin' ? 'admin_query' : 'status_poll',
+        actor: req.user.id,
+        io: req.io
+      });
+      payment = await Payment.findById(req.params.id)
+        .populate('auction', 'title imageUrl currentPrice category')
+        .populate('user', 'name email phone');
+    }
+
+    res.status(200).json({
+      success: true,
+      data: payment
+    });
+  } catch (err) {
+    console.error('Error checking payment status:', err);
+    res.status(500).json({ success: false, error: err.message });
+  }
+};
+
+// @desc    Confirm M-Pesa Payment (ONLY available in explicit legacy sandbox simulation mode)
 // @route   POST /api/payments/mpesa/confirm
 // @access  Private
 exports.confirmMpesaPayment = async (req, res) => {
   try {
+    if (!isSimulationAllowed()) {
+      return res.status(403).json({
+        success: false,
+        error: 'A confirmação simulada está desactivada. Conclua a autorização no seu telemóvel M-Pesa.'
+      });
+    }
+
     const { paymentId, pin } = req.body;
 
     if (!paymentId || !pin) {
       return res.status(400).json({
         success: false,
-        error: 'Por favor, forneça o ID do pagamento e o PIN de confirmação M-Pesa.'
+        error: 'Por favor, forneça o ID do pagamento e o PIN de simulação.'
       });
     }
 
     if (!/^\d{4}$/.test(String(pin))) {
       return res.status(400).json({
         success: false,
-        error: 'O PIN M-Pesa deve ser composto por exatamente 4 dígitos.'
+        error: 'O PIN de simulação deve ser composto por 4 dígitos.'
       });
     }
 
@@ -300,6 +403,13 @@ exports.confirmMpesaPayment = async (req, res) => {
       });
     }
 
+    if (payment.provider !== 'legacy_v1x_sandbox') {
+      return res.status(403).json({
+        success: false,
+        error: 'Pagamentos da M-Pesa Open API só podem ser confirmados pela rede Vodacom.'
+      });
+    }
+
     if (payment.user._id.toString() !== req.user.id && req.user.role !== 'admin') {
       return res.status(403).json({
         success: false,
@@ -307,22 +417,32 @@ exports.confirmMpesaPayment = async (req, res) => {
       });
     }
 
-    if (payment.status === 'completed') {
+    const currentState = resolveLegacyInternalState(payment);
+    if (currentState === PAYMENT_STATES.COMPLETED) {
       return res.status(400).json({
         success: false,
         error: 'Este pagamento já foi concluído anteriormente.'
       });
     }
 
-    // Simulate PIN verification & update status
-    payment.status = 'completed';
-    payment.completedAt = new Date();
-    await payment.save();
+    const transition = await transitionPaymentState({
+      paymentId: payment._id,
+      allowedFromStates: [PAYMENT_STATES.INITIATED, PAYMENT_STATES.PENDING, PAYMENT_STATES.PROCESSING, PAYMENT_STATES.UNKNOWN],
+      toState: PAYMENT_STATES.COMPLETED,
+      reason: 'Confirmação em modo Legacy Sandbox Simulation',
+      source: 'legacy_simulation',
+      actor: req.user.id
+    });
 
-    // Fulfill participation fee registration & initial bid placement
-    await fulfillSuccessfulPayment(payment, req.io);
+    if (!transition.updated) {
+      return res.status(409).json({
+        success: false,
+        error: 'Não foi possível concluir o pagamento devido ao seu estado actual.'
+      });
+    }
 
-    // Create real payment notification
+    await fulfillSuccessfulPayment(transition.payment, req.io);
+
     try {
       const { createNotification } = require('./notificationController');
       await createNotification({
@@ -343,21 +463,307 @@ exports.confirmMpesaPayment = async (req, res) => {
       message: 'Pagamento M-Pesa confirmado com sucesso! ✓',
       data: {
         receipt: {
-          receiptNumber: payment._id,
-          mpesaTransactionId: payment.mpesaTransactionId,
-          reference: payment.reference,
-          amount: payment.amount,
-          phoneNumber: payment.phoneNumber,
+          receiptNumber: transition.payment._id,
+          mpesaTransactionId: transition.payment.mpesaTransactionId,
+          reference: transition.payment.thirdPartyReference || transition.payment.reference,
+          amount: transition.payment.amount,
+          phoneNumber: transition.payment.phoneNumber,
           status: 'COMPLETADO',
           auctionTitle: payment.auction?.title || 'Leilão Prime',
           userName: payment.user?.name,
-          date: payment.completedAt,
-          paymentMethod: 'Vodacom M-Pesa (C2B Direct Push)'
+          date: transition.payment.completedAt,
+          paymentMethod: 'Vodacom M-Pesa (Sandbox Simulation)'
         }
       }
     });
   } catch (err) {
     console.error('Error confirming M-Pesa payment:', err);
+    res.status(500).json({ success: false, error: err.message });
+  }
+};
+
+// @desc    Query Customer Masked Name (API 05 - complementary UX feature when authorized)
+// @route   POST /api/payments/mpesa/customer-name
+// @access  Private
+exports.queryMpesaCustomerName = async (req, res) => {
+  try {
+    const { phoneNumber } = req.body;
+    const cleaned = formatMpesaPhone(phoneNumber);
+    if (!/^(84|85)\d{7}$/.test(cleaned)) {
+      return res.status(400).json({
+        success: false,
+        error: 'Número M-Pesa inválido (84 ou 85).'
+      });
+    }
+
+    if (getActiveProviderName() !== 'mpesa_open_api_v2') {
+      return res.status(400).json({
+        success: false,
+        error: 'Consulta de nome disponível apenas com M-Pesa Open API v2 activa.'
+      });
+    }
+
+    const provider = getPaymentProvider('mpesa_open_api_v2');
+    const result = await provider.queryCustomerMaskedName({
+      customerMsisdn: `258${cleaned}`,
+      thirdPartyReference: generateUniqueThirdPartyRef()
+    });
+
+    if (!result.ok) {
+      return res.status(404).json({
+        success: false,
+        error: result.responseDesc || 'Não foi possível consultar o titular desta carteira M-Pesa.'
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      data: {
+        customerName: result.customerName,
+        responseCode: result.responseCode
+      }
+    });
+  } catch (err) {
+    res.status(400).json({ success: false, error: err.message });
+  }
+};
+
+// @desc    Admin: Request M-Pesa Transaction Reversal (API 04)
+// @route   POST /api/payments/:id/reverse
+// @access  Private/Admin
+exports.reverseMpesaPayment = async (req, res) => {
+  try {
+    const { reason, amount } = req.body;
+
+    if (!reason || String(reason).trim().length < 5) {
+      return res.status(400).json({
+        success: false,
+        error: 'Por favor, forneça um motivo detalhado para a reversão (mínimo 5 caracteres).'
+      });
+    }
+
+    const payment = await Payment.findById(req.params.id);
+    if (!payment) {
+      return res.status(404).json({ success: false, error: 'Pagamento não encontrado.' });
+    }
+
+    if (payment.provider !== 'mpesa_open_api_v2') {
+      return res.status(400).json({
+        success: false,
+        error: 'Apenas transacções processadas pela M-Pesa Open API v2 suportam reversão directa.'
+      });
+    }
+
+    const currentState = resolveLegacyInternalState(payment);
+    if (![PAYMENT_STATES.COMPLETED, PAYMENT_STATES.PARTIALLY_REVERSED].includes(currentState)) {
+      return res.status(400).json({
+        success: false,
+        error: `Pagamento no estado "${currentState}" não é elegível para reversão.`
+      });
+    }
+
+    const originalTxId = payment.providerTransactionId || payment.mpesaTransactionId;
+    if (!originalTxId) {
+      return res.status(400).json({
+        success: false,
+        error: 'Transacção sem identificador M-Pesa (TransactionID) registado para reversão.'
+      });
+    }
+
+    const remainingReversible = Number((payment.amount - (payment.reversedAmount || 0)).toFixed(2));
+    if (remainingReversible <= 0) {
+      return res.status(400).json({
+        success: false,
+        error: 'O montante total deste pagamento já foi revertido.'
+      });
+    }
+
+    const reversalAmount = amount !== undefined && amount !== null && Number(amount) > 0
+      ? Number(amount)
+      : remainingReversible;
+
+    if (reversalAmount > remainingReversible) {
+      return res.status(400).json({
+        success: false,
+        error: `O montante pedido (${reversalAmount} MZN) excede o saldo reversível (${remainingReversible} MZN).`
+      });
+    }
+
+    const existingPendingReversal = await PaymentReversal.findOne({
+      payment: payment._id,
+      status: { $in: ['PENDING', 'PROCESSING', 'UNKNOWN'] }
+    });
+    if (existingPendingReversal) {
+      return res.status(409).json({
+        success: false,
+        error: 'Já existe um pedido de reversão em curso para este pagamento.'
+      });
+    }
+
+    // Lock payment into REVERSAL_PENDING atomically before dispatching API 04
+    const lockTransition = await transitionPaymentState({
+      paymentId: payment._id,
+      allowedFromStates: [PAYMENT_STATES.COMPLETED, PAYMENT_STATES.PARTIALLY_REVERSED],
+      toState: PAYMENT_STATES.REVERSAL_PENDING,
+      reason: `Reversão solicitada por admin: ${reason}`,
+      source: 'admin_reversal',
+      actor: req.user.id
+    });
+
+    if (!lockTransition.updated) {
+      return res.status(409).json({
+        success: false,
+        error: 'Conflito de estado ao iniciar a reversão. Tente novamente.'
+      });
+    }
+
+    const isPartial = reversalAmount < payment.amount;
+    const reversalRef = generateUniqueThirdPartyRef();
+
+    const reversalDoc = await PaymentReversal.create({
+      payment: payment._id,
+      requestedBy: req.user.id,
+      originalTransactionId: originalTxId,
+      thirdPartyReference: reversalRef,
+      amount: reversalAmount,
+      isPartial,
+      reason: String(reason).trim(),
+      status: 'PENDING'
+    });
+
+    const provider = getPaymentProvider('mpesa_open_api_v2');
+    let revResult;
+    try {
+      revResult = await provider.reverseTransaction({
+        paymentId: payment._id,
+        reversalId: reversalDoc._id,
+        originalTransactionId: originalTxId,
+        thirdPartyReference: reversalRef,
+        reversalAmount: isPartial ? reversalAmount : null
+      });
+    } catch (configOrDispatchErr) {
+      reversalDoc.status = 'FAILED';
+      reversalDoc.responseDesc = configOrDispatchErr.message;
+      await reversalDoc.save();
+
+      await transitionPaymentState({
+        paymentId: payment._id,
+        allowedFromStates: [PAYMENT_STATES.REVERSAL_PENDING],
+        toState: currentState,
+        reason: `Falha ao iniciar reversão: ${configOrDispatchErr.message}`,
+        source: 'admin_reversal',
+        actor: req.user.id
+      });
+
+      return res.status(400).json({
+        success: false,
+        error: configOrDispatchErr.message
+      });
+    }
+
+    reversalDoc.conversationId = revResult.conversationId || null;
+    reversalDoc.reversalTransactionId = revResult.reversalTransactionId || null;
+    reversalDoc.responseCode = revResult.responseCode || null;
+    reversalDoc.responseDesc = revResult.responseDesc || null;
+
+    if (revResult.outcome === 'FAILED') {
+      reversalDoc.status = 'FAILED';
+      await reversalDoc.save();
+
+      await transitionPaymentState({
+        paymentId: payment._id,
+        allowedFromStates: [PAYMENT_STATES.REVERSAL_PENDING],
+        toState: currentState,
+        reason: `Reversão recusada pela M-Pesa: ${revResult.responseDesc || revResult.responseCode}`,
+        source: 'admin_reversal',
+        actor: req.user.id,
+        responseCode: revResult.responseCode
+      });
+
+      return res.status(502).json({
+        success: false,
+        error: revResult.responseDesc || 'A M-Pesa recusou o pedido de reversão.',
+        data: reversalDoc
+      });
+    }
+
+    reversalDoc.status = revResult.outcome === 'UNKNOWN' ? 'UNKNOWN' : 'PROCESSING';
+    await reversalDoc.save();
+
+    // Immediately verify reversal status via API 03 if we got an accepted/ambiguous response
+    const statusCheck = await provider.queryTransactionStatus({
+      paymentId: payment._id,
+      reversalId: reversalDoc._id,
+      thirdPartyReference: reversalRef,
+      queryReference: revResult.reversalTransactionId || revResult.conversationId || reversalRef
+    });
+
+    reversalDoc.lastQueriedAt = new Date();
+    reversalDoc.transactionStatus = statusCheck.transactionStatus || null;
+
+    if (statusCheck.querySucceeded && statusCheck.mappedState === PAYMENT_STATES.COMPLETED) {
+      reversalDoc.status = 'COMPLETED';
+      reversalDoc.completedAt = new Date();
+      await reversalDoc.save();
+      await applyReversalFinancialAdjustment(payment, reversalDoc, req.io);
+    } else {
+      await reversalDoc.save();
+    }
+
+    res.status(200).json({
+      success: true,
+      message: reversalDoc.status === 'COMPLETED'
+        ? 'Reversão M-Pesa concluída com sucesso!'
+        : 'Pedido de reversão submetido. Aguardar confirmação final via consulta de estado.',
+      data: reversalDoc
+    });
+  } catch (err) {
+    console.error('Error reversing M-Pesa payment:', err);
+    res.status(500).json({ success: false, error: err.message });
+  }
+};
+
+// @desc    Admin: List payment reversals
+// @route   GET /api/payments/reversals
+// @access  Private/Admin
+exports.getPaymentReversals = async (req, res) => {
+  try {
+    const reversals = await PaymentReversal.find({})
+      .populate('payment', 'thirdPartyReference reference amount mpesaTransactionId status internalState')
+      .populate('requestedBy', 'name email')
+      .sort('-createdAt')
+      .limit(100);
+
+    res.status(200).json({
+      success: true,
+      count: reversals.length,
+      data: reversals
+    });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+};
+
+// @desc    Admin/Cron: Reconcile pending M-Pesa payments & expired auctions
+// @route   POST /api/payments/reconcile-pending
+// @access  Private/Admin or CRON_SECRET header
+exports.reconcilePendingEndpoint = async (req, res) => {
+  try {
+    const cronSecret = process.env.CRON_SECRET;
+    const providedSecret = req.headers['x-cron-secret'] || (req.headers.authorization?.startsWith('Bearer ') ? req.headers.authorization.split(' ')[1] : null);
+    const isCronAuthorized = Boolean(cronSecret && timingSafeEqualString(providedSecret, cronSecret));
+
+    if (!isCronAuthorized && req.user?.role !== 'admin') {
+      return res.status(403).json({ success: false, error: 'Sem permissão para executar reconciliação.' });
+    }
+
+    const summary = await reconcilePendingPayments(req.io);
+    res.status(200).json({
+      success: true,
+      data: summary
+    });
+  } catch (err) {
+    console.error('Error in reconcilePendingEndpoint:', err);
     res.status(500).json({ success: false, error: err.message });
   }
 };
@@ -427,48 +833,151 @@ exports.getAllPayments = async (req, res) => {
   }
 };
 
-// @desc    Vodacom M-Pesa Webhook Callback Receiver
-// @route   POST /api/payments/mpesa/callback
-// @access  Public (Vodacom Servers)
-exports.handleMpesaCallback = async (req, res) => {
+// @desc    Admin: Get recent payment audit logs
+// @route   GET /api/payments/logs
+// @access  Private/Admin
+exports.getPaymentLogs = async (req, res) => {
   try {
-    const { input_ResultCode, input_ThirdPartyReference, input_TransactionID } = req.body;
-    console.log('Vodacom M-Pesa IPG Callback Event Received:', req.body);
+    const logs = await PaymentLog.find({})
+      .sort('-createdAt')
+      .limit(100);
 
-    if (input_ResultCode === 'INS-0' || input_ResultCode === '0') {
-      const payment = await Payment.findOne({ reference: input_ThirdPartyReference });
-      if (payment && payment.status !== 'completed') {
-        payment.status = 'completed';
-        if (input_TransactionID) {
-          payment.mpesaTransactionId = input_TransactionID;
-        }
-        payment.completedAt = new Date();
-        await payment.save();
+    res.status(200).json({
+      success: true,
+      count: logs.length,
+      data: logs
+    });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+};
 
-        // Fulfill participation fee registration & initial bid placement
-        await fulfillSuccessfulPayment(payment, req.io);
+// @desc    Vodacom M-Pesa Webhook Callback Receiver (Hardened with cross-verification)
+// @route   POST /api/payments/mpesa/callback
+// @access  Public (Vodacom IPG Servers)
+exports.handleMpesaCallback = async (req, res) => {
+  const payload = req.body || {};
+  const thirdPartyRef = payload.input_ThirdPartyReference || payload.output_ThirdPartyReference || payload.thirdPartyReference;
+  const conversationId = payload.input_ConversationID || payload.output_ConversationID || payload.conversationId;
+  const transactionId = payload.input_TransactionID || payload.output_TransactionID || payload.transactionId;
+  const resultCode = payload.input_ResultCode || payload.output_ResponseCode || payload.resultCode;
 
-        // Emit real-time confirmation to user socket room
-        if (req.io) {
-          req.io.to(`user_${payment.user}`).emit('payment_confirmed', {
-            paymentId: payment._id,
-            reference: payment.reference,
-            amount: payment.amount,
-            status: 'completed'
-          });
-        }
+  try {
+    // Optional shared-secret validation if configured with Vodacom/gateway
+    const webhookSecret = process.env.MPESA_WEBHOOK_SECRET;
+    if (webhookSecret) {
+      const provided = req.headers['x-mpesa-webhook-secret'] || req.query.token;
+      if (!timingSafeEqualString(provided, webhookSecret)) {
+        await recordPaymentLog({
+          operation: 'webhook_callback',
+          direction: 'inbound',
+          reference: thirdPartyRef || null,
+          conversationId: conversationId || null,
+          httpStatus: 401,
+          success: false,
+          requestPayload: payload,
+          errorMessage: 'Callback rejeitado: segredo de webhook inválido ou ausente'
+        });
+        return res.status(401).json({ ResultCode: 'INS-1', ResultDesc: 'Unauthorized webhook' });
       }
-    } else {
-      // Payment failed or cancelled by user on mobile phone
-      const payment = await Payment.findOne({ reference: input_ThirdPartyReference });
-      if (payment && payment.status === 'pending') {
-        payment.status = 'failed';
-        await payment.save();
+    }
 
-        if (req.io) {
+    // Locate payment uniquely by thirdPartyReference or conversationId (fallback to reference only for legacy)
+    let payment = null;
+    if (thirdPartyRef) {
+      payment = await Payment.findOne({
+        $or: [
+          { thirdPartyReference: thirdPartyRef },
+          { reference: thirdPartyRef }
+        ]
+      }).sort('-createdAt');
+    } else if (conversationId) {
+      payment = await Payment.findOne({ conversationId }).sort('-createdAt');
+    }
+
+    await recordPaymentLog({
+      paymentId: payment?._id || null,
+      provider: payment?.provider || getActiveProviderName(),
+      environment: payment?.environment || 'sandbox',
+      operation: 'webhook_callback',
+      direction: 'inbound',
+      reference: thirdPartyRef || null,
+      conversationId: conversationId || null,
+      httpStatus: 200,
+      responseCode: resultCode ? String(resultCode) : null,
+      success: Boolean(payment),
+      requestPayload: payload
+    });
+
+    if (!payment) {
+      return res.status(200).json({ ResultCode: 'INS-0', ResultDesc: 'Callback acknowledged (payment not matched)' });
+    }
+
+    const currentState = resolveLegacyInternalState(payment);
+    if (currentState === PAYMENT_STATES.COMPLETED) {
+      // Idempotent acknowledgement for duplicate callbacks
+      return res.status(200).json({ ResultCode: 'INS-0', ResultDesc: 'Callback already processed' });
+    }
+
+    // Zero-trust verification for M-Pesa Open API v2: never rely solely on unauthenticated callback body;
+    // confirm authoritative state directly via Query Transaction Status (API 03).
+    if (payment.provider === 'mpesa_open_api_v2') {
+      if (transactionId && !payment.providerTransactionId) {
+        await Payment.updateOne(
+          { _id: payment._id },
+          { $set: { providerTransactionId: transactionId, mpesaTransactionId: transactionId } }
+        );
+        payment.providerTransactionId = transactionId;
+      }
+
+      await reconcileSinglePayment(payment, {
+        source: 'webhook_verified_by_query',
+        io: req.io
+      });
+
+      return res.status(200).json({ ResultCode: 'INS-0', ResultDesc: 'Callback processed and verified' });
+    }
+
+    // Legacy v1x sandbox path (only when webhook secret passed or non-production)
+    if (payment.provider === 'legacy_v1x_sandbox') {
+      if (!webhookSecret && process.env.NODE_ENV === 'production') {
+        return res.status(403).json({ ResultCode: 'INS-1', ResultDesc: 'Callback verification required in production' });
+      }
+
+      if (resultCode === 'INS-0' || resultCode === '0') {
+        const extraSet = {};
+        if (transactionId) {
+          extraSet.mpesaTransactionId = transactionId;
+          extraSet.providerTransactionId = transactionId;
+        }
+
+        const transition = await transitionPaymentState({
+          paymentId: payment._id,
+          allowedFromStates: [PAYMENT_STATES.INITIATED, PAYMENT_STATES.PENDING, PAYMENT_STATES.PROCESSING, PAYMENT_STATES.UNKNOWN],
+          toState: PAYMENT_STATES.COMPLETED,
+          reason: 'Confirmado via callback legado',
+          source: 'webhook_legacy',
+          responseCode: String(resultCode),
+          extraSet
+        });
+
+        if (transition.updated && transition.payment) {
+          await fulfillSuccessfulPayment(transition.payment, req.io);
+        }
+      } else {
+        const transition = await transitionPaymentState({
+          paymentId: payment._id,
+          allowedFromStates: [PAYMENT_STATES.INITIATED, PAYMENT_STATES.PENDING, PAYMENT_STATES.PROCESSING],
+          toState: PAYMENT_STATES.FAILED,
+          reason: 'Callback legado indicou falha/cancelamento',
+          source: 'webhook_legacy',
+          responseCode: resultCode ? String(resultCode) : null
+        });
+
+        if (transition.updated && req.io) {
           req.io.to(`user_${payment.user}`).emit('payment_failed', {
             paymentId: payment._id,
-            reference: payment.reference,
+            reference: payment.thirdPartyReference || payment.reference,
             reason: 'Transação cancelada ou recusada no telemóvel.'
           });
         }
@@ -481,4 +990,3 @@ exports.handleMpesaCallback = async (req, res) => {
     res.status(200).json({ ResultCode: 'INS-1', ResultDesc: 'Callback processing failed' });
   }
 };
-

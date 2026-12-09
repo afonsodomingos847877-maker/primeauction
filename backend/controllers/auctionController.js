@@ -152,6 +152,10 @@ exports.getAuction = async (req, res) => {
       );
 
       console.log(`[ON-DEMAND] Auction "${auction.title}" resolved as finished. Winner: ${highestBid ? highestBid.user.name : 'No bids'}`);
+
+      // Trigger idempotent financial guarantee release/retention on-demand as well
+      const { releaseAuctionGuarantees } = require('../utils/financialReconciler');
+      await releaseAuctionGuarantees(auction, highestBid ? highestBid.user._id : null, req.io);
     }
 
     await auction.populate({
@@ -185,7 +189,7 @@ exports.getAuction = async (req, res) => {
         const paymentExists = await Payment.exists({
           user: req.user._id,
           auction: auction._id,
-          status: 'completed'
+          status: { $in: ['completed', 'COMPLETED'] }
         });
         hasPaidFee = Boolean(paymentExists);
       }

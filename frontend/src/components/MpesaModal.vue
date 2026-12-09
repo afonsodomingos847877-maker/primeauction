@@ -153,6 +153,20 @@
             </div>
             <p v-if="phoneError" class="input-error-msg">{{ phoneError }}</p>
 
+            <div v-if="paymentConfig.customerNameQueryEnabled" style="margin-bottom: 0.75rem; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;">
+              <button
+                type="button"
+                @click="lookupCustomerName"
+                :disabled="checkingCustomerName || !/^(84|85)\d{7}$/.test(phoneNumber.replace(/\D/g, ''))"
+                style="font-size: 0.75rem; font-weight: 700; padding: 0.35rem 0.65rem; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; cursor: pointer;"
+              >
+                {{ checkingCustomerName ? 'A verificar...' : '👤 Verificar Titular M-Pesa' }}
+              </button>
+              <span v-if="maskedCustomerName" style="font-size: 0.78rem; font-weight: 700; color: #059669;">
+                ✓ {{ maskedCustomerName }}
+              </span>
+            </div>
+
             <!-- Order Summary -->
             <div class="checkout-summary-box">
               <h5 class="summary-box-title">Detalhes da Participação</h5>
@@ -201,6 +215,20 @@
             </div>
             <p v-if="phoneError" class="input-error-msg">{{ phoneError }}</p>
 
+            <div v-if="paymentConfig.customerNameQueryEnabled" style="margin-bottom: 0.75rem; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;">
+              <button
+                type="button"
+                @click="lookupCustomerName"
+                :disabled="checkingCustomerName || !/^(84|85)\d{7}$/.test(phoneNumber.replace(/\D/g, ''))"
+                style="font-size: 0.75rem; font-weight: 700; padding: 0.35rem 0.65rem; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; cursor: pointer;"
+              >
+                {{ checkingCustomerName ? 'A verificar...' : '👤 Verificar Titular M-Pesa' }}
+              </button>
+              <span v-if="maskedCustomerName" style="font-size: 0.78rem; font-weight: 700; color: #059669;">
+                ✓ {{ maskedCustomerName }}
+              </span>
+            </div>
+
             <!-- Order Summary -->
             <div class="checkout-summary-box">
               <h5 class="summary-box-title">Detalhes da Participação</h5>
@@ -222,13 +250,12 @@
               </div>
             </div>
 
-            <p class="banking-security-note">
-              🔒 Pagamento único de taxa para habilitar a sua participação neste leilão.
+            <p class="banking-security-note" style="color: #b45309; font-weight: 600;">
+              ⏳ Integração directa Movitel eMola em activação. Por favor utilize M-Pesa ou Carteira Digital.
             </p>
 
-            <button type="submit" class="btn btn-vibrant-pay emola-btn-style" :disabled="loading || !phoneNumber || !customAmount || customAmount <= 0">
-              <span v-if="loading" class="spinner-inline"></span>
-              <span>{{ loading ? 'A enviar...' : (proposedBidAmount ? 'Pagar Taxa & Ativar Lance' : 'Pagar Taxa via eMola') }}</span>
+            <button type="button" class="btn btn-vibrant-pay emola-btn-style" disabled style="opacity: 0.55; cursor: not-allowed;">
+              <span>eMola Brevemente Disponível</span>
             </button>
           </form>
 
@@ -267,12 +294,12 @@
               </div>
             </div>
 
-            <p class="banking-security-note">
-              🔒 Pagamento único de taxa para habilitar a sua participação neste leilão.
+            <p class="banking-security-note" style="color: #b45309; font-weight: 600;">
+              ⏳ Pagamento por Cartão Visa/Mastercard em activação. Por favor utilize M-Pesa ou Carteira Digital.
             </p>
 
-            <button type="submit" class="btn btn-vibrant-pay visa-btn-style" :disabled="loading">
-              <span>{{ proposedBidAmount ? 'Pagar Taxa & Ativar Lance com Cartão' : 'Pagar Taxa com Cartão' }}</span>
+            <button type="button" class="btn btn-vibrant-pay visa-btn-style" disabled style="opacity: 0.55; cursor: not-allowed;">
+              <span>Cartão Brevemente Disponível</span>
             </button>
           </form>
 
@@ -384,11 +411,21 @@
 
             <div class="ussd-actions" style="margin-top: 1.25rem;">
               <button type="button" @click="cancelPayment" class="btn-ussd-cancel" :disabled="loading">
-                Cancelar
+                Voltar
               </button>
-              <button type="button" @click="handleSimulatedSuccess" class="btn-vibrant-pay" style="flex: 1; padding: 0.75rem;">
+              <button type="button" @click="checkPaymentStatusOnce" class="btn-vibrant-pay" style="flex: 1; padding: 0.75rem;" :disabled="loading">
                 <span v-if="loading" class="spinner-inline"></span>
-                <span>Confirmar Pagamento</span>
+                <span>{{ loading ? 'A verificar...' : 'Verificar Estado' }}</span>
+              </button>
+              <button
+                v-if="paymentConfig.simulationAllowed"
+                type="button"
+                @click="handleSimulatedSuccess"
+                class="btn-ussd-cancel"
+                style="border-color: #10b981; color: #059669;"
+                :disabled="loading"
+              >
+                Simular (Sandbox)
               </button>
             </div>
 
@@ -513,6 +550,15 @@ const paymentData = ref(null);
 const pinInput = ref('');
 const receiptData = ref(null);
 const pinInputRef = ref(null);
+const paymentConfig = ref({
+  provider: 'legacy_v1x_sandbox',
+  environment: 'sandbox',
+  simulationAllowed: false,
+  customerNameQueryEnabled: false,
+  reversalsEnabled: false
+});
+const maskedCustomerName = ref('');
+const checkingCustomerName = ref(false);
 
 let pollInterval = null;
 let socket = null;
@@ -584,7 +630,7 @@ const startStatusChecking = () => {
     console.error('Socket setup error in MpesaModal:', err);
   }
 
-  // 2. Polling every 3 seconds as backup
+  // 2. Polling every 3 seconds via active status endpoint
   pollInterval = setInterval(async () => {
     if (step.value !== 'ussd' || !paymentData.value?.paymentId) {
       stopStatusChecking();
@@ -592,31 +638,37 @@ const startStatusChecking = () => {
     }
     try {
       const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
-      const res = await axios.get(`${apiUrl}/api/payments/receipt/${paymentData.value.paymentId}`, {
+      const res = await axios.get(`${apiUrl}/api/payments/${paymentData.value.paymentId}/status`, {
         headers: { Authorization: `Bearer ${authStore.token}` }
       });
       if (res.data && res.data.success) {
-        if (res.data.data.status === 'completed') {
+        const pay = res.data.data;
+        if (pay.status === 'completed' || pay.internalState === 'COMPLETED') {
           receiptData.value = {
-            receiptNumber: res.data.data._id,
-            mpesaTransactionId: res.data.data.mpesaTransactionId,
-            reference: res.data.data.reference,
-            amount: res.data.data.amount,
-            phoneNumber: res.data.data.phoneNumber,
+            receiptNumber: pay._id,
+            mpesaTransactionId: pay.mpesaTransactionId || pay.providerTransactionId,
+            reference: pay.thirdPartyReference || pay.reference,
+            amount: pay.amount,
+            phoneNumber: pay.phoneNumber,
             status: 'COMPLETADO',
             auctionTitle: props.auctionTitle,
             userName: authStore.user?.name,
-            date: res.data.data.completedAt || res.data.data.updatedAt,
-            paymentMethod: 'Vodacom M-Pesa (C2B Direct Push)'
+            date: pay.completedAt || pay.updatedAt,
+            paymentMethod: pay.paymentMethod || 'Vodacom M-Pesa'
           };
           step.value = 'success';
           stopStatusChecking();
           toastStore.success('Pagamento M-Pesa confirmado com sucesso! 🎉');
           emit('success', receiptData.value);
-        } else if (res.data.data.status === 'failed') {
+        } else if (['failed', 'cancelled', 'expired'].includes(pay.status)) {
           stopStatusChecking();
           step.value = 'phone';
-          toastStore.add('Transação cancelada ou recusada no telemóvel.', 'warning');
+          const reasonMap = {
+            cancelled: 'Transação cancelada no telemóvel.',
+            expired: 'O pedido M-Pesa expirou sem autorização.',
+            failed: pay.providerResponseDesc || 'Transação recusada ou falhada na M-Pesa.'
+          };
+          toastStore.add(reasonMap[pay.status] || 'Transação não concluída.', 'warning');
         }
       }
     } catch (err) {
@@ -647,7 +699,9 @@ watch(() => props.isOpen, (newVal) => {
       }
     }
 
-    // Fetch user wallet summary to check available balance
+    // Fetch user wallet summary & payment gateway capabilities
+    maskedCustomerName.value = '';
+    fetchPaymentConfig();
     fetchWalletSummary();
   } else {
     stopStatusChecking();
@@ -678,6 +732,85 @@ const formatCurrencyCompact = (val) => {
 const formatDate = (dateStr) => {
   if (!dateStr) return new Date().toLocaleString('pt-MZ');
   return new Date(dateStr).toLocaleString('pt-MZ');
+};
+
+const fetchPaymentConfig = async () => {
+  if (!authStore.isAuthenticated) return;
+  try {
+    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
+    const res = await axios.get(`${apiUrl}/api/payments/config`, {
+      headers: { Authorization: `Bearer ${authStore.token}` }
+    });
+    if (res.data?.success && res.data.data) {
+      paymentConfig.value = res.data.data;
+    }
+  } catch (err) {
+    // Keep conservative defaults on error
+  }
+};
+
+const lookupCustomerName = async () => {
+  const cleaned = phoneNumber.value.replace(/\D/g, '');
+  if (!/^(84|85)\d{7}$/.test(cleaned)) return;
+  checkingCustomerName.value = true;
+  maskedCustomerName.value = '';
+  try {
+    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
+    const res = await axios.post(`${apiUrl}/api/payments/mpesa/customer-name`, {
+      phoneNumber: cleaned
+    }, {
+      headers: { Authorization: `Bearer ${authStore.token}` }
+    });
+    if (res.data?.success && res.data.data?.customerName) {
+      maskedCustomerName.value = res.data.data.customerName;
+    }
+  } catch (err) {
+    toastStore.add(err.response?.data?.error || 'Não foi possível verificar o titular M-Pesa.', 'warning');
+  } finally {
+    checkingCustomerName.value = false;
+  }
+};
+
+const checkPaymentStatusOnce = async () => {
+  if (!paymentData.value?.paymentId) return;
+  loading.value = true;
+  try {
+    const apiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
+    const res = await axios.get(`${apiUrl}/api/payments/${paymentData.value.paymentId}/status`, {
+      headers: { Authorization: `Bearer ${authStore.token}` }
+    });
+    if (res.data?.success) {
+      const pay = res.data.data;
+      if (pay.status === 'completed' || pay.internalState === 'COMPLETED') {
+        receiptData.value = {
+          receiptNumber: pay._id,
+          mpesaTransactionId: pay.mpesaTransactionId || pay.providerTransactionId,
+          reference: pay.thirdPartyReference || pay.reference,
+          amount: pay.amount,
+          phoneNumber: pay.phoneNumber,
+          status: 'COMPLETADO',
+          auctionTitle: props.auctionTitle,
+          userName: authStore.user?.name,
+          date: pay.completedAt || pay.updatedAt,
+          paymentMethod: pay.paymentMethod || 'Vodacom M-Pesa'
+        };
+        step.value = 'success';
+        stopStatusChecking();
+        toastStore.success('Pagamento M-Pesa confirmado com sucesso! 🎉');
+        emit('success', receiptData.value);
+      } else if (['failed', 'cancelled', 'expired'].includes(pay.status)) {
+        stopStatusChecking();
+        step.value = 'phone';
+        toastStore.add(pay.providerResponseDesc || 'O pagamento não foi concluído.', 'warning');
+      } else {
+        toastStore.info('Pagamento ainda pendente. Por favor confirme o PIN no seu telemóvel.');
+      }
+    }
+  } catch (err) {
+    toastStore.add(err.response?.data?.error || 'Erro ao consultar estado do pagamento.', 'error');
+  } finally {
+    loading.value = false;
+  }
 };
 
 const fetchWalletSummary = async () => {
@@ -739,16 +872,14 @@ const handleInitiatePayment = async () => {
   phoneError.value = '';
   const cleaned = phoneNumber.value.replace(/\D/g, '');
 
-  if (selectedMethod.value === 'mpesa') {
-    if (!/^(84|85)\d{7}$/.test(cleaned)) {
-      phoneError.value = 'Número M-Pesa inválido. Insira um número Vodacom (começando por 84 ou 85).';
-      return;
-    }
-  } else if (selectedMethod.value === 'emola') {
-    if (!/^(86|87)\d{7}$/.test(cleaned)) {
-      phoneError.value = 'Número eMola inválido. Insira um número Movitel (começando por 86 ou 87).';
-      return;
-    }
+  if (selectedMethod.value !== 'mpesa') {
+    phoneError.value = 'Este método encontra-se em integração. Por favor seleccione M-Pesa ou Carteira Digital.';
+    return;
+  }
+
+  if (!/^(84|85)\d{7}$/.test(cleaned)) {
+    phoneError.value = 'Número M-Pesa inválido. Insira um número Vodacom (começando por 84 ou 85).';
+    return;
   }
 
   if (!customAmount.value || customAmount.value <= 0) {
@@ -848,7 +979,7 @@ const cancelPayment = () => {
   stopStatusChecking();
   step.value = 'phone';
   pinInput.value = '';
-  toastStore.add('Transação cancelada no telemóvel.', 'info');
+  toastStore.add('Operação interrompida. Caso já tenha autorizado no telemóvel, aguarde ou consulte o seu histórico.', 'info');
 };
 
 const printReceipt = () => {
