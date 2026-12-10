@@ -51,6 +51,12 @@
         ></div>
       </div>
 
+      <!-- Hero image loading spinner -->
+      <div v-if="heroLoading" class="hero-loading-overlay">
+        <div class="hero-spinner"></div>
+        <span class="hero-loading-text">A carregar...</span>
+      </div>
+
       <div class="hero-content animate-fade-in" style="z-index: 2; position: relative;">
         <h1 
           ref="heroTitleRef" 
@@ -707,7 +713,7 @@
 
 <script setup>
 import { API_URL } from '../services/api';
-import { ref, onMounted, onUnmounted, computed, nextTick } from 'vue';
+import { ref, onMounted, onUnmounted, computed, nextTick, watch } from 'vue';
 import axios from 'axios';
 import { useRouter } from 'vue-router';
 import { useToastStore } from '../stores/toastStore';
@@ -1175,6 +1181,26 @@ const heroImagesList = computed(() => {
   return heroImage.value ? [heroImage.value] : [];
 });
 
+const heroLoading = ref(true);
+
+// Preload hero images; spinner until the first one is ready
+watch(heroImagesList, (list) => {
+  if (!list || list.length === 0) {
+    heroLoading.value = false;
+    return;
+  }
+  heroLoading.value = true;
+  // Preload all slides so slideshow transitions are smooth
+  list.forEach((url) => {
+    const img = new Image();
+    img.src = url;
+  });
+  const first = new Image();
+  first.onload = () => { heroLoading.value = false; };
+  first.onerror = () => { heroLoading.value = false; };
+  first.src = list[0];
+}, { immediate: true });
+
 const restartSlideshow = () => {
   if (intervalId) clearInterval(intervalId);
   activeIndex.value = 0;
@@ -1473,6 +1499,38 @@ onUnmounted(() => {
 
 .hero-bg-slide.active {
   opacity: 1;
+}
+
+.hero-loading-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background-color: var(--gobid-black);
+}
+
+.hero-spinner {
+  width: 52px;
+  height: 52px;
+  border: 4px solid rgba(255, 255, 255, 0.15);
+  border-top-color: var(--gobid-green);
+  border-radius: 50%;
+  animation: heroSpin 0.8s linear infinite;
+}
+
+@keyframes heroSpin {
+  to { transform: rotate(360deg); }
+}
+
+.hero-loading-text {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
 }
 
 .hero-eyebrow {
