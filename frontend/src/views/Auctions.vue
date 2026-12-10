@@ -245,6 +245,7 @@
         <div
           v-for="auction in auctions"
           :key="auction.id"
+          v-reveal
           class="card auction-card"
           @click="goToAuction(auction._id)"
         >

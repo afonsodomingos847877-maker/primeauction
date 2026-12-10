@@ -98,7 +98,7 @@
     </section>
 
     <!-- Search Section (Pesquisar Leilões) -->
-    <section class="search-section" id="search-section">
+    <section v-reveal class="search-section" id="search-section">
       <div class="container">
         <h2 class="search-section-title">Pesquisar Leilões de Veículos</h2>
         <form @submit.prevent="handleSearch" class="search-bar-form">
@@ -183,7 +183,7 @@
     </section>
 
     <!-- Timed Auction Banner (GoBid Style) -->
-    <section class="timed-auction-banner">
+    <section v-reveal class="timed-auction-banner">
       <div class="container">
         <div class="timed-banner-content">
           <div class="timed-banner-text">
@@ -202,7 +202,7 @@
     </section>
 
     <!-- Sell Section (Yellow Banner - GoBid Style) -->
-    <section class="sell-section">
+    <section v-reveal class="sell-section">
       <div class="container">
         <div class="sell-content">
           <div class="sell-text">
@@ -247,7 +247,7 @@
     </section>
 
     <!-- Bring Your Car to Branch Section -->
-    <section class="branch-section" id="branch-section">
+    <section v-reveal class="branch-section" id="branch-section">
       <div class="container">
         <div class="branch-content">
           <div class="branch-text">
@@ -291,7 +291,7 @@
     </section>
 
     <!-- Partners Section -->
-    <section class="partners-section">
+    <section v-reveal class="partners-section">
       <div class="partners-marquee-wrapper">
         <div class="partners-marquee-track">
           <!-- Original set -->
@@ -327,7 +327,7 @@
     </section>
 
     <!-- Horizontal Interactive Day Calendar Bar (Matches user reference) -->
-    <section class="horizontal-calendar-section" id="day-calendar">
+    <section v-reveal class="horizontal-calendar-section" id="day-calendar">
       <div class="container">
         <div class="calendar-bar-header">
           <div class="calendar-bar-title-group">
@@ -392,7 +392,7 @@
     </section>
 
     <!-- Live Auctions Section (Leilões ao Vivo) -->
-    <section class="live-events-section">
+    <section v-reveal class="live-events-section">
       <div class="container">
         <div class="section-header">
           <h2 class="section-title-premium">
@@ -481,7 +481,7 @@
     </section>
 
     <!-- Daily Timed Auctions Section -->
-    <section class="featured-sales-section">
+    <section v-reveal class="featured-sales-section">
       <div class="container">
         <div class="section-header">
           <h2 class="section-title-premium">
@@ -559,7 +559,7 @@
     </section>
 
     <!-- Upcoming Auctions Section (Leilões por Vir / Próximos Leilões) -->
-    <section class="upcoming-auctions-section" id="upcoming-auctions">
+    <section v-reveal class="upcoming-auctions-section" id="upcoming-auctions">
       <div class="container">
         <div class="section-header">
           <h2 class="section-title-premium">Leilões por Vir</h2>
@@ -613,7 +613,7 @@
     </section>
 
     <!-- What others are interested in Section -->
-    <section class="interests-section">
+    <section v-reveal class="interests-section">
       <div class="container">
         <h2 class="section-title-premium">
           <Eye :size="22" class="section-icon" />
@@ -671,7 +671,7 @@
 
 
     <!-- Newsletter Section (Green GoBid Style) -->
-    <section class="newsletter-section">
+    <section v-reveal class="newsletter-section">
       <div class="newsletter-container">
         <h2 class="newsletter-title">
           <Mail :size="22" class="newsletter-title-icon" />
