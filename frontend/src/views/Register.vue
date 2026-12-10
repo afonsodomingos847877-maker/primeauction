@@ -162,7 +162,7 @@ const handleRegister = async () => {
     authStore.token = res.data.token;
     authStore.user = res.data.user;
     localStorage.setItem('token', res.data.token);
-    toastStore.success('Conta criada com sucesso! ✓');
+    toastStore.success('Conta criada com sucesso!');
     router.push('/');
   } catch (err) {
     toastStore.error(err.response?.data?.error || 'Erro ao criar conta. Tente novamente.');
@@ -184,7 +184,7 @@ onMounted(() => {
   if (token) {
     localStorage.setItem('token', token);
     authStore.fetchUser();
-    toastStore.success(`Bem-vindo, ${authStore.user?.name}! ✓`);
+    toastStore.success(`Bem-vindo, ${authStore.user?.name}!`);
     router.push(authStore.isAdmin ? '/admin' : '/');
     
     // Limpar token da URL

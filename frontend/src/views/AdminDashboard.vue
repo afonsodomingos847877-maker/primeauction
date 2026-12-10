@@ -13,7 +13,7 @@
             @click="mobileMenuOpen = !mobileMenuOpen"
             style="border-radius: 9999px; padding: 0.45rem 0.9rem;"
           >
-            ☰ {{ mobileMenuOpen ? 'Fechar Menu' : 'Menu Lateral' }}
+            <Menu :size="16" style="vertical-align:-3px" /> {{ mobileMenuOpen ? 'Fechar Menu' : 'Menu Lateral' }}
           </button>
           <button 
             v-if="activeTab !== 'create-auction'"
@@ -22,7 +22,7 @@
             @click="setActiveTab('create-auction')"
             style="display: flex; align-items: center; gap: 0.35rem;"
           >
-            ➕ Novo Leilão
+            <Plus :size="16" style="vertical-align:-3px" /> Novo Leilão
           </button>
         </div>
       </div>
@@ -39,7 +39,8 @@
               @click="isSidebarCollapsed = !isSidebarCollapsed"
               :title="isSidebarCollapsed ? 'Expandir Menu' : 'Recolher Menu'"
             >
-              {{ isSidebarCollapsed ? '▶' : '◀' }}
+              <ChevronRight v-if="isSidebarCollapsed" :size="16" />
+              <ChevronLeft v-else :size="16" />
             </button>
           </div>
 
@@ -51,7 +52,7 @@
               @click="setActiveTab('overview')"
               title="Visão Geral & Métricas"
             >
-              <span class="sidebar-icon">📊</span>
+              <span class="sidebar-icon"><BarChart3 :size="20" /></span>
               <span class="sidebar-text" v-if="!isSidebarCollapsed">Visão Geral</span>
             </button>
 
@@ -62,7 +63,7 @@
               @click="setActiveTab('auctions')"
               title="Gerir Todos os Leilões"
             >
-              <span class="sidebar-icon">🏷️</span>
+              <span class="sidebar-icon"><Tag :size="20" /></span>
               <span class="sidebar-text" v-if="!isSidebarCollapsed">Leilões</span>
               <span class="sidebar-badge" v-if="!isSidebarCollapsed">{{ auctions.length }}</span>
             </button>
@@ -74,7 +75,7 @@
               @click="setActiveTab('create-auction')"
               title="Criar Novo Leilão"
             >
-              <span class="sidebar-icon">➕</span>
+              <span class="sidebar-icon"><Plus :size="20" /></span>
               <span class="sidebar-text" v-if="!isSidebarCollapsed">Criar Leilão</span>
             </button>
 
@@ -85,7 +86,7 @@
               @click="setActiveTab('proposals')"
               title="Propostas de Venda"
             >
-              <span class="sidebar-icon">📥</span>
+              <span class="sidebar-icon"><Inbox :size="20" /></span>
               <span class="sidebar-text" v-if="!isSidebarCollapsed">Propostas</span>
               <span class="sidebar-badge badge-warning" v-if="!isSidebarCollapsed && pendingProposalsCount > 0">
                 {{ pendingProposalsCount }}
@@ -99,7 +100,7 @@
               @click="setActiveTab('users')"
               title="Utilizadores Registados"
             >
-              <span class="sidebar-icon">👥</span>
+              <span class="sidebar-icon"><Users :size="20" /></span>
               <span class="sidebar-text" v-if="!isSidebarCollapsed">Utilizadores</span>
               <span class="sidebar-badge" v-if="!isSidebarCollapsed">{{ users.length }}</span>
             </button>
@@ -111,7 +112,7 @@
               @click="setActiveTab('payments')"
               title="Pagamentos M-Pesa"
             >
-              <span class="sidebar-icon">💳</span>
+              <span class="sidebar-icon"><CreditCard :size="20" /></span>
               <span class="sidebar-text" v-if="!isSidebarCollapsed">Pagamentos</span>
               <span class="sidebar-badge" v-if="!isSidebarCollapsed">{{ mpesaPayments.length }}</span>
             </button>
@@ -123,7 +124,7 @@
               @click="setActiveTab('withdrawals')"
               title="Gestão de Levantamentos & Carteira"
             >
-              <span class="sidebar-icon">🏦</span>
+              <span class="sidebar-icon"><Landmark :size="20" /></span>
               <span class="sidebar-text" v-if="!isSidebarCollapsed">Levantamentos</span>
               <span class="sidebar-badge badge-warning" v-if="!isSidebarCollapsed && pendingWithdrawalsCount > 0">
                 {{ pendingWithdrawalsCount }}
@@ -137,7 +138,7 @@
               @click="setActiveTab('homepage')"
               title="Página Inicial & Banners"
             >
-              <span class="sidebar-icon">🖼️</span>
+              <span class="sidebar-icon"><Images :size="20" /></span>
               <span class="sidebar-text" v-if="!isSidebarCollapsed">Página Inicial</span>
             </button>
 
@@ -148,7 +149,7 @@
               @click="setActiveTab('partners')"
               title="Parceiros Oficiais"
             >
-              <span class="sidebar-icon">🤝</span>
+              <span class="sidebar-icon"><Handshake :size="20" /></span>
               <span class="sidebar-text" v-if="!isSidebarCollapsed">Parceiros</span>
               <span class="sidebar-badge" v-if="!isSidebarCollapsed">{{ partnersForm.length }}</span>
             </button>
@@ -160,7 +161,7 @@
               @click="setActiveTab('support')"
               title="Suporte & Tickets"
             >
-              <span class="sidebar-icon">🎫</span>
+              <span class="sidebar-icon"><Ticket :size="20" /></span>
               <span class="sidebar-text" v-if="!isSidebarCollapsed">Suporte</span>
               <span class="sidebar-badge badge-danger" v-if="!isSidebarCollapsed && pendingTicketsCount > 0">
                 {{ pendingTicketsCount }}
@@ -174,7 +175,7 @@
               @click="setActiveTab('newsletter')"
               title="Subscritores da Newsletter"
             >
-              <span class="sidebar-icon">📧</span>
+              <span class="sidebar-icon"><Mail :size="20" /></span>
               <span class="sidebar-text" v-if="!isSidebarCollapsed">Newsletter</span>
               <span class="sidebar-badge" v-if="!isSidebarCollapsed">{{ subscribers.length }}</span>
             </button>
@@ -188,7 +189,7 @@
               @click="setActiveTab('all')"
               title="Ver Todas as Secções em Modo Contínuo"
             >
-              <span class="sidebar-icon">👁️</span>
+              <span class="sidebar-icon"><Eye :size="20" /></span>
               <span class="sidebar-text" v-if="!isSidebarCollapsed">Ver Tudo</span>
             </button>
           </nav>
@@ -199,7 +200,7 @@
           <!-- BREADCRUMB / INDICADOR DA SECÇÃO ACTIVA -->
           <div class="section-breadcrumb-bar">
             <div class="breadcrumb-left">
-              <span class="breadcrumb-icon" style="font-size: 1.35rem;">{{ activeTabMeta.icon }}</span>
+              <span class="breadcrumb-icon" style="display: inline-flex; align-items: center; color: var(--btn-primary-bg, #2563eb);"><component :is="activeTabMeta.icon" :size="22" /></span>
               <div>
                 <span class="breadcrumb-tag">Secção Actual</span>
                 <h3 class="breadcrumb-title">{{ activeTabMeta.title }}</h3>
@@ -212,7 +213,7 @@
                 class="btn btn-sm btn-primary btn-pill" 
                 @click="setActiveTab('create-auction')"
               >
-                ➕ Criar Leilão
+                <Plus :size="15" style="vertical-align:-2px" /> Criar Leilão
               </button>
               <button 
                 v-if="activeTab !== 'overview'"
@@ -220,7 +221,7 @@
                 class="btn btn-sm btn-secondary btn-pill" 
                 @click="setActiveTab('overview')"
               >
-                📊 Visão Geral
+                <BarChart3 :size="15" style="vertical-align:-2px" /> Visão Geral
               </button>
             </div>
           </div>
@@ -703,13 +704,13 @@
                   <label class="form-label">Nível de Estado</label>
                   <select v-model="form.vehicleSpecs.conditionLevel" class="form-input">
                     <option value="">Selecione o nível</option>
-                    <option value="1">⭐⭐⭐⭐ Nível 1 - Excelente</option>
-                    <option value="2">⭐⭐⭐ Nível 2 - Bom</option>
-                    <option value="3">⭐⭐ Nível 3 - Regular</option>
-                    <option value="4">⭐ Nível 4 - Para Peças</option>
+                    <option value="1">Nível 1 - Excelente</option>
+                    <option value="2">Nível 2 - Bom</option>
+                    <option value="3">Nível 3 - Regular</option>
+                    <option value="4">Nível 4 - Para Peças</option>
                   </select>
                   <button type="button" @click="showConditionLevelModal" class="info-link-btn">
-                    ℹ️ Ver detalhes dos níveis
+                    <Info :size="14" style="vertical-align:-2px" /> Ver detalhes dos níveis
                   </button>
                 </div>
               </div>
@@ -737,7 +738,7 @@
 
             <div class="form-row">
               <div class="form-group full">
-                <label class="form-label">Província / Localização 📍</label>
+                <label class="form-label"><MapPin :size="14" style="vertical-align:-2px" /> Província / Localização</label>
                 <select v-model="form.location" class="form-input" required>
                   <option v-for="prov in provincesList" :key="prov" :value="prov">
                     {{ prov }}
@@ -781,7 +782,7 @@
                   <img :src="imgUrl" class="thumb-img" alt="Miniatura" />
                   <button type="button" class="btn-remove-thumb" @click="removeImage(idx)" title="Remover imagem">×</button>
                   <button type="button" class="btn-set-cover" @click="setCoverImage(imgUrl)" title="Definir como imagem de capa">
-                    {{ form.imageUrl === imgUrl ? '★ Principal' : 'Definir Capa' }}
+                    {{ editForm.imageUrl === imgUrl || form.imageUrl === imgUrl ? 'Principal' : 'Definir Capa' }}
                   </button>
                 </div>
               </div>
@@ -803,14 +804,14 @@
                 </option>
               </datalist>
               <button type="button" @click="generateDescription" class="btn-sm" style="margin-top: 0.5rem;">
-                📝 Gerar descrição automática
+                <FileText :size="16" style="vertical-align:-3px" /> Gerar descrição automática
               </button>
             </div>
 
             <!-- Opção Disponível de Imediato (Começar Agora) -->
             <div class="start-immediately-banner" style="margin-bottom: 1.25rem; padding: 0.85rem 1.1rem; background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 10px; display: flex; align-items: center; justify-content: space-between; gap: 1rem;">
               <div style="display: flex; align-items: center; gap: 0.75rem;">
-                <span style="font-size: 1.4rem;">⚡</span>
+                <span style="font-size: 1.4rem; display: inline-flex;"><Zap :size="22" color="#16a34a" /></span>
                 <div>
                   <div style="font-weight: 700; color: #166534; font-size: 0.95rem;">Disponível de Imediato (Activo Agora)</div>
                   <div style="font-size: 0.8rem; color: #15803d;">O leilão fica imediatamente activo no site para receber lances logo após a criação.</div>
@@ -818,7 +819,7 @@
               </div>
               <label style="cursor: pointer; display: flex; align-items: center; gap: 0.5rem; user-select: none;">
                 <input type="checkbox" v-model="formStartImmediately" @change="handleStartImmediatelyToggle" style="width: 1.25rem; height: 1.25rem; accent-color: #16a34a; cursor: pointer;" />
-                <span style="font-weight: 700; font-size: 0.85rem; color: #166534;">{{ formStartImmediately ? '✓ Sim (Imediato)' : 'Agendar Data' }}</span>
+                <span style="font-weight: 700; font-size: 0.85rem; color: #166534;"><Check v-if="formStartImmediately" :size="14" style="vertical-align:-2px; color:#16a34a" /> {{ formStartImmediately ? 'Sim (Imediato)' : 'Agendar Data' }}</span>
               </label>
             </div>
 
@@ -833,7 +834,7 @@
                   :style="formStartImmediately ? 'background: #f3f4f6; color: #6b7280; cursor: not-allowed;' : ''"
                   :min="getMinDateTime()"
                 />
-                <small class="form-help" style="font-size: 0.75rem; color: #15803d; margin-top: 0.25rem; display: block;" v-if="formStartImmediately">🟢 Inicia imediatamente ao criar (status: Activo)</small>
+                <small class="form-help" style="font-size: 0.75rem; color: #15803d; margin-top: 0.25rem; display: block;" v-if="formStartImmediately"><CheckCircle2 :size="13" style="vertical-align:-2px" /> Inicia imediatamente ao criar (status: Activo)</small>
                 <small class="form-help" style="font-size: 0.75rem; color: #666; margin-top: 0.25rem; display: block;" v-else>Defina a data futura para agendar</small>
               </div>
               <div class="form-group" style="margin-bottom: 0;">
@@ -851,10 +852,10 @@
 
             <div class="form-actions">
               <button type="button" @click="clearForm" class="btn btn-secondary btn-pill">
-                🗑️ Limpar Tudo
+                <Trash2 :size="16" style="vertical-align:-3px" /> Limpar Tudo
               </button>
               <button type="submit" class="btn btn-primary btn-pill" :disabled="creating">
-                {{ creating ? 'A criar...' : '✓ Criar Leilão' }}
+                <Check v-if="!creating" :size="15" style="vertical-align:-2px" /> {{ creating ? 'A criar...' : 'Criar Leilão' }}
               </button>
             </div>
           </form>
@@ -1064,7 +1065,7 @@
                   </td>
                   <td>
                     <span class="badge" style="background: rgba(16, 185, 129, 0.15); color: #059669; font-weight: 700; font-size: 0.75rem; border-radius: 6px;">
-                      {{ pay.type === 'auction_settlement' ? '🏆 Liquidação' : '🎫 Taxa de Participação' }}
+                      {{ pay.type === 'auction_settlement' ? 'Liquidação' : 'Taxa de Participação' }}
                     </span>
                   </td>
                   <td>
@@ -1077,7 +1078,7 @@
                   <td class="price-cell" style="color: #16a34a; font-weight: 700;">{{ formatCurrency(pay.amount) }}</td>
                   <td>
                     <span :class="['badge', pay.status === 'completed' ? 'badge-active' : ['failed', 'cancelled', 'expired'].includes(pay.status) ? 'badge-ended' : 'badge-upcoming']">
-                      {{ pay.internalState || (pay.status === 'completed' ? 'COMPLETADO ✓' : pay.status.toUpperCase()) }}
+                      {{ pay.internalState || (pay.status === 'completed' ? 'COMPLETADO' : pay.status.toUpperCase()) }}
                     </span>
                   </td>
                   <td>{{ new Date(pay.createdAt).toLocaleString('pt-MZ') }}</td>
@@ -1090,7 +1091,7 @@
                         style="padding: 0.2rem 0.45rem; font-size: 0.72rem;"
                         title="Consultar estado na M-Pesa Open API"
                       >
-                        🔄 Estado
+                        <RefreshCw :size="13" style="vertical-align:-2px" /> Estado
                       </button>
                       <button
                         v-if="pay.provider === 'mpesa_open_api_v2' && ['completed', 'partially_reversed'].includes(pay.status)"
@@ -1099,7 +1100,7 @@
                         style="padding: 0.2rem 0.45rem; font-size: 0.72rem;"
                         title="Solicitar reversão M-Pesa"
                       >
-                        ↩ Reverter
+                        <Undo2 :size="13" style="vertical-align:-2px" /> Reverter
                       </button>
                       <span v-if="pay.provider !== 'mpesa_open_api_v2'" style="font-size: 0.72rem; color: var(--text-light);">Sandbox</span>
                     </div>
@@ -1126,7 +1127,7 @@
               <input 
                 type="text" 
                 v-model="auctionSearchQuery" 
-                placeholder="🔍 Buscar leilões..." 
+                placeholder="Buscar leilões..." 
                 class="filter-input"
               />
             </div>
@@ -1168,7 +1169,7 @@
                   <th>Estado</th>
                   <th>Preço Inicial</th>
                   <th>Lance Actual</th>
-                  <th>Taxa Part. 🎫</th>
+                  <th>Taxa Part.</th>
                   <th>Data Início</th>
                   <th>Data Fim</th>
                   <th>Lances</th>
@@ -1214,31 +1215,31 @@
                         @click="openEditModal(auction)"
                         class="btn btn-sm btn-primary"
                         title="Editar leilão"
-                      >✏️</button>
+                      ><Pencil :size="14" /></button>
                       <button
                         v-if="auction.status === 'upcoming'"
                         @click="activateAuctionImmediately(auction._id)"
                         class="btn btn-sm"
                         style="background: #16a34a; color: white; font-weight: 600; padding: 0.25rem 0.5rem; display: inline-flex; align-items: center; gap: 0.25rem;"
                         title="Tornar disponível de imediato"
-                      >⚡ Activar</button>
+                      ><Zap :size="14" /> Activar</button>
                       <button
                         v-if="auction.status === 'active'"
                         @click="openExtendModal(auction)"
                         class="btn btn-sm btn-extend"
                         title="Estender prazo do leilão"
-                      >⏱</button>
+                      ><Timer :size="16" /></button>
                       <button
                         v-if="auction.status === 'active'"
                         @click="endAuction(auction._id)"
                         class="btn btn-sm btn-warning"
                         title="Terminar leilão"
-                      >🛑</button>
+                      ><CircleStop :size="16" /></button>
                       <button
                         @click="deleteAuction(auction._id)"
                         class="btn btn-sm btn-danger"
                         title="Apagar leilão"
-                      >🗑️</button>
+                      ><Trash2 :size="16" /></button>
                     </div>
                   </td>
                 </tr>
@@ -1271,7 +1272,7 @@
               
               <!-- Desktop Images Group -->
               <div class="settings-group-card">
-                <span class="group-title-label">🖥️ Imagens para Desktop / Geral</span>
+                <span class="group-title-label"><Monitor :size="15" style="vertical-align:-2px" /> Imagens para Desktop / Geral</span>
                 
                 <div class="form-group">
                   <div style="display: flex; gap: 0.5rem;">
@@ -1303,7 +1304,7 @@
 
               <!-- Mobile Images Group -->
               <div class="settings-group-card" style="margin-top: 1rem; margin-bottom: 1.5rem;">
-                <span class="group-title-label">📱 Imagens para Telemóvel / Mobile</span>
+                <span class="group-title-label"><Smartphone :size="15" style="vertical-align:-2px" /> Imagens para Telemóvel / Mobile</span>
                 
                 <div class="form-group">
                   <div style="display: flex; gap: 0.5rem;">
@@ -1335,7 +1336,7 @@
 
               <button class="btn btn-primary btn-pill" @click="saveHomepageSettings" :disabled="savingHomepage">
                 <span v-if="savingHomepage" class="btn-spinner"></span>
-                {{ savingHomepage ? 'A guardar...' : '💾 Guardar Configurações da Home' }}
+                <Save v-if="!savingHomepage" :size="15" style="vertical-align:-2px" /> {{ savingHomepage ? 'A guardar...' : 'Guardar Configurações da Home' }}
               </button>
             </div>
 
@@ -1350,13 +1351,13 @@
                   class="btn-mode" 
                   :class="{ active: previewMode === 'desktop' }" 
                   @click="previewMode = 'desktop'"
-                >🖥️ Desktop</button>
+                ><Monitor :size="14" style="vertical-align:-2px" /> Desktop</button>
                 <button 
                   type="button" 
                   class="btn-mode" 
                   :class="{ active: previewMode === 'mobile' }" 
                   @click="previewMode = 'mobile'"
-                >📱 Telemóvel</button>
+                ><Smartphone :size="14" style="vertical-align:-2px" /> Telemóvel</button>
               </div>
 
               <div
@@ -1399,13 +1400,13 @@
                 <input type="url" v-model="partner.website" class="form-input partner-input" placeholder="Website do Parceiro (https://...)" />
                 <div style="display: flex; gap: 0.5rem; align-items: center;">
                   <input type="url" v-model="partner.logoUrl" class="form-input partner-input" placeholder="URL do Logótipo" style="margin-bottom: 0;" />
-                  <button type="button" @click="triggerPartnerLogoUpload(idx)" class="btn btn-sm" style="flex-shrink: 0; white-space: nowrap; background: #f3f4f6; border: 1px solid #e5e7eb; color: var(--text-secondary); font-size:0.75rem;">📂 Carregar</button>
+                  <button type="button" @click="triggerPartnerLogoUpload(idx)" class="btn btn-sm" style="flex-shrink: 0; white-space: nowrap; background: #f3f4f6; border: 1px solid #e5e7eb; color: var(--text-secondary); font-size:0.75rem;"><FolderOpen :size="13" style="vertical-align:-2px" /> Carregar</button>
                   <input type="file" :ref="el => partnerFileInputs[idx] = el" accept="image/*" style="display:none" @change="handlePartnerLogoUpload($event, idx)" />
                 </div>
               </div>
 
               <!-- Remove Button -->
-              <button type="button" @click="removePartner(idx)" class="btn btn-sm btn-danger" style="flex-shrink:0; align-self: flex-start;">✕</button>
+              <button type="button" @click="removePartner(idx)" class="btn btn-sm btn-danger" style="flex-shrink:0; align-self: flex-start;"><X :size="14" /></button>
             </div>
           </div>
 
@@ -1416,7 +1417,7 @@
             <button type="button" @click="addPartner" class="btn btn-secondary btn-pill btn-sm">+ Adicionar Parceiro</button>
             <button type="button" @click="savePartners" :disabled="savingPartners" class="btn btn-primary btn-pill btn-sm">
               <span v-if="savingPartners" class="btn-spinner"></span>
-              {{ savingPartners ? 'A guardar...' : '💾 Guardar Parceiros' }}
+              <Save v-if="!savingPartners" :size="15" style="vertical-align:-2px" /> {{ savingPartners ? 'A guardar...' : 'Guardar Parceiros' }}
             </button>
           </div>
         </div>
@@ -1450,8 +1451,8 @@
                 <tr v-for="ticket in tickets" :key="ticket._id">
                   <td>
                     <div style="display: flex; flex-direction: column; gap: 2px;">
-                      <span v-if="ticket.email" style="font-weight: 600; font-size: 0.85rem; color: var(--text-primary);">📧 {{ ticket.email }}</span>
-                      <span v-if="ticket.phone" style="font-size: 0.8rem; color: var(--text-light);">📞 {{ ticket.phone }}</span>
+                      <span v-if="ticket.email" style="font-weight: 600; font-size: 0.85rem; color: var(--text-primary);"><Mail :size="13" style="vertical-align:-2px" /> {{ ticket.email }}</span>
+                      <span v-if="ticket.phone" style="font-size: 0.8rem; color: var(--text-light);"><Phone :size="13" style="vertical-align:-2px" /> {{ ticket.phone }}</span>
                       <span v-if="!ticket.email && !ticket.phone" style="font-style: italic; font-size: 0.8rem; color: var(--text-light);">Anónimo</span>
                     </div>
                   </td>
@@ -1473,7 +1474,7 @@
                         :class="['btn', 'btn-sm', ticket.status === 'resolved' ? 'btn-secondary' : 'btn-primary']"
                         style="padding: 0.25rem 0.5rem; font-size: 0.75rem;"
                       >
-                        {{ ticket.status === 'resolved' ? 'Reabrir' : '✓ Resolver' }}
+                        {{ ticket.status === 'resolved' ? 'Reabrir' : 'Resolver' }}
                       </button>
                       <button
                         @click="confirmDeleteTicket(ticket._id)"
@@ -1528,7 +1529,7 @@
                 </tr>
                 <tr v-for="sub in filteredSubscribers" :key="sub._id">
                   <td style="font-weight: 600; font-size: 0.85rem; color: var(--text-primary);">
-                    📧 {{ sub.email }}
+                    <Mail :size="13" style="vertical-align:-2px" /> {{ sub.email }}
                   </td>
                   <td style="font-size: 0.8rem; color: var(--text-light); white-space: nowrap;">
                     {{ formatTicketDate(sub.createdAt) }}
@@ -1748,7 +1749,7 @@
                         style="padding: 0.25rem 0.5rem; font-size: 0.75rem; background: #15803d;"
                         title="Marcar como transferido para o cliente"
                       >
-                        ✓ Concluir
+                        <Check :size="13" style="vertical-align:-2px" /> Concluir
                       </button>
                       <button 
                         v-if="w.status === 'pending'"
@@ -1757,7 +1758,7 @@
                         style="padding: 0.25rem 0.5rem; font-size: 0.75rem;"
                         title="Marcar em processamento bancário"
                       >
-                        ⏳ Processar
+                        <Clock :size="13" style="vertical-align:-2px" /> Processar
                       </button>
                       <button 
                         @click="handleProcessWithdrawal(w._id, 'rejected')" 
@@ -1765,7 +1766,7 @@
                         style="padding: 0.25rem 0.5rem; font-size: 0.75rem;"
                         title="Rejeitar e devolver saldo ao cliente"
                       >
-                        ✕ Rejeitar
+                        <X :size="13" style="vertical-align:-2px" /> Rejeitar
                       </button>
                     </div>
                     <span v-else style="font-size: 0.75rem; color: var(--text-light);">Finalizado</span>
@@ -1784,7 +1785,7 @@
       <div v-if="showConfirmModal" class="custom-modal-overlay" @click.self="closeConfirm">
         <div class="custom-modal-card animate-scale-in">
           <div class="modal-header-row">
-            <span class="modal-title-icon">⚠️</span>
+            <span class="modal-title-icon"><TriangleAlert :size="22" /></span>
             <h4>{{ confirmTitle }}</h4>
           </div>
           <div class="modal-body">
@@ -1805,12 +1806,12 @@
       <div v-if="showExtendModal" class="custom-modal-overlay" @click.self="closeExtendModal">
         <div class="custom-modal-card extend-modal-card animate-scale-in">
           <div class="modal-header-row">
-            <span class="modal-title-icon">⏱</span>
+            <span class="modal-title-icon"><Timer :size="22" /></span>
             <h4>Estender Leilão</h4>
-            <button type="button" class="wizard-close-btn" @click="closeExtendModal" aria-label="Fechar">✕</button>
+            <button type="button" class="wizard-close-btn" @click="closeExtendModal" aria-label="Fechar"><X :size="18" /></button>
           </div>
           <div class="modal-body">
-            <p class="extend-auction-name">📦 {{ extendTargetAuction?.title }}</p>
+            <p class="extend-auction-name"><Package :size="16" style="vertical-align:-3px" /> {{ extendTargetAuction?.title }}</p>
             <p class="extend-current-end">
               Termina actualmente em:
               <strong>{{ extendTargetAuction ? new Date(extendTargetAuction.endTime).toLocaleString('pt-MZ') : '' }}</strong>
@@ -1838,7 +1839,7 @@
             </div>
 
             <p v-if="extendCustomDateTime" class="extend-preview">
-              ✅ Nova data de término: <strong>{{ new Date(extendCustomDateTime).toLocaleString('pt-MZ') }}</strong>
+              <CheckCircle2 :size="15" style="vertical-align:-2px; color:#16a34a" /> Nova data de término: <strong>{{ new Date(extendCustomDateTime).toLocaleString('pt-MZ') }}</strong>
             </p>
           </div>
           <div class="modal-footer">
@@ -1850,7 +1851,7 @@
               :disabled="!extendCustomDateTime || extendingAuction"
             >
               <span v-if="extendingAuction" class="btn-spinner"></span>
-              {{ extendingAuction ? 'A guardar...' : '✓ Confirmar Extensão' }}
+              <Check v-if="!extendingAuction" :size="15" style="vertical-align:-2px" /> {{ extendingAuction ? 'A guardar...' : 'Confirmar Extensão' }}
             </button>
           </div>
         </div>
@@ -1862,9 +1863,9 @@
       <div v-if="showEditModal" class="custom-modal-overlay" @click.self="closeEditModal">
         <div class="custom-modal-card extend-modal-card animate-scale-in" style="max-width: 680px; width: 90%;">
           <div class="modal-header-row">
-            <span class="modal-title-icon">✏️</span>
+            <span class="modal-title-icon"><Pencil :size="22" /></span>
             <h4>Editar Leilão</h4>
-            <button type="button" class="wizard-close-btn" @click="closeEditModal" aria-label="Fechar">✕</button>
+            <button type="button" class="wizard-close-btn" @click="closeEditModal" aria-label="Fechar"><X :size="18" /></button>
           </div>
           
           <form @submit.prevent="submitEditAuction" class="modal-body" style="display: flex; flex-direction: column; gap: 1rem; max-height: 75vh; overflow-y: auto; padding-right: 0.5rem; text-align: left;">
@@ -1883,7 +1884,7 @@
                 </select>
               </div>
               <div class="form-group" style="margin-bottom: 0;">
-                <label class="form-label">Província 📍</label>
+                <label class="form-label"><MapPin :size="14" style="vertical-align:-2px" /> Província</label>
                 <select v-model="editForm.location" class="form-input" required>
                   <option v-for="prov in provincesList" :key="prov" :value="prov">
                     {{ prov }}
@@ -1992,7 +1993,7 @@
                   <img :src="imgUrl" class="thumb-img" alt="Miniatura" />
                   <button type="button" class="btn-remove-thumb" @click="removeEditImage(idx)" title="Remover imagem">×</button>
                   <button type="button" class="btn-set-cover" @click="setEditCoverImage(imgUrl)" title="Definir como imagem de capa">
-                    {{ editForm.imageUrl === imgUrl ? '★ Principal' : 'Definir Capa' }}
+                    {{ editForm.imageUrl === imgUrl ? 'Principal' : 'Definir Capa' }}
                   </button>
                 </div>
               </div>
@@ -2033,7 +2034,7 @@
               <button type="button" @click="closeEditModal" class="btn btn-secondary btn-pill btn-sm">Cancelar</button>
               <button type="submit" class="btn btn-primary btn-pill btn-sm" :disabled="updatingAuction">
                 <span v-if="updatingAuction" class="btn-spinner"></span>
-                {{ updatingAuction ? 'A guardar...' : '💾 Guardar Alterações' }}
+                <Save v-if="!updatingAuction" :size="15" style="vertical-align:-2px" /> {{ updatingAuction ? 'A guardar...' : 'Guardar Alterações' }}
               </button>
             </div>
           </form>
@@ -2050,13 +2051,13 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
             </svg>
             <h4>Níveis de Estado do Veículo</h4>
-            <button type="button" class="wizard-close-btn" @click="closeConditionModal" aria-label="Fechar">✕</button>
+            <button type="button" class="wizard-close-btn" @click="closeConditionModal" aria-label="Fechar"><X :size="18" /></button>
           </div>
           
           <div class="modal-body condition-modal-body">
             <div v-for="(level, key) in conditionLevels" :key="key" class="condition-level-card" :style="{ borderLeftColor: level.color }">
               <div class="condition-level-header">
-                <span class="condition-level-emoji">{{ level.emoji }}</span>
+                <span class="condition-level-emoji"><Star v-for="i in level.stars" :key="i" :size="16" fill="#f59e0b" color="#f59e0b" /></span>
                 <div class="condition-level-info">
                   <h5 class="condition-level-title">{{ level.name }}</h5>
                   <p class="condition-level-short">{{ level.shortDescription }}</p>
@@ -2320,6 +2321,7 @@ import { ref, onMounted, onUnmounted, computed } from 'vue';
 import axios from 'axios';
 import { useAuthStore } from '../stores/authStore';
 import { useToastStore } from '../stores/toastStore';
+import { Menu, Plus, ChevronLeft, ChevronRight, BarChart3, Tag, Inbox, Users, CreditCard, Landmark, Images, Handshake, Ticket, Mail, Eye, Settings, Info, MapPin, PenLine, Zap, Circle, Trash2, Check, Pencil, Timer, CircleStop, Monitor, Smartphone, Save, FolderOpen, X, Phone, Clock, TriangleAlert, Package, CheckCircle2, Star, Undo2, RefreshCw } from '@lucide/vue';
 
 const authStore = useAuthStore();
 const toastStore = useToastStore();
@@ -2521,19 +2523,19 @@ const pendingTicketsCount = computed(() => {
 
 const activeTabMeta = computed(() => {
   const map = {
-    'overview': { title: 'Visão Geral & Métricas da Plataforma', icon: '📊' },
-    'auctions': { title: 'Gestão de Todos os Leilões', icon: '🏷️' },
-    'create-auction': { title: 'Criar Novo Leilão', icon: '➕' },
-    'proposals': { title: 'Propostas de Venda Recebidas', icon: '📥' },
-    'users': { title: 'Gestão de Utilizadores e Contas', icon: '👥' },
-    'payments': { title: 'Transações e Pagamentos M-Pesa', icon: '💳' },
-    'homepage': { title: 'Banners e Personalização da Página Inicial', icon: '🖼️' },
-    'partners': { title: 'Gestão de Parceiros Oficiais', icon: '🤝' },
-    'support': { title: 'Tickets e Pedidos de Suporte', icon: '🎫' },
-    'newsletter': { title: 'Subscritores da Newsletter', icon: '📧' },
-    'all': { title: 'Visão Completa da Plataforma', icon: '👁️' }
+    'overview': { title: 'Visão Geral & Métricas da Plataforma', icon: BarChart3 },
+    'auctions': { title: 'Gestão de Todos os Leilões', icon: Tag },
+    'create-auction': { title: 'Criar Novo Leilão', icon: Plus },
+    'proposals': { title: 'Propostas de Venda Recebidas', icon: Inbox },
+    'users': { title: 'Gestão de Utilizadores e Contas', icon: Users },
+    'payments': { title: 'Transações e Pagamentos M-Pesa', icon: CreditCard },
+    'homepage': { title: 'Banners e Personalização da Página Inicial', icon: Images },
+    'partners': { title: 'Gestão de Parceiros Oficiais', icon: Handshake },
+    'support': { title: 'Tickets e Pedidos de Suporte', icon: Ticket },
+    'newsletter': { title: 'Subscritores da Newsletter', icon: Mail },
+    'all': { title: 'Visão Completa da Plataforma', icon: Eye }
   };
-  return map[activeTab.value] || { title: 'Painel de Administração', icon: '⚙️' };
+  return map[activeTab.value] || { title: 'Painel de Administração', icon: Settings };
 });
 
 const setActiveTab = (tab) => {
@@ -2637,7 +2639,7 @@ const handleImagesUpload = async (e) => {
       if (!form.value.imageUrl && form.value.images.length > 0) {
         form.value.imageUrl = form.value.images[0];
       }
-      showAlert('Imagens carregadas com sucesso! ✓');
+      showAlert('Imagens carregadas com sucesso!');
     }
   } catch (err) {
     showAlert('Erro ao carregar imagens: ' + (err.response?.data?.error || err.message), 'error');
@@ -2956,7 +2958,7 @@ const updateProposalStatus = async (id, status, adminNotes = '') => {
       headers: { Authorization: `Bearer ${authStore.token}` }
     });
     if (res.data.success) {
-      showAlert('Estado da proposta atualizado! ✓');
+      showAlert('Estado da proposta atualizado!');
       fetchData();
     }
   } catch (err) {
@@ -2975,7 +2977,7 @@ const approveProposalAndPrefill = (prop) => {
   
   // Switch to create auction tab immediately
   setActiveTab('create-auction');
-  showAlert('Dados da proposta preenchidos no formulário! ✓');
+  showAlert('Dados da proposta preenchidos no formulário!');
   
   // Set default dates to avoid format issues
   const now = new Date();
@@ -3716,7 +3718,7 @@ const toggleSubscriber = async (id) => {
       if (index !== -1) {
         subscribers.value[index] = updated;
       }
-      showAlert('Estado do subscritor atualizado! ✓', 'success');
+      showAlert('Estado do subscritor atualizado!', 'success');
     }
   } catch (err) {
     console.error('Failed to toggle subscriber:', err);
@@ -3737,7 +3739,7 @@ const confirmDeleteSubscriber = (id) => {
           headers: { Authorization: `Bearer ${authStore.token}` }
         });
         subscribers.value = subscribers.value.filter(s => s._id !== id);
-        showAlert('Subscritor removido com sucesso. ✓', 'success');
+        showAlert('Subscritor removido com sucesso.', 'success');
       } catch (err) {
         console.error('Failed to delete subscriber:', err);
         showAlert('Erro ao remover subscritor: ' + (err.response?.data?.error || err.message), 'error');
@@ -3759,7 +3761,7 @@ const handleAddCategory = async () => {
       categories.value.push(res.data.data);
       form.value.category = res.data.data.name;
       newCategoryName.value = '';
-      showAlert('Categoria adicionada e selecionada com sucesso! ✓');
+      showAlert('Categoria adicionada e selecionada com sucesso!');
     }
   } catch (err) {
     showAlert('Erro ao adicionar categoria: ' + (err.response?.data?.error || err.message), 'error');
@@ -3906,7 +3908,7 @@ const handleCreate = async () => {
 
     form.value = { title: '', description: '', imageUrl: '', images: [], startingPrice: 0, participationFee: 1000, applyTax: true, taxRate: 15, taxInclusive: false, startTime: '', endTime: '', category: 'Veículos', location: 'Maputo', vehicleSpecs: { make: null, model: null, year: null, mileage: null, fuelType: null, transmission: null, color: null, bodyType: null, condition: null, conditionLevel: null, features: [] } };
     formStartImmediately.value = true;
-    showAlert('Leilão criado com sucesso! ✓');
+    showAlert('Leilão criado com sucesso!');
     fetchData();
   } catch (err) {
     showAlert('Erro ao criar leilão: ' + (err.response?.data?.error || err.message), 'error');
@@ -3921,7 +3923,7 @@ const activateAuctionImmediately = async (id) => {
     await axios.put(`${apiUrl}/api/auctions/${id}/activate`, {}, {
       headers: { Authorization: `Bearer ${authStore.token}` }
     });
-    showAlert('Leilão activado de imediato com sucesso! Já está visível como Activo. 🚀');
+    showAlert('Leilão activado de imediato com sucesso! Já está visível como Activo.');
     fetchData();
   } catch (err) {
     showAlert('Erro ao activar leilão: ' + (err.response?.data?.error || err.message), 'error');
@@ -3966,7 +3968,7 @@ const showConditionModal = ref(false);
 const conditionLevels = {
   1: {
     name: 'Excelente',
-    emoji: '⭐⭐⭐⭐',
+    stars: 4,
     color: '#10b981',
     shortDescription: 'Veículo em estado impecável',
     detailedDescription: 'Veículo novo ou seminovo em condições perfeitas. Sem danos visíveis, com pintura original, interior intacto e histórico de manutenção completo. Funcionamento mecânico impecável.',
@@ -3982,7 +3984,7 @@ const conditionLevels = {
   },
   2: {
     name: 'Bom',
-    emoji: '⭐⭐⭐',
+    stars: 3,
     color: '#3b82f6',
     shortDescription: 'Veículo bem conservado',
     detailedDescription: 'Veículo usado em bom estado geral. Pode ter pequenos sinais de uso normais, mas sem problemas mecânicos significativos. Pintura e interior bem conservados.',
@@ -3997,7 +3999,7 @@ const conditionLevels = {
   },
   3: {
     name: 'Regular',
-    emoji: '⭐⭐',
+    stars: 2,
     color: '#f59e0b',
     shortDescription: 'Veículo com desgaste visível',
     detailedDescription: 'Veículo com sinais visíveis de uso e desgaste. Pode necessitar de pequenas reparações ou manutenção. Funcional, mas com problemas estéticos ou mecânicos menores.',
@@ -4012,7 +4014,7 @@ const conditionLevels = {
   },
   4: {
     name: 'Para Peças',
-    emoji: '⭐',
+    stars: 1,
     color: '#ef4444',
     shortDescription: 'Veículo para desmantelamento',
     detailedDescription: 'Veículo não adequado para uso regular devido a problemas mecânicos severos ou danos extensivos. Ideal para recuperação de peças ou para quem tem conhecimentos de mecânica.',
@@ -4054,7 +4056,7 @@ const submitExtendAuction = async () => {
       { endTime: newEndTime, status: 'active' },
       { headers: { Authorization: `Bearer ${authStore.token}` } }
     );
-    showAlert(`Leilão "${extendTargetAuction.value.title}" estendido com sucesso! ✓`);
+    showAlert(`Leilão "${extendTargetAuction.value.title}" estendido com sucesso!`);
     closeExtendModal();
     fetchData();
   } catch (err) {
@@ -4152,7 +4154,7 @@ const handleEditImagesUpload = async (e) => {
       if (!editForm.value.imageUrl && editForm.value.images.length > 0) {
         editForm.value.imageUrl = editForm.value.images[0];
       }
-      showAlert('Imagens carregadas com sucesso! ✓');
+      showAlert('Imagens carregadas com sucesso!');
     }
   } catch (err) {
     showAlert('Erro ao carregar imagens: ' + (err.response?.data?.error || err.message), 'error');
@@ -4228,7 +4230,7 @@ const submitEditAuction = async () => {
     });
 
     if (res.data.success) {
-      showAlert(`Leilão "${payload.title}" actualizado com sucesso! ✓`);
+      showAlert(`Leilão "${payload.title}" actualizado com sucesso!`);
       closeEditModal();
       fetchData();
     }
@@ -4278,7 +4280,7 @@ const toggleBlock = (userId) => {
         await axios.put(`${apiUrl}/api/users/${userId}/block`, {}, {
           headers: { Authorization: `Bearer ${authStore.token}` }
         });
-        showAlert('Estado do utilizador actualizado. ✓');
+        showAlert('Estado do utilizador actualizado.');
         fetchData();
       } catch (err) {
         showAlert('Erro: ' + (err.response?.data?.error || err.message), 'error');
@@ -4299,7 +4301,7 @@ const endAuction = (auctionId) => {
         await axios.put(`${apiUrl}/api/auctions/${auctionId}`, { status: 'finished' }, {
           headers: { Authorization: `Bearer ${authStore.token}` }
         });
-        showAlert('Leilão terminado. ✓');
+        showAlert('Leilão terminado.');
         fetchData();
       } catch (err) {
         showAlert('Erro ao terminar leilão: ' + (err.response?.data?.error || err.message), 'error');
@@ -4320,7 +4322,7 @@ const deleteAuction = (auctionId) => {
         await axios.delete(`${apiUrl}/api/auctions/${auctionId}`, {
           headers: { Authorization: `Bearer ${authStore.token}` }
         });
-        showAlert('Leilão apagado. ✓');
+        showAlert('Leilão apagado.');
         fetchData();
       } catch (err) {
         showAlert('Erro ao apagar: ' + (err.response?.data?.error || err.message), 'error');
@@ -4357,7 +4359,7 @@ const handleHeroImageUpload = async (e) => {
       if (!homepageForm.value.heroImageUrl && homepageForm.value.heroImageUrls.length > 0) {
         homepageForm.value.heroImageUrl = homepageForm.value.heroImageUrls[0];
       }
-      showAlert('Imagens carregadas com sucesso! ✓');
+      showAlert('Imagens carregadas com sucesso!');
     }
   } catch (err) {
     showAlert('Erro ao carregar imagens: ' + (err.response?.data?.error || err.message), 'error');
@@ -4377,7 +4379,7 @@ const addManualHeroImageUrl = () => {
     homepageForm.value.heroImageUrl = homepageForm.value.heroImageUrls[0];
   }
   manualHeroImageUrl.value = '';
-  showAlert('URL da imagem adicionada! ✓');
+  showAlert('URL da imagem adicionada!');
 };
 
 const removeHeroImage = (index) => {
@@ -4412,7 +4414,7 @@ const handleHeroMobileImageUpload = async (e) => {
         homepageForm.value.heroMobileImageUrls = [];
       }
       homepageForm.value.heroMobileImageUrls = [...homepageForm.value.heroMobileImageUrls, ...urls];
-      showAlert('Imagens para Telemóvel carregadas! ✓');
+      showAlert('Imagens para Telemóvel carregadas!');
     }
   } catch (err) {
     showAlert('Erro ao carregar imagens: ' + (err.response?.data?.error || err.message), 'error');
@@ -4429,7 +4431,7 @@ const addManualHeroMobileImageUrl = () => {
   }
   homepageForm.value.heroMobileImageUrls.push(manualHeroMobileImageUrl.value.trim());
   manualHeroMobileImageUrl.value = '';
-  showAlert('URL da imagem mobile adicionada! ✓');
+  showAlert('URL da imagem mobile adicionada!');
 };
 
 const removeHeroMobileImage = (index) => {
@@ -4446,7 +4448,7 @@ const saveHomepageSettings = async () => {
       heroImageUrls: homepageForm.value.heroImageUrls,
       heroMobileImageUrls: homepageForm.value.heroMobileImageUrls
     }, { headers: { Authorization: `Bearer ${authStore.token}` } });
-    showAlert('Configurações da página inicial guardadas com sucesso! ✓');
+    showAlert('Configurações da página inicial guardadas com sucesso!');
   } catch (err) {
     showAlert('Erro ao guardar: ' + (err.response?.data?.error || err.message), 'error');
   } finally {
@@ -4492,7 +4494,7 @@ const handlePartnerLogoUpload = async (e, idx) => {
     });
     if (res.data.success && res.data.imageUrls?.length > 0) {
       partnersForm.value[idx].logoUrl = res.data.imageUrls[0];
-      showAlert('Logo carregado com sucesso! ✓');
+      showAlert('Logo carregado com sucesso!');
     }
   } catch (err) {
     showAlert('Erro ao carregar logo: ' + (err.response?.data?.error || err.message), 'error');
@@ -4525,7 +4527,7 @@ const savePartners = async () => {
       }
     }
 
-    showAlert('Parceiros guardados com sucesso! ✓');
+    showAlert('Parceiros guardados com sucesso!');
     await fetchPartners(); // Refresh the list
   } catch (err) {
     showAlert('Erro ao guardar parceiros: ' + (err.response?.data?.error || err.message), 'error');
@@ -4541,7 +4543,7 @@ const toggleTicketStatus = async (id, currentStatus) => {
     await axios.put(`${apiUrl}/api/support/${id}`, { status: newStatus }, {
       headers: { Authorization: `Bearer ${authStore.token}` }
     });
-    showAlert(newStatus === 'resolved' ? 'Ticket resolvido. ✓' : 'Ticket reaberto.');
+    showAlert(newStatus === 'resolved' ? 'Ticket resolvido' : 'Ticket reaberto.');
     fetchData();
   } catch (err) {
     showAlert('Erro ao atualizar ticket: ' + (err.response?.data?.error || err.message), 'error');
@@ -4559,7 +4561,7 @@ const confirmDeleteTicket = (id) => {
         await axios.delete(`${apiUrl}/api/support/${id}`, {
           headers: { Authorization: `Bearer ${authStore.token}` }
         });
-        showAlert('Ticket apagado. ✓');
+        showAlert('Ticket apagado.');
         fetchData();
       } catch (err) {
         showAlert('Erro ao apagar ticket: ' + (err.response?.data?.error || err.message), 'error');

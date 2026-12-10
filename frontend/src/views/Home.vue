@@ -405,7 +405,7 @@
               @click="selectedCalendarDate = null" 
               class="btn-reset-day-filter"
             >
-              ✕ Ver Todos os Dias
+              <X :size="14" style="vertical-align:-2px" /> Ver Todos os Dias
             </button>
             <span class="month-label">{{ currentMonthYearLabel }}</span>
           </div>
@@ -413,7 +413,7 @@
 
         <div class="calendar-strip-wrapper">
           <button @click="scrollCalendarLeft" class="cal-nav-arrow cal-nav-left" aria-label="Anterior">
-            ◀
+            <ChevronLeft :size="20" />
           </button>
           
           <div class="calendar-strip" ref="calendarStripRef">
@@ -436,14 +436,14 @@
           </div>
 
           <button @click="scrollCalendarRight" class="cal-nav-arrow cal-nav-right" aria-label="Seguinte">
-            ▶
+            <ChevronRight :size="20" />
           </button>
         </div>
 
         <!-- Active Filter Indicator Banner -->
         <div v-if="selectedCalendarDate" class="selected-day-banner animate-fade-in" style="margin-top: 1rem; display: flex; align-items: center; justify-content: space-between; background: #e0f2fe; padding: 1rem; border-left: 4px solid #0284c7; border-radius: 8px;">
           <span>
-            📌 A filtrar leilões para o dia <strong>{{ formatSelectedDayLabel(selectedCalendarDate) }}</strong> 
+            <Pin :size="16" style="vertical-align:-3px" /> A filtrar leilões para o dia <strong>{{ formatSelectedDayLabel(selectedCalendarDate) }}</strong> 
             ({{ filteredLiveEvents.length + filteredFeaturedAuctions.length + filteredUpcomingAuctions.length }} encontrado(s))
           </span>
           <button @click="selectedCalendarDate = null" style="background: #0284c7; color: white; border: none; padding: 0.3rem 0.75rem; border-radius: 6px; font-size: 0.78rem; font-weight: 700; cursor: pointer;">
@@ -681,7 +681,7 @@
             >
               <div class="upcoming-img-wrapper">
                 <img :src="getCardImageUrl(auction.imageUrl)" :alt="auction.title" class="upcoming-img" loading="lazy" decoding="async" />
-                <span class="upcoming-badge-time">⏱️ Começa em: {{ getCountdownText(auction.startTime) }}</span>
+                <span class="upcoming-badge-time"><Timer :size="14" style="vertical-align:-2px" /> Começa em: {{ getCountdownText(auction.startTime) }}</span>
               </div>
               <div class="upcoming-info">
                 <span class="upcoming-category">{{ auction.category }}</span>
@@ -815,6 +815,7 @@ import { useRouter } from 'vue-router';
 import { useToastStore } from '../stores/toastStore';
 import { useAuthStore } from '../stores/authStore';
 import { getCardImageUrl, getThumbnailUrl, getBannerImageUrl, optimizeImageUrl } from '../utils/imageOptimizer';
+import { X, Pin, Timer, ChevronLeft, ChevronRight } from '@lucide/vue';
 
 const router = useRouter();
 const toastStore = useToastStore();
@@ -1367,12 +1368,12 @@ const fetchActiveAuctions = async () => {
       headers['Authorization'] = `Bearer ${authStore.token}`;
     }
     
-    console.log('📡 Fetching active auctions...');
+    console.log('Fetching active auctions...');
     const res = await axios.get(`${apiUrl}/api/auctions?status=active`, { headers });
     
     if (res.data && res.data.success) {
       const activeData = res.data.data || [];
-      console.log('✅ Active auctions:', activeData.length);
+      console.log('Active auctions:', activeData.length);
       
       allActiveAuctionsRaw.value = activeData;
       featuredAuctions.value = activeData.slice(0, 4);
@@ -1416,12 +1417,12 @@ const fetchUpcomingAuctions = async () => {
       headers['Authorization'] = `Bearer ${authStore.token}`;
     }
     
-    console.log('📡 Fetching upcoming auctions...');
+    console.log('Fetching upcoming auctions...');
     const res = await axios.get(`${apiUrl}/api/auctions?status=upcoming`, { headers });
     
     if (res.data && res.data.success) {
       const upcomingData = res.data.data || [];
-      console.log('✅ Upcoming auctions:', upcomingData.length);
+      console.log('Upcoming auctions:', upcomingData.length);
       
       upcomingAuctions.value = upcomingData;
 
@@ -1489,9 +1490,9 @@ const fetchHeroBanners = async () => {
   }
 };
 
-// 🔧 FAST LOADING: Prioritize auction queries so cards display instantly
+// FAST LOADING: Prioritize auction queries so cards display instantly
 onMounted(async () => {
-  console.log('🚀 Home component mounted');
+  console.log('Home component mounted');
   
   // 1. Fetch auction data immediately to unblock view
   Promise.all([

@@ -118,7 +118,7 @@ const toastStore = useToastStore();
 const handleLogin = async () => {
   await authStore.login(email.value, password.value);
   if (authStore.isAuthenticated) {
-    toastStore.success(`Bem-vindo, ${authStore.user?.name}! ✓`);
+    toastStore.success(`Bem-vindo, ${authStore.user?.name}!`);
     router.push(authStore.isAdmin ? '/admin' : '/');
   } else if (authStore.error) {
     toastStore.error(authStore.error);
@@ -138,7 +138,7 @@ onMounted(() => {
   if (token) {
     localStorage.setItem('token', token);
     authStore.fetchUser();
-    toastStore.success(`Bem-vindo, ${authStore.user?.name}! ✓`);
+    toastStore.success(`Bem-vindo, ${authStore.user?.name}!`);
     router.push(authStore.isAdmin ? '/admin' : '/');
     
     // Limpar token da URL

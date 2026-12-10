@@ -162,21 +162,21 @@
           <!-- Quick Info Metadata Grid -->
           <div class="quick-meta-grid">
             <div class="meta-item">
-              <span class="meta-icon">🏷️</span>
+              <span class="meta-icon"><Tag :size="20" /></span>
               <div class="meta-content">
                 <span class="meta-label">Categoria</span>
                 <span class="meta-value">{{ auction.category || 'Geral' }}</span>
               </div>
             </div>
             <div class="meta-item">
-              <span class="meta-icon">🔨</span>
+              <span class="meta-icon"><Gavel :size="20" /></span>
               <div class="meta-content">
                 <span class="meta-label">Total Lances</span>
                 <span class="meta-value">{{ bids.length }} {{ bids.length === 1 ? 'lance' : 'lances' }}</span>
               </div>
             </div>
             <div class="meta-item">
-              <span class="meta-icon">👤</span>
+              <span class="meta-icon"><User :size="20" /></span>
               <div class="meta-content">
                 <span class="meta-label">Vendedor</span>
                 <span class="meta-value">{{ auction.createdBy?.name || 'Prime Auction' }}</span>
@@ -184,7 +184,7 @@
               </div>
             </div>
             <div class="meta-item">
-              <span class="meta-icon">🛡️</span>
+              <span class="meta-icon"><ShieldCheck :size="20" /></span>
               <div class="meta-content">
                 <span class="meta-label">Garantia</span>
                 <span class="meta-value">Verificado & Protegido</span>
@@ -237,7 +237,7 @@
                   <span class="tax-total">Total Estimado c/ IVA: <strong>{{ formatCurrency((isUpcoming ? auction.startingPrice : auction.currentPrice) * (1 + (auction.taxRate || 15) / 100)) }}</strong></span>
                 </template>
                 <template v-else>
-                  <span class="tax-tag-inclusive">✓ IVA ({{ auction.taxRate || 15 }}%) incluído</span>
+                  <span class="tax-tag-inclusive"><Check :size="13" style="vertical-align:-2px" /> IVA ({{ auction.taxRate || 15 }}%) incluído</span>
                   <span class="tax-subtext">Base: {{ formatCurrency((isUpcoming ? auction.startingPrice : auction.currentPrice) / (1 + (auction.taxRate || 15) / 100)) }} | IVA: {{ formatCurrency((isUpcoming ? auction.startingPrice : auction.currentPrice) - ((isUpcoming ? auction.startingPrice : auction.currentPrice) / (1 + (auction.taxRate || 15) / 100))) }}</span>
                 </template>
               </div>
@@ -277,24 +277,24 @@
               <!-- User Bids Quick Shortcut Banner -->
               <div v-if="authStore.isAuthenticated && userBids.length > 0" class="user-bids-shortcut-banner animate-fade-in">
                 <div class="user-bids-shortcut-info">
-                  <span class="user-bids-icon">📊</span>
+                  <span class="user-bids-icon"><BarChart3 :size="18" /></span>
                   <span>Você tem <strong>{{ userBids.length }} {{ userBids.length === 1 ? 'lance' : 'lances' }}</strong> neste leilão</span>
                 </div>
                 <button type="button" @click="scrollToHistoryTab" class="btn-user-bids-action">
-                  <span>Ver Meus Lances ({{ userBids.length }}) →</span>
+                  <span>Ver Meus Lances ({{ userBids.length }}) <ArrowRight :size="14" style="vertical-align:-2px" /></span>
                 </button>
               </div>
 
               <!-- Real-time Intelligent Bid Validation Warning -->
               <div v-if="isBidInvalid" class="bid-validation-alert animate-fade-in">
-                <span class="val-alert-icon">⚠️</span>
+                <span class="val-alert-icon"><TriangleAlert :size="20" /></span>
                 <div class="val-alert-body">
                   <strong>Lance Inválido:</strong> O valor introduzido ({{ formatCurrency(bidAmount) }}) é menor ou igual ao lance atual ({{ formatCurrency(auction.currentPrice) }}).
                   O próximo lance deve ser no mínimo <strong>{{ formatCurrency(auction.currentPrice + 1) }}</strong>.
                 </div>
               </div>
               <div v-else-if="bidAmount > auction.currentPrice" class="bid-validation-success animate-fade-in">
-                <span class="val-success-icon">✅</span>
+                <span class="val-success-icon"><CheckCircle2 :size="20" /></span>
                 <div class="val-success-body">
                   <span>Lance Válido! Proposta de <strong>+{{ formatCurrency(bidAmount - auction.currentPrice) }}</strong> acima do valor atual.</span>
                   <div v-if="auction.applyTax !== false" class="bid-tax-note">
@@ -310,14 +310,14 @@
 
               <!-- Participation Fee / Active Status Banner -->
               <div v-if="auction.hasPaidFee" class="participation-banner participant-active animate-fade-in">
-                <span class="banner-icon">🛡️</span>
+                <span class="banner-icon"><ShieldCheck :size="22" /></span>
                 <div class="banner-content">
                   <span class="banner-title">Participação Habilitada</span>
                   <span class="banner-desc">Taxa de inscrição confirmada. Os seus lances são registados instantaneamente.</span>
                 </div>
               </div>
               <div v-else class="participation-banner fee-required animate-fade-in">
-                <span class="banner-icon">🛡️</span>
+                <span class="banner-icon"><ShieldCheck :size="22" /></span>
                 <div class="banner-content">
                   <span class="banner-title">Garantia Reembolsável: <strong>{{ formatCurrency(auction.participationFee || 1000) }}</strong></span>
                   <span class="banner-desc">Taxa de inscrição 100% devolvida à sua carteira digital após o encerramento do leilão.</span>
@@ -363,7 +363,7 @@
           </div>
 
           <div v-else class="ended-section winner-celebration animate-fade-in">
-            <div class="trophy-icon">🏆</div>
+            <div class="trophy-icon"><Trophy :size="48" :stroke-width="1.5" /></div>
             <h3 class="section-title">Leilão Terminado</h3>
             <div class="winner-info" v-if="auction.winner">
               <p class="winner-label">Arrematado por</p>
@@ -372,7 +372,7 @@
               
               <!-- Winner Tax Settlement Card -->
               <div v-if="auction.applyTax !== false" class="winner-tax-settlement-card">
-                <div class="settle-title">📄 Resumo de Liquidação Final (com IVA)</div>
+                <div class="settle-title"><FileText :size="18" style="vertical-align:-3px" /> Resumo de Liquidação Final (com IVA)</div>
                 <div class="settle-row">
                   <span>Valor do Martelo (Lance Vencedor):</span>
                   <strong>{{ formatCurrency(auction.currentPrice) }}</strong>
@@ -411,10 +411,10 @@
                 </div>
                 <div v-else>
                   <p style="margin-bottom: 0.5rem; font-weight: 600; color: #854d0e;">
-                    {{ counterpartyRole === 'vendedor' ? '⭐ Avalie a sua experiência com o vendedor!' : '⭐ Avalie a sua experiência com o comprador!' }}
+                    {{ counterpartyRole === 'vendedor' ? 'Avalie a sua experiência com o vendedor!' : 'Avalie a sua experiência com o comprador!' }}
                   </p>
                   <button type="button" @click="showReviewModal = true" class="btn btn-warning btn-pill btn-sm" style="background: #eab308; color: #fff; font-weight: 600; border: none; padding: 0.5rem 1.25rem; cursor: pointer;">
-                    ⭐ Avaliar {{ counterpartyName }}
+                    <Star :size="15" style="vertical-align:-2px" /> Avaliar {{ counterpartyName }}
                   </button>
                 </div>
               </div>
@@ -449,7 +449,7 @@
                 :class="{ active: activeTab === 'details' }"
                 @click="activeTab = 'details'"
               >
-                <span class="tab-icon">📋</span>
+                <span class="tab-icon"><ClipboardList :size="18" /></span>
                 <span class="tab-text">Detalhes & Specs</span>
               </button>
               <button 
@@ -458,7 +458,7 @@
                 :class="{ active: activeTab === 'history' }"
                 @click="activeTab = 'history'"
               >
-                <span class="tab-icon">📊</span>
+                <span class="tab-icon"><BarChart3 :size="18" /></span>
                 <span class="tab-text">Histórico</span>
                 <span class="tab-badge">{{ bids.length }}</span>
               </button>
@@ -468,7 +468,7 @@
                 :class="{ active: activeTab === 'comments' }"
                 @click="activeTab = 'comments'"
               >
-                <span class="tab-icon">💬</span>
+                <span class="tab-icon"><MessageCircle :size="18" /></span>
                 <span class="tab-text">Comentários</span>
                 <span class="tab-badge">{{ comments.length }}</span>
               </button>
@@ -478,7 +478,7 @@
                 :class="{ active: activeTab === 'payment' }"
                 @click="activeTab = 'payment'"
               >
-                <span class="tab-icon">🛡️</span>
+                <span class="tab-icon"><ShieldCheck :size="18" /></span>
                 <span class="tab-text">Pagamento & Garantia</span>
               </button>
             </div>
@@ -718,7 +718,7 @@
                         :disabled="submittingComment || !newCommentText.trim()"
                       >
                         <span v-if="submittingComment" class="spinner-inline"></span>
-                        {{ submittingComment ? 'A publicar...' : '💬 Publicar Comentário' }}
+                        <MessageCircle v-if="!submittingComment" :size="14" style="vertical-align:-2px" /> {{ submittingComment ? 'A publicar...' : 'Publicar Comentário' }}
                       </button>
                     </div>
                   </div>
@@ -757,7 +757,7 @@
                           class="btn-delete-comment"
                           title="Eliminar comentário"
                         >
-                          🗑️
+                          <Trash2 :size="16" />
                         </button>
                       </div>
 
@@ -771,14 +771,14 @@
                           :disabled="!authStore.isAuthenticated"
                           title="Gostar deste comentário"
                         >
-                          <span class="like-icon">❤️</span>
+                          <Heart :size="16" :fill="isCommentLikedByCurrentUser(comment) ? 'currentColor' : 'none'" />
                           <span class="like-count">{{ comment.likes?.length || 0 }}</span>
                         </button>
                       </div>
                     </div>
 
                     <div v-if="comments.length === 0" class="no-comments-state">
-                      <span class="no-comments-icon">💬</span>
+                      <span class="no-comments-icon"><MessageCircle :size="36" :stroke-width="1.5" /></span>
                       <h4>Sem comentários ainda</h4>
                       <p>Seja o primeiro a fazer uma pergunta ou iniciar uma conversa sobre este artigo!</p>
                     </div>
@@ -807,17 +807,17 @@
                 <!-- Guarantee & Shipping Cards Grid -->
                 <div class="guarantee-grid">
                   <div class="g-card">
-                    <span class="g-icon">🛡️</span>
+                    <span class="g-icon"><ShieldCheck :size="26" /></span>
                     <h4>Compra 100% Protegida</h4>
                     <p>Seu valor fica retido em sistema de custódia seguro até a entrega e confirmação do produto em perfeitas condições.</p>
                   </div>
                   <div class="g-card">
-                    <span class="g-icon">🚚</span>
+                    <span class="g-icon"><Truck :size="26" /></span>
                     <h4>Entrega Nacional</h4>
                     <p>Logística integrada com envio para todas as províncias de Moçambique com rastreio ativo.</p>
                   </div>
                   <div class="g-card">
-                    <span class="g-icon">💬</span>
+                    <span class="g-icon"><Headset :size="26" /></span>
                     <h4>Suporte Técnico 24/7</h4>
                     <p>Equipa dedicada para apoiar em todas as etapas da licitação e expedição do artigo.</p>
                   </div>
@@ -842,9 +842,9 @@
 
         <!-- Header -->
         <div class="modal-header-row">
-          <span class="modal-title-icon">📋</span>
+          <span class="modal-title-icon"><ClipboardList :size="22" /></span>
           <h4>Completar Perfil</h4>
-          <button type="button" class="wizard-close-btn" @click="closeProfileModal" aria-label="Fechar">✕</button>
+          <button type="button" class="wizard-close-btn" @click="closeProfileModal" aria-label="Fechar"><X :size="18" /></button>
         </div>
 
         <!-- Step Dots -->
@@ -859,7 +859,7 @@
           <!-- Step 1: Nome -->
           <Transition name="step-slide" mode="out-in">
             <div v-if="profileStep === 1" key="step1">
-              <label class="form-label">👤 Nome Completo</label>
+              <label class="form-label"><User :size="15" style="vertical-align:-2px" /> Nome Completo</label>
               <input
                 type="text"
                 v-model="profileForm.name"
@@ -872,7 +872,7 @@
 
             <!-- Step 2: Telefone -->
             <div v-else-if="profileStep === 2" key="step2">
-              <label class="form-label">📞 Contacto Telefónico</label>
+              <label class="form-label"><Phone :size="15" style="vertical-align:-2px" /> Contacto Telefónico</label>
               <input
                 type="text"
                 v-model="profileForm.phone"
@@ -884,7 +884,7 @@
 
             <!-- Step 3: Província -->
             <div v-else-if="profileStep === 3" key="step3">
-              <label class="form-label">📍 Província</label>
+              <label class="form-label"><MapPin :size="15" style="vertical-align:-2px" /> Província</label>
               <select v-model="profileForm.province" class="form-input wizard-input">
                 <option value="" disabled>Seleccione a sua província</option>
                 <option v-for="prov in provinces" :key="prov" :value="prov">{{ prov }}</option>
@@ -893,7 +893,7 @@
 
             <!-- Step 4: Sexo + Idade -->
             <div v-else-if="profileStep === 4" key="step4">
-              <label class="form-label">⚧ Sexo</label>
+              <label class="form-label"><Users :size="15" style="vertical-align:-2px" /> Sexo</label>
               <div class="wizard-gender-group">
                 <label
                   v-for="g in ['Masculino', 'Feminino', 'Outro']"
@@ -902,10 +902,10 @@
                   :class="{ selected: profileForm.gender === g }"
                 >
                   <input type="radio" v-model="profileForm.gender" :value="g" style="display:none" />
-                  {{ g === 'Masculino' ? '♂ Masculino' : g === 'Feminino' ? '♀ Feminino' : '⊕ Outro' }}
+                  {{ g }}
                 </label>
               </div>
-              <label class="form-label" style="margin-top:1.25rem;">🎂 Idade</label>
+              <label class="form-label" style="margin-top:1.25rem;"><Cake :size="15" style="vertical-align:-2px" /> Idade</label>
               <input
                 type="number"
                 v-model="profileForm.age"
@@ -928,7 +928,7 @@
             type="button"
             class="btn btn-secondary btn-pill btn-sm"
             @click="prevStep"
-          >← Anterior</button>
+          ><ChevronLeft :size="15" style="vertical-align:-2px" /> Anterior</button>
           <button
             v-else
             type="button"
@@ -941,7 +941,7 @@
             type="button"
             class="btn btn-primary btn-pill btn-sm"
             @click="nextStep"
-          >Próximo →</button>
+          >Próximo <ChevronRight :size="15" style="vertical-align:-2px" /></button>
           <button
             v-else
             type="button"
@@ -950,7 +950,7 @@
             @click="submitProfileDetails"
           >
             <span v-if="submittingProfile" class="btn-spinner"></span>
-            {{ submittingProfile ? 'A processar...' : '✓ Confirmar & Licitar' }}
+            <Check v-if="!submittingProfile" :size="15" style="vertical-align:-2px" /> {{ submittingProfile ? 'A processar...' : 'Confirmar & Licitar' }}
           </button>
         </div>
 
@@ -976,9 +976,9 @@
     <div v-if="showReviewModal" class="custom-modal-overlay" @click.self="showReviewModal = false">
       <div class="custom-modal-card animate-scale-in" style="max-width: 450px;">
         <div class="modal-header-row">
-          <span class="modal-title-icon">⭐</span>
+          <span class="modal-title-icon"><Star :size="22" /></span>
           <h4>Avaliar {{ counterpartyName }}</h4>
-          <button type="button" class="wizard-close-btn" @click="showReviewModal = false">✕</button>
+          <button type="button" class="wizard-close-btn" @click="showReviewModal = false"><X :size="18" /></button>
         </div>
 
         <div style="padding: 1.25rem 0; text-align: center;">
@@ -1014,7 +1014,7 @@
             :disabled="submittingReview"
             @click="submitReview"
           >
-            {{ submittingReview ? 'A enviar...' : '⭐ Submeter Avaliação' }}
+            <Star v-if="!submittingReview" :size="15" style="vertical-align:-2px" /> {{ submittingReview ? 'A enviar...' : 'Submeter Avaliação' }}
           </button>
         </div>
       </div>
@@ -1032,7 +1032,7 @@
             </svg>
           </span>
           <h4>Calculadora de Lances</h4>
-          <button type="button" class="wizard-close-btn" @click="showBidCalculator = false">✕</button>
+          <button type="button" class="wizard-close-btn" @click="showBidCalculator = false"><X :size="18" /></button>
         </div>
 
         <div style="padding: 1.5rem;">
@@ -1060,7 +1060,7 @@
             </div>
             <div v-else-if="auction.applyTax !== false && auction.taxInclusive" class="calc-row">
               <span class="calc-label">Regime de IVA:</span>
-              <span class="calc-value" style="color: #059669; font-size: 13px;">✓ IVA ({{ auction.taxRate || 15 }}%) incluído no lance</span>
+              <span class="calc-value" style="color: #059669; font-size: 13px;"><Check :size="13" style="vertical-align:-2px" /> IVA ({{ auction.taxRate || 15 }}%) incluído no lance</span>
             </div>
           </div>
           <button type="button" class="btn btn-primary btn-pill btn-sm" @click="showBidCalculator = false" style="width: 100%; margin-top: 1rem;">
@@ -1082,7 +1082,7 @@
             </svg>
           </span>
           <h4>Como Funcionam os Leilões</h4>
-          <button type="button" class="wizard-close-btn" @click="showHowAuctionsWork = false">✕</button>
+          <button type="button" class="wizard-close-btn" @click="showHowAuctionsWork = false"><X :size="18" /></button>
         </div>
 
         <div style="padding: 1.5rem;">
@@ -1172,6 +1172,7 @@ import { useAuthStore } from '../stores/authStore';
 import { useToastStore } from '../stores/toastStore';
 import MpesaModal from '../components/MpesaModal.vue';
 import StarRating from '../components/StarRating.vue';
+import { Tag, Gavel, User, ShieldCheck, Check, BarChart3, TriangleAlert, CheckCircle2, Trophy, FileText, Star, ClipboardList, MessageCircle, Trash2, Heart, Truck, Headset, X, Phone, MapPin, Users, Cake, ArrowRight, ChevronLeft, ChevronRight } from '@lucide/vue';
 
 const route = useRoute();
 const authStore = useAuthStore();
@@ -1280,7 +1281,7 @@ const submitReview = async () => {
     if (res.data && res.data.success) {
       existingReview.value = res.data.data;
       showReviewModal.value = false;
-      toastStore.success('Avaliação submetida com sucesso! ⭐');
+      toastStore.success('Avaliação submetida com sucesso!');
       fetchAuctionData();
     }
   } catch (err) {
@@ -1465,7 +1466,7 @@ const handleMpesaSuccess = async (receipt) => {
   if (auction.value) {
     auction.value.hasPaidFee = true;
   }
-  toastStore.success('Taxa de participação confirmada e lance registado com sucesso! 🎉');
+  toastStore.success('Taxa de participação confirmada e lance registado com sucesso!');
   await fetchAuctionData();
 };
 
@@ -1498,7 +1499,7 @@ const toggleWatchlist = async () => {
     if (res.data && res.data.success) {
       if (res.data.isAdded) {
         userWatchlist.value.push(auction.value._id);
-        toastStore.success('Adicionado aos favoritos! ❤️');
+        toastStore.success('Adicionado aos favoritos!');
       } else {
         userWatchlist.value = userWatchlist.value.filter(id => id !== auction.value._id);
         toastStore.success('Removido dos favoritos.');
@@ -1881,7 +1882,7 @@ const submitProfileDetails = async () => {
     });
 
     if (res.success) {
-      toastStore.success('Perfil actualizado com sucesso! ✓');
+      toastStore.success('Perfil actualizado com sucesso!');
       showProfileModal.value = false;
       profileStep.value = 1;
 
@@ -1973,7 +1974,7 @@ const executePlaceBid = async () => {
     );
 
     if (res.data && res.data.success) {
-      toastStore.success(`Lance de ${formatCurrency(bidVal)} registado com sucesso! 🔨`);
+      toastStore.success(`Lance de ${formatCurrency(bidVal)} registado com sucesso!`);
       
       // Update local price and bid history immediately
       if (auction.value) {
@@ -2024,7 +2025,7 @@ const submitComment = async () => {
       { headers: { Authorization: `Bearer ${authStore.token}` } }
     );
     if (res.data && res.data.success) {
-      toastStore.success('Comentário publicado com sucesso! 💬');
+      toastStore.success('Comentário publicado com sucesso!');
       newCommentText.value = '';
     }
   } catch (err) {
@@ -2128,7 +2129,7 @@ onMounted(() => {
         auction.value.endTime = data.endTime;
       }
       if (data.wasExtended) {
-        toastStore.add('⏱️ Leilão prorrogado por +3 minutos devido a um lance nos momentos finais!', 'info');
+        toastStore.add('Leilão prorrogado por +3 minutos devido a um lance nos momentos finais!', 'info');
       }
       if (bidAmount.value <= data.currentPrice) {
         const newAmount = data.currentPrice + minIncrement.value;

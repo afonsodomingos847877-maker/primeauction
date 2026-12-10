@@ -193,7 +193,7 @@
                 @click="removeImage(idx)"
                 title="Remover imagem"
               >
-                ✕
+                <X :size="14" />
               </button>
             </div>
           </div>
@@ -220,6 +220,7 @@ import { ref, onMounted, computed } from 'vue';
 import axios from 'axios';
 import { useAuthStore } from '../stores/authStore';
 import { useToastStore } from '../stores/toastStore';
+import { X } from '@lucide/vue';
 
 const authStore = useAuthStore();
 const toastStore = useToastStore();
@@ -295,7 +296,7 @@ const uploadFiles = async (files) => {
 
     if (res.data && res.data.success) {
       form.value.images = [...form.value.images, ...res.data.data];
-      toastStore.success('Fotos carregadas com sucesso! ✓');
+      toastStore.success('Fotos carregadas com sucesso!');
     }
   } catch (err) {
     console.error('Image upload failed:', err);
@@ -326,7 +327,7 @@ const submitProposal = async () => {
 
     if (res.data && res.data.success) {
       submitted.value = true;
-      toastStore.success('A sua proposta foi enviada! ✓');
+      toastStore.success('A sua proposta foi enviada!');
     }
   } catch (err) {
     console.error('Proposal submission failed:', err);

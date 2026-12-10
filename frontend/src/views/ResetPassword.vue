@@ -14,8 +14,8 @@
           <h2>Nova senha</h2>
           <p>Escolha uma senha forte e memorável para proteger a sua conta Prime Auction.</p>
           <div class="visual-badges">
-            <span class="v-badge">✅ Link verificado</span>
-            <span class="v-badge">🔐 Encriptado</span>
+            <span class="v-badge"><CheckCircle2 :size="14" /> Link verificado</span>
+            <span class="v-badge"><Lock :size="14" /> Encriptado</span>
           </div>
         </div>
       </div>
@@ -111,7 +111,7 @@
               </div>
 
               <div class="info-box">
-                <span class="info-icon">🔒</span>
+                <span class="info-icon"><Lock :size="18" /></span>
                 <span class="info-text">Use uma senha forte com pelo menos 6 caracteres, incluindo letras maiúsculas e números para maior segurança.</span>
               </div>
 
@@ -130,6 +130,7 @@
 
 <script setup>
 import { ref, computed, onMounted } from 'vue';
+import { CheckCircle2, Lock } from '@lucide/vue';
 import { useRoute } from 'vue-router';
 import api from '../services/api';
 import { useAuthStore } from '../stores/authStore';
@@ -314,6 +315,9 @@ const handleReset = async () => {
   font-size: 0.82rem;
   font-weight: 600;
   backdrop-filter: blur(8px);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .auth-form-side {
@@ -433,8 +437,9 @@ const handleReset = async () => {
 }
 
 .info-icon {
-  font-size: 1rem;
   flex-shrink: 0;
+  display: inline-flex;
+  color: #1a56db;
 }
 
 .info-text {

@@ -23,7 +23,7 @@
         <div class="profile-info">
           <h2 class="page-title" style="margin-bottom: 0.25rem; font-size: 1.75rem;">{{ authStore.user?.name }}</h2>
           <p class="profile-email">{{ authStore.user?.email }}</p>
-          <p v-if="authStore.user?.phone" class="profile-phone">📞 {{ authStore.user.phone }}</p>
+          <p v-if="authStore.user?.phone" class="profile-phone"><Phone :size="14" style="vertical-align:-2px" /> {{ authStore.user.phone }}</p>
           <p v-if="authStore.user?.bio" class="profile-bio">“{{ authStore.user.bio }}”</p>
           <div style="margin-top: 0.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center;">
             <span class="status-badge" :class="authStore.user?.status">
@@ -98,7 +98,7 @@
           :class="{ active: activeTab === 'payments' }" 
           @click="changeTab('payments')"
         >
-          👛 Carteira & Finanças
+          <Wallet :size="16" style="vertical-align:-3px" /> Carteira & Finanças
         </button>
         <button 
           class="tab-btn" 
@@ -241,7 +241,7 @@
                     Licitar
                   </router-link>
                   <button @click="removeFromWatchlist(item._id)" class="btn btn-logout" style="padding: 0.25rem 0.5rem; border-radius: 50%;">
-                    ✕
+                    <X :size="14" />
                   </button>
                 </div>
               </div>
@@ -339,7 +339,7 @@
               Solicitar Levantamento
             </button>
             <button @click="refreshWalletData" class="btn btn-pill btn-refresh-wallet" title="Actualizar dados">
-              🔄
+              <RefreshCw :size="18" />
             </button>
           </div>
         </div>
@@ -350,7 +350,7 @@
           <div class="fin-card card-available">
             <div class="fin-card-top">
               <span class="fin-card-label">Saldo Disponível</span>
-              <span class="fin-card-icon">👛</span>
+              <span class="fin-card-icon"><Wallet :size="22" /></span>
             </div>
             <div class="fin-card-value">{{ formatCurrency(walletSummary.availableBalance || 0) }}</div>
             <div class="fin-card-desc">Livre para licitar em leilões ou para levantamento bancário/M-Pesa.</div>
@@ -360,7 +360,7 @@
           <div class="fin-card card-reserved">
             <div class="fin-card-top">
               <span class="fin-card-label">Garantias Reservadas</span>
-              <span class="fin-card-icon">🔒</span>
+              <span class="fin-card-icon"><Lock :size="22" /></span>
             </div>
             <div class="fin-card-value">{{ formatCurrency(walletSummary.reservedBalance || 0) }}</div>
             <div class="fin-card-desc">Retido em {{ walletSummary.activeReservedAuctionsCount || 0 }} leilão(ões) ativo(s). Libertado no término.</div>
@@ -370,7 +370,7 @@
           <div class="fin-card card-pending">
             <div class="fin-card-top">
               <span class="fin-card-label">Em Levantamento</span>
-              <span class="fin-card-icon">⏳</span>
+              <span class="fin-card-icon"><Clock :size="22" /></span>
             </div>
             <div class="fin-card-value">{{ formatCurrency(walletSummary.pendingWithdrawals || 0) }}</div>
             <div class="fin-card-desc">Pedidos de transferência em validação administrativa.</div>
@@ -380,7 +380,7 @@
           <div class="fin-card card-refunded">
             <div class="fin-card-top">
               <span class="fin-card-label">Total Reembolsado</span>
-              <span class="fin-card-icon">💰</span>
+              <span class="fin-card-icon"><Banknote :size="22" /></span>
             </div>
             <div class="fin-card-value">{{ formatCurrency(walletSummary.totalRefunded || 0) }}</div>
             <div class="fin-card-desc">Garantias devolvidas com sucesso à sua carteira.</div>
@@ -389,15 +389,15 @@
 
         <!-- Transparency Notice Banner: Como funciona a caução de garantia -->
         <div class="wallet-transparency-banner">
-          <div class="wtb-icon">🛡️</div>
+          <div class="wtb-icon"><ShieldCheck :size="36" :stroke-width="1.75" /></div>
           <div class="wtb-content">
             <h4 class="wtb-title">Garantia Reembolsável de Participação</h4>
             <p class="wtb-text">
               Na Prime Auction, as taxas de inscrição não são taxas administrativas não reembolsáveis. Funcionam como uma <strong>garantia temporária de participação</strong> que é <strong>100% devolvida à sua carteira</strong> logo após o encerramento de cada leilão.
             </p>
             <div class="wtb-choices">
-              <span class="wtb-choice-item">✓ <strong>Opção A:</strong> Deixar o saldo na carteira para participar em novos leilões sem novo pagamento.</span>
-              <span class="wtb-choice-item">✓ <strong>Opção B:</strong> Solicitar o levantamento gratuito para a sua conta bancária ou M-Pesa.</span>
+              <span class="wtb-choice-item"><Check :size="15" style="vertical-align:-2px; color:#16a34a" /> <strong>Opção A:</strong> Deixar o saldo na carteira para participar em novos leilões sem novo pagamento.</span>
+              <span class="wtb-choice-item"><Check :size="15" style="vertical-align:-2px; color:#16a34a" /> <strong>Opção B:</strong> Solicitar o levantamento gratuito para a sua conta bancária ou M-Pesa.</span>
             </div>
           </div>
         </div>
@@ -410,7 +410,7 @@
             :class="{ active: walletSubTab === 'transactions' }"
             @click="walletSubTab = 'transactions'"
           >
-            📊 Extrato Financeiro & Garantias
+            <BarChart3 :size="16" style="vertical-align:-3px" /> Extrato Financeiro & Garantias
           </button>
           <button 
             type="button" 
@@ -418,7 +418,7 @@
             :class="{ active: walletSubTab === 'withdrawals' }"
             @click="walletSubTab = 'withdrawals'"
           >
-            🏦 Pedidos de Levantamento ({{ withdrawals.length }})
+            <Landmark :size="16" style="vertical-align:-3px" /> Pedidos de Levantamento ({{ withdrawals.length }})
           </button>
           <button 
             type="button" 
@@ -426,7 +426,7 @@
             :class="{ active: walletSubTab === 'mpesa' }"
             @click="walletSubTab = 'mpesa'"
           >
-            📱 Pagamentos M-Pesa / Operadoras ({{ payments.length }})
+            <Smartphone :size="16" style="vertical-align:-3px" /> Pagamentos M-Pesa / Operadoras ({{ payments.length }})
           </button>
         </div>
 
@@ -478,7 +478,7 @@
           </div>
 
           <div v-else-if="filteredWalletTransactions.length === 0" class="empty-state">
-            <span style="font-size: 2.5rem; display: block; margin-bottom: 0.5rem;">👛</span>
+            <Wallet :size="40" style="display: block; margin: 0 auto 0.5rem auto; color: #94a3b8;" />
             <h4>Sem movimentos registados</h4>
             <p>Os seus depósitos, cauções de leilões, devoluções e levantamentos aparecerão aqui com auditoria completa.</p>
             <router-link to="/auctions" class="btn btn-primary btn-pill" style="margin-top: 1rem;">
@@ -546,7 +546,7 @@
                       class="btn btn-sm btn-pill btn-receipt-view"
                       title="Ver e Imprimir Comprovativo Digital"
                     >
-                      📜 Comprovativo
+                      <ScrollText :size="14" style="vertical-align:-2px" /> Comprovativo
                     </button>
                   </td>
                 </tr>
@@ -575,7 +575,7 @@
           </div>
 
           <div v-else-if="withdrawals.length === 0" class="empty-state">
-            <span style="font-size: 2.5rem; display: block; margin-bottom: 0.5rem;">🏦</span>
+            <Landmark :size="40" style="display: block; margin: 0 auto 0.5rem auto; color: #94a3b8;" />
             <h4>Sem pedidos de levantamento</h4>
             <p>Ainda não efetuou nenhum pedido de levantamento de saldo.</p>
             <button 
@@ -663,7 +663,7 @@
           </div>
 
           <div v-else-if="payments.length === 0" class="empty-state">
-            <span style="font-size: 2.5rem; display: block; margin-bottom: 0.5rem;">📱</span>
+            <Smartphone :size="40" style="display: block; margin: 0 auto 0.5rem auto; color: #94a3b8;" />
             <h4>Sem pagamentos externos registados</h4>
             <p>Ainda não efetuou pagamentos através do M-Pesa.</p>
           </div>
@@ -694,7 +694,7 @@
                   <td><strong style="color: #16a34a;">{{ formatCurrency(pay.amount) }}</strong></td>
                   <td>
                     <span style="font-size: 0.75rem; color: #059669; font-weight: 700; background: #dcfce7; padding: 2px 6px; border-radius: 4px;">
-                      {{ pay.type === 'auction_settlement' ? 'Liquidação de Lote' : 'Garantia Reembolsável ✓' }}
+                      {{ pay.type === 'auction_settlement' ? 'Liquidação de Lote' : 'Garantia Reembolsável' }}
                     </span>
                   </td>
                   <td>
@@ -710,7 +710,7 @@
                       }"
                     >
                       {{
-                        pay.status === 'completed' ? 'COMPLETADO ✓' :
+                        pay.status === 'completed' ? 'COMPLETADO' :
                         pay.status === 'failed' ? 'FALHADO' :
                         pay.status === 'cancelled' ? 'CANCELADO' :
                         pay.status === 'expired' ? 'EXPIRADO' :
@@ -727,7 +727,7 @@
                       class="btn btn-sm btn-pill"
                       style="padding: 0.3rem 0.65rem; font-size: 0.75rem; font-weight: 700; background: var(--btn-primary-bg); color: white; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;"
                     >
-                      📜 Ver Certificado
+                      <ScrollText :size="14" style="vertical-align:-2px" /> Ver Certificado
                     </button>
                   </td>
                 </tr>
@@ -861,7 +861,7 @@
                 Certificado Oficial
               </span>
             </div>
-            <button type="button" @click="closeCertModal" style="background: transparent; border: none; color: #94a3b8; font-size: 1.25rem; cursor: pointer;">✕</button>
+            <button type="button" @click="closeCertModal" style="background: transparent; border: none; color: #94a3b8; cursor: pointer;"><X :size="20" /></button>
           </div>
 
           <div style="padding: 1.5rem; background: #ffffff; text-align: left;">
@@ -883,7 +883,7 @@
                   <span style="font-size: 0.75rem; color: #64748b;">Doc. Nº {{ selectedCertPay?.mpesaTransactionId }}</span>
                 </div>
                 <span style="background: #dcfce7; color: #15803d; font-size: 0.75rem; font-weight: 800; padding: 0.25rem 0.6rem; border-radius: 6px;">
-                  AUTENTICADO ✓
+                  <BadgeCheck :size="13" style="vertical-align:-2px" /> AUTENTICADO
                 </span>
               </div>
 
@@ -940,7 +940,7 @@
             <!-- Actions -->
             <div style="display: flex; gap: 0.75rem; margin-top: 1.25rem;">
               <button type="button" @click="printCert" class="btn btn-outline" style="flex: 1; padding: 0.75rem; font-weight: 700; border-radius: 10px; border: 1px solid #cbd5e1; background: white; cursor: pointer;">
-                🖨️ Imprimir / Guardar PDF
+                <Printer :size="16" style="vertical-align:-3px" /> Imprimir / Guardar PDF
               </button>
               <button type="button" @click="closeCertModal" class="btn btn-primary" style="flex: 1; padding: 0.75rem; font-weight: 700; border-radius: 10px; cursor: pointer;">
                 Fechar
@@ -958,10 +958,10 @@
           <!-- Header -->
           <div style="background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); color: white; padding: 1.25rem 1.5rem; display: flex; justify-content: space-between; align-items: center;">
             <div style="display: flex; align-items: center; gap: 8px;">
-              <span style="font-size: 1.3rem;">🏦</span>
+              <Landmark :size="22" style="color: #60a5fa;" />
               <h4 style="margin: 0; font-size: 1.1rem; font-weight: 800; color: #ffffff;">Solicitar Levantamento</h4>
             </div>
-            <button type="button" @click="closeWithdrawModal" style="background: transparent; border: none; color: #94a3b8; font-size: 1.25rem; cursor: pointer;">✕</button>
+            <button type="button" @click="closeWithdrawModal" style="background: transparent; border: none; color: #94a3b8; cursor: pointer;"><X :size="20" /></button>
           </div>
 
           <form @submit.prevent="handleSubmitWithdrawal" style="padding: 1.5rem; background: #ffffff;">
@@ -1032,7 +1032,7 @@
                   @click="withdrawForm.method = 'bank'"
                   style="padding: 0.5rem;"
                 >
-                  <span style="font-size: 1.15rem;">🏛️</span>
+                  <Landmark :size="20" style="color: #475569;" />
                   <span style="font-size: 0.7rem; font-weight: 700;">Banco</span>
                 </button>
               </div>
@@ -1044,7 +1044,7 @@
                 Número de Telemóvel {{ withdrawForm.method === 'mpesa' ? 'Vodacom' : 'Movitel' }} (9 dígitos) *
               </label>
               <div style="display: flex; align-items: center; border: 1.5px solid #cbd5e1; border-radius: 10px; overflow: hidden;">
-                <span style="background: #f1f5f9; padding: 0.65rem 0.85rem; font-weight: 700; color: #475569; font-size: 0.85rem;">🇲🇿 +258</span>
+                <span style="background: #f1f5f9; padding: 0.65rem 0.85rem; font-weight: 700; color: #475569; font-size: 0.85rem;">+258</span>
                 <input 
                   type="tel" 
                   v-model="withdrawForm.destinationAccount.phoneNumber" 
@@ -1093,7 +1093,7 @@
             </div>
 
             <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.75rem; font-size: 0.72rem; color: #64748b; line-height: 1.4; margin-bottom: 1.25rem;">
-              🔒 <strong>Processamento Financeiro:</strong> O pedido será validado pela equipa financeira em até 24 horas úteis. O montante fica reservado com garantia de segurança.
+              <Lock :size="14" style="vertical-align:-2px" /> <strong>Processamento Financeiro:</strong> O pedido será validado pela equipa financeira em até 24 horas úteis. O montante fica reservado com garantia de segurança.
             </div>
 
             <div style="display: flex; gap: 0.75rem;">
@@ -1122,7 +1122,7 @@
                 Comprovativo Digital de Operação
               </span>
             </div>
-            <button type="button" @click="showReceiptModal = false" style="background: transparent; border: none; color: #94a3b8; font-size: 1.25rem; cursor: pointer;">✕</button>
+            <button type="button" @click="showReceiptModal = false" style="background: transparent; border: none; color: #94a3b8; cursor: pointer;"><X :size="20" /></button>
           </div>
 
           <div style="padding: 1.5rem; background: #ffffff;">
@@ -1134,7 +1134,7 @@
                   <span style="font-size: 0.75rem; color: #64748b; font-family: monospace;">Ref: {{ selectedReceiptTx.reference }}</span>
                 </div>
                 <span class="status-badge" :class="'status-' + selectedReceiptTx.status" style="font-weight: 800; font-size: 0.75rem; padding: 0.25rem 0.6rem;">
-                  {{ getTxStatusLabel(selectedReceiptTx.status) }} ✓
+                  {{ getTxStatusLabel(selectedReceiptTx.status) }}
                 </span>
               </div>
 
@@ -1161,7 +1161,7 @@
                 </div>
                 <div style="display: flex; justify-content: space-between;">
                   <span style="color: #64748b;">Natureza da Taxa:</span>
-                  <span style="color: #059669; font-weight: 700;">Garantia Reembolsável (Caução) ✓</span>
+                  <span style="color: #059669; font-weight: 700;">Garantia Reembolsável (Caução)</span>
                 </div>
                 <div style="display: flex; justify-content: space-between;">
                   <span style="color: #64748b;">Saldo Disponível Resultante:</span>
@@ -1184,7 +1184,7 @@
                   <span style="font-size: 0.68rem; font-weight: 700; background: #ffffff; color: #334155; padding: 2px 6px; border-radius: 4px; border: 1px solid #cbd5e1;">BCI</span>
                 </div>
                 <p style="font-size: 0.68rem; color: #94a3b8; margin-top: 0.5rem; margin-bottom: 0; line-height: 1.35;">
-                  🔒 Documento financeiro gerado eletronicamente com registo atómico e auditável pelo sistema Prime Auction Moçambique.
+                  <Lock :size="13" style="vertical-align:-2px" /> Documento financeiro gerado eletronicamente com registo atómico e auditável pelo sistema Prime Auction Moçambique.
                 </p>
               </div>
             </div>
@@ -1192,7 +1192,7 @@
             <!-- Modal Actions -->
             <div style="display: flex; gap: 0.75rem; margin-top: 1.25rem;">
               <button type="button" @click="printReceiptTx" class="btn btn-outline" style="flex: 1; padding: 0.75rem; font-weight: 700; border-radius: 10px; border: 1px solid #cbd5e1; background: white; cursor: pointer;">
-                🖨️ Imprimir / Guardar PDF
+                <Printer :size="16" style="vertical-align:-3px" /> Imprimir / Guardar PDF
               </button>
               <button type="button" @click="showReceiptModal = false" class="btn btn-primary" style="flex: 1; padding: 0.75rem; font-weight: 700; border-radius: 10px; cursor: pointer;">
                 Fechar
@@ -1279,6 +1279,7 @@ import { useAuthStore } from '../stores/authStore';
 import { useRouter } from 'vue-router';
 import axios from 'axios';
 import { useToastStore } from '../stores/toastStore';
+import { Phone, Wallet, X, RefreshCw, Lock, Clock, Banknote, ShieldCheck, Check, BarChart3, Landmark, Smartphone, ScrollText, BadgeCheck, Printer } from '@lucide/vue';
 import Chat from '../components/Chat.vue';
 import StarRating from '../components/StarRating.vue';
 
@@ -1366,7 +1367,7 @@ const getWithdrawalStatusLabel = (status) => {
   const map = {
     pending: 'Pendente (Em Fila)',
     processing: 'Em Processamento Bancário',
-    completed: 'Concluído (Transferido) ✓',
+    completed: 'Concluído (Transferido)',
     rejected: 'Rejeitado',
     cancelled: 'Cancelado'
   };
@@ -1470,7 +1471,7 @@ const handleSubmitWithdrawal = async () => {
     });
 
     if (res.data?.success) {
-      toastStore.success(res.data.message || 'Pedido de levantamento registado com sucesso! 🎉');
+      toastStore.success(res.data.message || 'Pedido de levantamento registado com sucesso');
       showWithdrawModal.value = false;
       await Promise.all([
         fetchWalletSummary(),
@@ -1497,7 +1498,7 @@ const handleCancelWithdrawal = async (id) => {
       headers: { Authorization: `Bearer ${authStore.token}` }
     });
     if (res.data?.success) {
-      toastStore.success('Pedido cancelado e saldo restituído com sucesso! ✓');
+      toastStore.success('Pedido cancelado e saldo restituído com sucesso!');
       await Promise.all([
         fetchWalletSummary(),
         fetchWalletTransactions(),
@@ -1607,7 +1608,7 @@ const removeFromWatchlist = async (auctionId) => {
       headers: { Authorization: `Bearer ${authStore.token}` }
     });
     if (res.data && res.data.success) {
-      toastStore.success('Removido dos favoritos. ✓');
+      toastStore.success('Removido dos favoritos.');
       fetchWatchlist();
     }
   } catch (err) {
@@ -1712,7 +1713,7 @@ const formatCurrencyCompact = (value) => {
 
 const logout = () => {
   authStore.logout();
-  toastStore.success('Sessão terminada com sucesso! ✓');
+  toastStore.success('Sessão terminada com sucesso!');
   router.push('/');
 };
 
@@ -1732,7 +1733,7 @@ const handleUpdateProfile = async () => {
     });
     
     if (res.success) {
-      toastStore.success('Perfil actualizado com sucesso! ✓');
+      toastStore.success('Perfil actualizado com sucesso!');
     } else {
       toastStore.error(res.error || 'Erro ao actualizar o perfil.');
     }
@@ -1759,7 +1760,7 @@ const handleUpdatePassword = async () => {
     });
     
     if (res.success) {
-      toastStore.success('Palavra-passe alterada com sucesso! ✓');
+      toastStore.success('Palavra-passe alterada com sucesso!');
       securityForm.value = { currentPassword: '', newPassword: '', confirmPassword: '' };
     } else {
       toastStore.error(res.error || 'Erro ao alterar a palavra-passe.');
@@ -1792,7 +1793,7 @@ const handlePhotoUpload = async (e) => {
   try {
     const res = await authStore.uploadProfilePhoto(formData);
     if (res.success) {
-      toastStore.success('Fotografia de perfil actualizada com sucesso! ✓');
+      toastStore.success('Fotografia de perfil actualizada com sucesso!');
     } else {
       toastStore.error(res.error || 'Erro ao carregar a imagem.');
     }

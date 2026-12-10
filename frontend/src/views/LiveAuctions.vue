@@ -83,7 +83,7 @@
           <p>A carregar leilões...</p>
         </div>
         <div v-else-if="auctions.length === 0" class="empty-state">
-          <div class="empty-icon">🏷️</div>
+          <div class="empty-icon"><Tag :size="56" :stroke-width="1.5" /></div>
           <h3>Nenhum leilão disponível</h3>
           <p>De momento não existem leilões agendados. Volte mais tarde.</p>
         </div>
@@ -160,6 +160,7 @@
 <script setup>
 import { API_URL } from '../services/api';
 import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { Tag } from '@lucide/vue'
 import axios from 'axios'
 import { useRouter } from 'vue-router'
 

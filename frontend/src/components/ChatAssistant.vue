@@ -21,7 +21,7 @@
       <div class="chat-header">
         <div class="bot-profile">
           <div class="bot-avatar-wrap">
-            <span class="bot-avatar">🤖</span>
+            <span class="bot-avatar"><Bot :size="22" /></span>
             <span class="online-indicator"></span>
           </div>
           <div class="bot-meta">
@@ -29,7 +29,7 @@
             <p class="bot-status">Assistente Virtual</p>
           </div>
         </div>
-        <button @click="toggleChat" class="chat-close-btn" aria-label="Fechar painel de chat">✕</button>
+        <button @click="toggleChat" class="chat-close-btn" aria-label="Fechar painel de chat"><X :size="18" /></button>
       </div>
 
       <!-- Chat Messages Area -->
@@ -82,13 +82,14 @@
                   :disabled="sendingForm || !ticketForm.message"
                 >
                   <span v-if="sendingForm" class="spinner-inline"></span>
-                  {{ sendingForm ? 'A submeter...' : '✉ Enviar Pedido' }}
+                  <Send v-else :size="15" style="vertical-align:-2px" />
+                  {{ sendingForm ? 'A submeter...' : 'Enviar Pedido' }}
                 </button>
               </div>
 
               <!-- Success Check Animation -->
               <div v-else class="ticket-success-message">
-                <div class="success-icon-animate">✓</div>
+                <div class="success-icon-animate"><CheckCircle2 :size="44" color="#16a34a" /></div>
                 <h5>Pedido Enviado!</h5>
                 <p>Obrigado pelo seu contacto. Um assistente humano entrará em contacto muito brevemente.</p>
               </div>
@@ -148,6 +149,7 @@
 import { API_URL } from '../services/api';
 import { ref, onMounted, nextTick, watch } from 'vue';
 import axios from 'axios';
+import { Bot, X, Send, CheckCircle2 } from '@lucide/vue';
 
 const isOpen = ref(false);
 const isTyping = ref(false);
@@ -158,11 +160,11 @@ const messagesArea = ref(null);
 
 const messages = ref([]);
 const suggestionChips = [
-  { label: '🔨 Como licitar?', value: 'Como posso licitar num produto?' },
-  { label: '📦 Que produtos existem?', value: 'Que categorias de produtos existem nos leilões?' },
-  { label: '💰 Formas de pagamento?', value: 'Quais são as formas de pagamento disponíveis?' },
-  { label: '📍 Levantamento de produto?', value: 'Como funciona o levantamento do produto depois de ganhar o leilão?' },
-  { label: '🤝 Suporte Humano', value: 'Falar com suporte humano' }
+  { label: 'Como licitar?', value: 'Como posso licitar num produto?' },
+  { label: 'Que produtos existem?', value: 'Que categorias de produtos existem nos leilões?' },
+  { label: 'Formas de pagamento?', value: 'Quais são as formas de pagamento disponíveis?' },
+  { label: 'Levantamento de produto?', value: 'Como funciona o levantamento do produto depois de ganhar o leilão?' },
+  { label: 'Suporte Humano', value: 'Falar com suporte humano' }
 ];
 
 // Support ticket state
@@ -242,7 +244,7 @@ const generateBotResponse = (userText) => {
   if (text.includes('licitar') || text.includes('licitação') || text.includes('lance') || text.includes('como funciona') || text.includes('como posso')) {
     botText = 'Para licitar num produto, primeiro precisa de <strong>criar uma conta gratuita</strong> e iniciar sessão. Depois, aceda ao leilão pretendido, introduza um valor superior ao "Lance Atual" e clique em <strong>Licitar</strong>. Se for superado por outro utilizador, receberá um alerta na plataforma para relicitar.';
   } else if (text.includes('categorias') || text.includes('produto') || text.includes('que produtos') || text.includes('o que vendem') || text.includes('tipos')) {
-    botText = 'Na Prime Auction leiloamos produtos de <strong>diversas categorias</strong>, incluindo:<br/>• 🚗 <strong>Veículos</strong> (automóveis, motos, comerciais)<br/>• 🏠 <strong>Imóveis e Equipamentos</strong><br/>• 💻 <strong>Electrónica e Tecnologia</strong><br/>• 🪑 <strong>Mobiliário e Decoração</strong><br/>• 🏭 <strong>Maquinaria Industrial</strong><br/>• 📦 <strong>Outros bens e artigos</strong><br/><br/>Consulte a página de <a href="/auctions" style="color:#1a56db">Leilões</a> para ver todos os produtos disponíveis.';
+    botText = 'Na Prime Auction leiloamos produtos de <strong>diversas categorias</strong>, incluindo:<br/>• <strong>Veículos</strong> (automóveis, motos, comerciais)<br/>• <strong>Imóveis e Equipamentos</strong><br/>• <strong>Electrónica e Tecnologia</strong><br/>• <strong>Mobiliário e Decoração</strong><br/>• <strong>Maquinaria Industrial</strong><br/>• <strong>Outros bens e artigos</strong><br/><br/>Consulte a página de <a href="/auctions" style="color:#1a56db">Leilões</a> para ver todos os produtos disponíveis.';
   } else if (text.includes('pagamento') || text.includes('pagar') || text.includes('banco') || text.includes('conta') || text.includes('transferência')) {
     botText = 'Aceitamos pagamento por <strong>transferência bancária direta (MZN)</strong> ou depósito. Trabalhamos com o <strong>BCI</strong>, <strong>Millennium bim</strong> e <strong>Standard Bank</strong>. Os dados bancários detalhados ser-lhe-ão enviados por e-mail assim que ganhar qualquer leilão.';
   } else if (text.includes('levantar') || text.includes('levantamento') || text.includes('recolha') || text.includes('instalações') || text.includes('produto ganho') || text.includes('depois de ganhar')) {
@@ -294,7 +296,7 @@ const submitTicket = async () => {
       // Save formSubmitted status in chat history so it remains rendered as submitted
       const formMsg = messages.value.find(m => m.isForm);
       if (formMsg) {
-        formMsg.text = 'Pedido enviado com sucesso! ✓';
+        formMsg.text = 'Pedido enviado com sucesso!';
         formMsg.isForm = false;
       }
       
@@ -335,7 +337,7 @@ onMounted(() => {
     messages.value.push({
       id: 'bot-init',
       sender: 'bot',
-      text: 'Olá! Sou o <strong>PrimeAssist</strong> 🤖, o assistente virtual da <strong>Prime Auction</strong>.<br/><br/>Leiloamos produtos de <strong>múltiplas categorias</strong>: veículos, electrónica, imóveis, maquinaria e muito mais!<br/><br/>Como posso ajudá-lo hoje?',
+      text: 'Olá! Sou o <strong>PrimeAssist</strong>, o assistente virtual da <strong>Prime Auction</strong>.<br/><br/>Leiloamos produtos de <strong>múltiplas categorias</strong>: veículos, electrónica, imóveis, maquinaria e muito mais!<br/><br/>Como posso ajudá-lo hoje?',
       timestamp: new Date()
     });
     saveHistory();

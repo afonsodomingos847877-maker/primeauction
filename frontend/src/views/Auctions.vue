@@ -212,10 +212,10 @@
             <label class="filter-label">Nível</label>
             <select v-model="vehicleFilters.conditionLevel" @change="applyVehicleFilters" class="filter-select">
               <option value="">Todos</option>
-              <option value="1">⭐⭐⭐⭐ Excelente</option>
-              <option value="2">⭐⭐⭐ Bom</option>
-              <option value="3">⭐⭐ Regular</option>
-              <option value="4">⭐ Para Peças</option>
+              <option value="1">Nível 1 - Excelente</option>
+              <option value="2">Nível 2 - Bom</option>
+              <option value="3">Nível 3 - Regular</option>
+              <option value="4">Nível 4 - Para Peças</option>
             </select>
           </div>
 
@@ -237,7 +237,7 @@
         <div v-for="n in 6" :key="n" class="skeleton-card"></div>
       </div>
       <div v-else-if="auctions.length === 0" class="empty-state">
-        <div class="empty-icon">🏷️</div>
+        <div class="empty-icon"><Tag :size="56" :stroke-width="1.5" /></div>
         <h3>Nenhum leilão disponível</h3>
         <p>De momento não existem leilões activos. Volte mais tarde.</p>
       </div>
@@ -254,7 +254,7 @@
               {{ auction.status === 'active' ? 'Activo' : (auction.status === 'upcoming' ? 'Agendado' : 'Terminado') }}
             </div>
             <div class="card-location-tag">
-              📍 {{ auction.location || 'Maputo' }}
+              <MapPin :size="12" style="vertical-align:-2px" /> {{ auction.location || 'Maputo' }}
             </div>
           </div>
           <div class="card-content">
@@ -276,7 +276,7 @@
               </div>
             </div>
             <div class="card-cta">
-              <span class="cta-text">Ver Leilão →</span>
+              <span class="cta-text">Ver Leilão <ArrowRight :size="14" style="vertical-align:-2px" /></span>
             </div>
           </div>
         </div>
@@ -292,6 +292,7 @@ import axios from 'axios';
 import { useRouter, useRoute } from 'vue-router';
 import { useAuthStore } from '../stores/authStore';
 import { getCardImageUrl } from '../utils/imageOptimizer';
+import { Tag, MapPin, ArrowRight } from '@lucide/vue';
 
 const auctions = ref([]);
 const categories = ref([]);

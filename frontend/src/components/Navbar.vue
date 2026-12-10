@@ -147,13 +147,13 @@
             <h3 class="notif-title">Notificações</h3>
             <div class="notif-header-actions">
               <button @click="markAllAsRead" type="button" class="btn-mark-all-read">Marcar todas como lidas</button>
-              <button @click="showNotifModal = false" type="button" class="btn-close-notif" aria-label="Fechar">✕</button>
+              <button @click="showNotifModal = false" type="button" class="btn-close-notif" aria-label="Fechar"><X :size="18" /></button>
             </div>
           </div>
 
           <div class="notif-list-body">
             <div v-if="notifications.length === 0" class="notif-empty-state">
-              <span class="empty-icon">🔔</span>
+              <span class="empty-icon"><Bell :size="44" :stroke-width="1.5" /></span>
               <p>Não tem notificações de momento.</p>
             </div>
             
@@ -165,7 +165,7 @@
               @click="markAsReadAndNavigate(notif)"
             >
               <div class="notif-item-left">
-                <span v-if="!notif.read" class="unread-dot-red">🔴</span>
+                <span v-if="!notif.read" class="unread-dot-red"></span>
                 <div class="notif-text-wrap">
                   <p class="notif-msg">{{ notif.message }}</p>
                   <span class="notif-date">{{ notif.date }}</span>
@@ -186,6 +186,7 @@ import axios from 'axios';
 import { useAuthStore } from '../stores/authStore';
 import { useRouter } from 'vue-router';
 import { useToastStore } from '../stores/toastStore';
+import { X, Bell } from '@lucide/vue';
 
 const authStore = useAuthStore();
 const router = useRouter();
@@ -296,7 +297,7 @@ const closeMobileMenu = () => {
 
 const handleLogout = () => {
   authStore.logout();
-  toastStore.success('Sessão terminada com sucesso! ✓');
+  toastStore.success('Sessão terminada com sucesso!');
   closeMobileMenu();
   router.push('/');
 };
@@ -946,8 +947,12 @@ html.dark .nav-links a.router-link-active {
 }
 
 .unread-dot-red {
-  font-size: 0.6rem;
-  margin-top: 4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ef4444;
+  flex-shrink: 0;
+  margin-top: 5px;
 }
 
 .notif-msg {

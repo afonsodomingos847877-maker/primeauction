@@ -75,7 +75,7 @@
           <div v-else class="events-lists">
             <!-- Começam neste dia -->
             <div v-if="selectedDateEvents.starts.length > 0" class="event-group">
-              <h4 class="group-title starts-title">🟢 Começam Hoje ({{ selectedDateEvents.starts.length }})</h4>
+              <h4 class="group-title starts-title"><Circle :size="12" fill="currentColor" stroke="currentColor" style="vertical-align:-1px" /> Começam Hoje ({{ selectedDateEvents.starts.length }})</h4>
               <div class="event-items">
                 <div 
                   v-for="a in selectedDateEvents.starts" 
@@ -98,7 +98,7 @@
 
             <!-- Terminam neste dia -->
             <div v-if="selectedDateEvents.ends.length > 0" class="event-group">
-              <h4 class="group-title ends-title">🔴 Terminam Hoje ({{ selectedDateEvents.ends.length }})</h4>
+              <h4 class="group-title ends-title"><Circle :size="12" fill="currentColor" stroke="currentColor" style="vertical-align:-1px" /> Terminam Hoje ({{ selectedDateEvents.ends.length }})</h4>
               <div class="event-items">
                 <div 
                   v-for="a in selectedDateEvents.ends" 
@@ -128,6 +128,7 @@
 <script setup>
 import { API_URL } from '../services/api';
 import { ref, computed, onMounted } from 'vue';
+import { Circle } from '@lucide/vue';
 import axios from 'axios';
 import { useRouter } from 'vue-router';
 import { useAuthStore } from '../stores/authStore';

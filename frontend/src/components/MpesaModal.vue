@@ -3,7 +3,7 @@
     <div v-if="isOpen" class="mpesa-modal-overlay" @click.self="closeModal">
       <div class="mpesa-modal-card animate-scale-in">
         <!-- Close Button -->
-        <button class="mpesa-close-btn" @click="closeModal" aria-label="Fechar">✕</button>
+        <button class="mpesa-close-btn" @click="closeModal" aria-label="Fechar"><X :size="20" /></button>
 
         <!-- Brand Header (Dynamic Brand Theme for M-Pesa, eMola, Visa & Wallet) -->
         <div 
@@ -19,7 +19,7 @@
             <img v-if="selectedMethod === 'mpesa'" src="/mpesa-logo.png" alt="Vodacom M-Pesa" class="checkout-brand-logo-img" />
             <img v-else-if="selectedMethod === 'emola'" src="/emola-logo.png" alt="Movitel eMola" class="checkout-brand-logo-img" />
             <img v-else-if="selectedMethod === 'visa'" src="/visa-logo.png" alt="Visa" class="checkout-brand-logo-img" />
-            <div v-else-if="selectedMethod === 'wallet'" class="wallet-header-icon-box">👛</div>
+            <div v-else-if="selectedMethod === 'wallet'" class="wallet-header-icon-box"><Wallet :size="26" /></div>
             <span class="mpesa-sub-tag">{{ selectedMethod === 'mpesa' ? 'Vodacom C2B' : selectedMethod === 'emola' ? 'Movitel eMola' : selectedMethod === 'visa' ? 'Visa Secure' : 'Carteira Digital' }}</span>
           </div>
           <p class="mpesa-merchant">Pagamento seguro para <strong>Prime Auction</strong></p>
@@ -40,12 +40,12 @@
               title="Clique para ver ou ocultar as regras de reembolso"
             >
               <div class="tg-header-left">
-                <span class="tg-badge">🛡️ Garantia Reembolsável</span>
+                <span class="tg-badge"><ShieldCheck :size="14" style="vertical-align:-2px" /> Garantia Reembolsável</span>
                 <span class="tg-amount-preview">{{ formatCurrency(customAmount) }}</span>
               </div>
               <div class="tg-toggle-action">
                 <span class="tg-toggle-text">{{ showGuaranteeDetails ? 'Ocultar regras' : 'Como funciona?' }}</span>
-                <span class="tg-chevron" :class="{ 'rotated': showGuaranteeDetails }">▼</span>
+                <span class="tg-chevron" :class="{ 'rotated': showGuaranteeDetails }"><ChevronDown :size="14" /></span>
               </div>
             </div>
 
@@ -57,14 +57,14 @@
                 </p>
                 <div class="tg-options-grid">
                   <div class="tg-opt-item">
-                    <span class="tg-opt-icon">👛</span>
+                    <span class="tg-opt-icon"><Wallet :size="20" /></span>
                     <div>
                       <strong>Opção A — Manter o Saldo:</strong>
                       <p>Mantenha o saldo na sua carteira digital para participar em futuros leilões sem novo pagamento.</p>
                     </div>
                   </div>
                   <div class="tg-opt-item">
-                    <span class="tg-opt-icon">🏦</span>
+                    <span class="tg-opt-icon"><Landmark :size="20" /></span>
                     <div>
                       <strong>Opção B — Solicitar Levantamento:</strong>
                       <p>Transfira o saldo disponível para a sua conta bancária ou M-Pesa quando o leilão terminar.</p>
@@ -72,7 +72,7 @@
                   </div>
                 </div>
                 <div class="tg-footer-note">
-                  ℹ️ Não se trata de uma taxa administrativa não reembolsável, mas de um valor seguro que poderá recuperar de acordo com as regras de participação.
+                  <Info :size="14" style="vertical-align:-2px; flex-shrink:0" /> Não se trata de uma taxa administrativa não reembolsável, mas de um valor seguro que poderá recuperar de acordo com as regras de participação.
                 </div>
               </div>
             </Transition>
@@ -90,7 +90,7 @@
                 @click="selectedMethod = 'wallet'"
               >
                 <div class="method-badge wallet-bg">
-                  <span style="font-size: 1.15rem;">👛</span>
+                  <Wallet :size="18" />
                 </div>
                 <span class="method-tab-label">Carteira ({{ formatCurrencyCompact(userWallet?.availableBalance || 0) }})</span>
               </button>
@@ -140,7 +140,7 @@
           <form v-if="selectedMethod === 'mpesa'" @submit.prevent="handleInitiatePayment" class="mpesa-form">
             <label class="input-label-clean">Número de telefone (9 dígitos)</label>
             <div class="phone-input-group">
-              <span class="country-code">🇲🇿 +258</span>
+              <span class="country-code">+258</span>
               <input
                 type="tel"
                 v-model="phoneNumber"
@@ -160,10 +160,10 @@
                 :disabled="checkingCustomerName || !/^(84|85)\d{7}$/.test(phoneNumber.replace(/\D/g, ''))"
                 style="font-size: 0.75rem; font-weight: 700; padding: 0.35rem 0.65rem; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; cursor: pointer;"
               >
-                {{ checkingCustomerName ? 'A verificar...' : '👤 Verificar Titular M-Pesa' }}
+                <User v-if="!checkingCustomerName" :size="13" style="vertical-align:-2px" /> {{ checkingCustomerName ? 'A verificar...' : 'Verificar Titular M-Pesa' }}
               </button>
               <span v-if="maskedCustomerName" style="font-size: 0.78rem; font-weight: 700; color: #059669;">
-                ✓ {{ maskedCustomerName }}
+                <CheckCircle2 :size="14" style="vertical-align:-2px" /> {{ maskedCustomerName }}
               </span>
             </div>
 
@@ -189,7 +189,7 @@
             </div>
 
             <p class="banking-security-note">
-              🔒 Pagamento único de taxa para habilitar a sua participação neste leilão.
+              <Lock :size="14" style="vertical-align:-2px" /> Pagamento único de taxa para habilitar a sua participação neste leilão.
             </p>
 
             <button type="submit" class="btn btn-vibrant-pay" :disabled="loading || !phoneNumber || !customAmount || customAmount <= 0">
@@ -202,7 +202,7 @@
           <form v-else-if="selectedMethod === 'emola'" @submit.prevent="handleInitiatePayment" class="mpesa-form">
             <label class="input-label-clean">Número de telefone eMola (9 dígitos)</label>
             <div class="phone-input-group">
-              <span class="country-code">🇲🇿 +258</span>
+              <span class="country-code">+258</span>
               <input
                 type="tel"
                 v-model="phoneNumber"
@@ -222,10 +222,10 @@
                 :disabled="checkingCustomerName || !/^(84|85)\d{7}$/.test(phoneNumber.replace(/\D/g, ''))"
                 style="font-size: 0.75rem; font-weight: 700; padding: 0.35rem 0.65rem; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; cursor: pointer;"
               >
-                {{ checkingCustomerName ? 'A verificar...' : '👤 Verificar Titular M-Pesa' }}
+                <User v-if="!checkingCustomerName" :size="13" style="vertical-align:-2px" /> {{ checkingCustomerName ? 'A verificar...' : 'Verificar Titular M-Pesa' }}
               </button>
               <span v-if="maskedCustomerName" style="font-size: 0.78rem; font-weight: 700; color: #059669;">
-                ✓ {{ maskedCustomerName }}
+                <CheckCircle2 :size="14" style="vertical-align:-2px" /> {{ maskedCustomerName }}
               </span>
             </div>
 
@@ -251,7 +251,7 @@
             </div>
 
             <p class="banking-security-note" style="color: #b45309; font-weight: 600;">
-              ⏳ Integração directa Movitel eMola em activação. Por favor utilize M-Pesa ou Carteira Digital.
+              <Clock :size="14" style="vertical-align:-2px" /> Integração directa Movitel eMola em activação. Por favor utilize M-Pesa ou Carteira Digital.
             </p>
 
             <button type="button" class="btn btn-vibrant-pay emola-btn-style" disabled style="opacity: 0.55; cursor: not-allowed;">
@@ -295,7 +295,7 @@
             </div>
 
             <p class="banking-security-note" style="color: #b45309; font-weight: 600;">
-              ⏳ Pagamento por Cartão Visa/Mastercard em activação. Por favor utilize M-Pesa ou Carteira Digital.
+              <Clock :size="14" style="vertical-align:-2px" /> Pagamento por Cartão Visa/Mastercard em activação. Por favor utilize M-Pesa ou Carteira Digital.
             </p>
 
             <button type="button" class="btn btn-vibrant-pay visa-btn-style" disabled style="opacity: 0.55; cursor: not-allowed;">
@@ -306,7 +306,7 @@
           <!-- WALLET FORM (Reserva com Saldo da Carteira) -->
           <div v-else-if="selectedMethod === 'wallet'" class="wallet-form-pane">
             <div class="wallet-balance-box">
-              <div class="wb-icon-col">👛</div>
+              <div class="wb-icon-col"><Wallet :size="26" /></div>
               <div class="wb-text-col">
                 <span class="wb-label">Saldo Disponível na Carteira</span>
                 <div class="wb-amount">{{ formatCurrency(userWallet?.availableBalance || 0) }}</div>
@@ -315,7 +315,7 @@
                 class="wb-status-pill"
                 :class="(userWallet?.availableBalance || 0) >= customAmount ? 'pill-ok' : 'pill-low'"
               >
-                {{ (userWallet?.availableBalance || 0) >= customAmount ? '✓ Saldo Suficiente' : 'Saldo Insuficiente' }}
+                <CheckCircle2 v-if="(userWallet?.availableBalance || 0) >= customAmount" :size="13" style="vertical-align:-2px" /> {{ (userWallet?.availableBalance || 0) >= customAmount ? 'Saldo Suficiente' : 'Saldo Insuficiente' }}
               </span>
             </div>
 
@@ -344,7 +344,7 @@
 
             <div v-if="(userWallet?.availableBalance || 0) >= customAmount">
               <p class="banking-security-note">
-                ⚡ <strong>1-Clique Sem Custos Adicionais:</strong> O montante será reservado do seu saldo e libertado de volta para a sua carteira assim que o leilão terminar.
+                <Zap :size="14" style="vertical-align:-2px" /> <strong>1-Clique Sem Custos Adicionais:</strong> O montante será reservado do seu saldo e libertado de volta para a sua carteira assim que o leilão terminar.
               </p>
 
               <button 
@@ -359,7 +359,7 @@
             </div>
 
             <div v-else class="wallet-insufficient-alert">
-              <span class="alert-icon">⚠️</span>
+              <span class="alert-icon"><TriangleAlert :size="22" /></span>
               <div>
                 <strong style="color: #991b1b; display: block; margin-bottom: 2px;">Saldo Insuficiente</strong>
                 <p style="margin: 0; color: #7f1d1d; font-size: 0.8rem; line-height: 1.35;">
@@ -376,7 +376,7 @@
           <div class="waiting-phone-card">
             <div class="phone-pulse-icon">
               <span class="pulse-ring"></span>
-              <span class="phone-emoji">📱</span>
+              <span class="phone-emoji"><Smartphone :size="34" :stroke-width="1.75" /></span>
             </div>
             
             <h4 class="waiting-title">Aguardando Confirmação no Telemóvel</h4>
@@ -430,7 +430,7 @@
             </div>
 
             <p class="banking-security-footer">
-              🔒 <strong>Segurança Garantida:</strong> A Prime Auction nunca solicita o seu PIN M-Pesa no site. Digite-o apenas no seu telemóvel.
+              <Lock :size="14" style="vertical-align:-2px" /> <strong>Segurança Garantida:</strong> A Prime Auction nunca solicita o seu PIN M-Pesa no site. Digite-o apenas no seu telemóvel.
             </p>
           </div>
         </div>
@@ -438,7 +438,7 @@
         <!-- STEP 3: Success Receipt -->
         <div v-else-if="step === 'success'" class="mpesa-step-content success-step">
           <div class="receipt-success-icon">
-            <span class="check-core">✓</span>
+            <span class="check-core"><Check :size="26" :stroke-width="3" color="#fff" /></span>
           </div>
           <h3 class="success-title">Pagamento Concluído!</h3>
           <p class="success-sub">A sua transação M-Pesa foi processada com sucesso.</p>
@@ -453,7 +453,7 @@
                   <img src="/visa-logo.png" alt="Visa" class="cert-partner-mini-img" title="Visa Secure" />
                 </div>
               </div>
-              <span class="ticket-status-badge">CERTIFICADO AUTENTICADO ✓</span>
+              <span class="ticket-status-badge"><BadgeCheck :size="13" style="vertical-align:-2px" /> CERTIFICADO AUTENTICADO</span>
             </div>
             <div class="receipt-body">
               <div class="receipt-item">
@@ -474,7 +474,7 @@
               </div>
               <div class="receipt-item">
                 <span class="item-lbl">Natureza da Taxa:</span>
-                <span class="item-val" style="color: #059669; font-weight: 700;">Garantia Reembolsável ✓</span>
+                <span class="item-val" style="color: #059669; font-weight: 700;">Garantia Reembolsável <CheckCircle2 :size="13" style="vertical-align:-2px" /></span>
               </div>
               <div class="receipt-item">
                 <span class="item-lbl">Reembolso / Carteira:</span>
@@ -497,13 +497,13 @@
                   <span class="cert-partner-pill">Standard Bank</span>
                 </div>
               </div>
-              <p class="cert-legal-footer-text">🔒 Autenticado digitalmente pela Prime Auction e Rede de Parceiros Financeiros de Moçambique.</p>
+              <p class="cert-legal-footer-text"><Lock :size="13" style="vertical-align:-2px" /> Autenticado digitalmente pela Prime Auction e Rede de Parceiros Financeiros de Moçambique.</p>
             </div>
           </div>
 
           <div class="receipt-actions">
             <button @click="printReceipt" class="btn btn-outline-print">
-              🖨️ Imprimir Recibo
+              <Printer :size="16" style="vertical-align:-3px" /> Imprimir Recibo
             </button>
             <button @click="closeModal" class="btn btn-mpesa-done">
               Concluir
@@ -523,6 +523,7 @@ import axios from 'axios';
 import { io } from 'socket.io-client';
 import { useToastStore } from '../stores/toastStore';
 import { useAuthStore } from '../stores/authStore';
+import { X, Wallet, ShieldCheck, ChevronDown, Info, User, CheckCircle2, Clock, Zap, TriangleAlert, Smartphone, Lock, Check, BadgeCheck, Printer } from '@lucide/vue';
 
 const props = defineProps({
   isOpen: { type: Boolean, default: false },
@@ -596,7 +597,7 @@ const fetchReceiptData = async (paymentId) => {
       };
       step.value = 'success';
       stopStatusChecking();
-      toastStore.success('Pagamento M-Pesa confirmado com sucesso! 🎉');
+      toastStore.success('Pagamento M-Pesa confirmado com sucesso!');
       emit('success', receiptData.value);
     }
   } catch (err) {
@@ -659,7 +660,7 @@ const startStatusChecking = () => {
           };
           step.value = 'success';
           stopStatusChecking();
-          toastStore.success('Pagamento M-Pesa confirmado com sucesso! 🎉');
+          toastStore.success('Pagamento M-Pesa confirmado com sucesso!');
           emit('success', receiptData.value);
         } else if (['failed', 'cancelled', 'expired'].includes(pay.status)) {
           stopStatusChecking();
@@ -797,7 +798,7 @@ const checkPaymentStatusOnce = async () => {
         };
         step.value = 'success';
         stopStatusChecking();
-        toastStore.success('Pagamento M-Pesa confirmado com sucesso! 🎉');
+        toastStore.success('Pagamento M-Pesa confirmado com sucesso!');
         emit('success', receiptData.value);
       } else if (['failed', 'cancelled', 'expired'].includes(pay.status)) {
         stopStatusChecking();
@@ -858,7 +859,7 @@ const handlePayWithWallet = async () => {
       };
       step.value = 'success';
       stopStatusChecking();
-      toastStore.success('Garantia reservada com sucesso da sua carteira! 🎉');
+      toastStore.success('Garantia reservada com sucesso da sua carteira!');
       emit('success', receiptData.value);
     }
   } catch (err) {
@@ -943,7 +944,7 @@ const handleSimulatedSuccess = async () => {
       };
       step.value = 'success';
       stopStatusChecking();
-      toastStore.success('Pagamento M-Pesa confirmado com sucesso! 🎉');
+      toastStore.success('Pagamento M-Pesa confirmado com sucesso!');
       emit('success', receiptData.value);
       return;
     }
@@ -960,7 +961,7 @@ const handleSimulatedSuccess = async () => {
       receiptData.value = res.data.data.receipt;
       step.value = 'success';
       stopStatusChecking();
-      toastStore.add('Pagamento M-Pesa efetuado com sucesso! 🎉', 'success');
+      toastStore.add('Pagamento M-Pesa efetuado com sucesso!', 'success');
       emit('success', receiptData.value);
     }
   } catch (err) {
