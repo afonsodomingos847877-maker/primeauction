@@ -8,25 +8,16 @@
           <p>Crie a sua conta gratuitamente e comece a participar nos melhores leilões de Moçambique hoje mesmo.</p>
           <div class="visual-badges">
             <span class="v-badge">
-              <svg xmlns="http://www.w3.org/2000/svg" class="v-badge-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-              </svg>
-              Registo Gratuito
+              <Check :size="16" class="v-badge-icon" />
+              Registo gratuito
             </span>
             <span class="v-badge">
-              <svg xmlns="http://www.w3.org/2000/svg" class="v-badge-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-              </svg>
-              Lances em Tempo Real
+              <Zap :size="16" class="v-badge-icon" />
+              Lances em tempo real
             </span>
             <span class="v-badge">
-              <svg xmlns="http://www.w3.org/2000/svg" class="v-badge-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M6 9H4.5a2.5 2.5 0 010-5H6" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M18 9h1.5a2.5 2.5 0 010-5H18" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 22h16a2 2 0 002-2V4a2 2 0 00-2-2H4a2 2 0 00-2 2v16a2 2 0 002 2z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M10 15l4-4m0 0l4 4m-4-4v12" />
-              </svg>
-              Leilões Exclusivos
+              <ArrowDownToLine :size="16" class="v-badge-icon" />
+              Leilões exclusivos
             </span>
           </div>
         </div>
@@ -37,8 +28,8 @@
         <div class="auth-form-wrap animate-fade-in">
 
 
-          <h1 class="auth-title">Criar Conta</h1>
-          <p class="auth-subtitle">Já tem conta? <router-link to="/login">Faça Login</router-link></p>
+          <h1 class="auth-title">Criar conta</h1>
+          <p class="auth-subtitle">Já tem conta? <router-link to="/login">Iniciar sessão</router-link></p>
 
           <form @submit.prevent="handleRegister" class="auth-form">
             <div class="form-group">
@@ -78,9 +69,9 @@
                   minlength="6"
                   required
                 />
-                <button type="button" class="toggle-pass" @click="showPass = !showPass" tabindex="-1">
-                  <svg v-if="!showPass" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                  <svg v-else viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                <button type="button" class="toggle-pass" @click="showPass = !showPass" tabindex="-1" :aria-label="showPass ? 'Ocultar senha' : 'Mostrar senha'">
+                  <EyeOff v-if="showPass" :size="18" />
+                  <Eye v-else :size="18" />
                 </button>
               </div>
               <!-- Password strength indicator -->
@@ -98,7 +89,7 @@
 
             <button type="submit" class="btn btn-primary btn-pill submit-btn" :disabled="loading">
               <span v-if="loading" class="btn-spinner"></span>
-              {{ loading ? 'A registar...' : 'Criar Conta' }}
+              {{ loading ? 'A criar conta...' : 'Criar conta grátis' }}
             </button>
 
             <div class="divider">
@@ -132,6 +123,7 @@ import { useAuthStore } from '../stores/authStore';
 import { useRouter } from 'vue-router';
 import axios from 'axios';
 import { useToastStore } from '../stores/toastStore';
+import { Check, Zap, ArrowDownToLine, Eye, EyeOff } from '@lucide/vue';
 
 const name = ref('');
 const email = ref('');

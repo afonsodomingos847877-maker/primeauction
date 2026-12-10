@@ -870,8 +870,6 @@
               <span style="font-size: 0.75rem; font-weight: 700; color: #475569;">Parceiros de Liquidação:</span>
               <div style="display: flex; align-items: center; gap: 8px;">
                 <img src="/mpesa-logo.png" alt="M-Pesa" style="height: 20px; width: auto; border-radius: 4px; border: 1px solid #e2e8f0; padding: 1px 4px; background: white;" title="Vodacom M-Pesa" />
-                <img src="/emola-logo.png" alt="eMola" style="height: 20px; width: auto; border-radius: 4px; border: 1px solid #e2e8f0; padding: 1px 4px; background: white;" title="Movitel eMola" />
-                <img src="/visa-logo.png" alt="Visa" style="height: 20px; width: auto; border-radius: 4px; border: 1px solid #e2e8f0; padding: 1px 4px; background: white;" title="Visa Secure" />
               </div>
             </div>
 
@@ -1001,93 +999,20 @@
               <span style="font-size: 0.72rem; color: #64748b; margin-top: 4px; display: block;">Mínimo: 50 MZN • Sem comissões ocultas</span>
             </div>
 
-            <!-- Method Selection -->
+            <!-- Destination Account Details (M-Pesa) -->
             <div class="form-group" style="margin-bottom: 1rem;">
-              <label class="form-label" style="font-weight: 700; font-size: 0.85rem;">Método de Destino *</label>
-              <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
-                <button 
-                  type="button" 
-                  class="method-tab-btn" 
-                  :class="{ active: withdrawForm.method === 'mpesa' }" 
-                  @click="withdrawForm.method = 'mpesa'"
-                  style="padding: 0.5rem;"
-                >
-                  <img src="/mpesa-logo.png" alt="M-Pesa" style="height: 22px; object-fit: contain;" />
-                  <span style="font-size: 0.7rem; font-weight: 700;">M-Pesa</span>
-                </button>
-                <button 
-                  type="button" 
-                  class="method-tab-btn" 
-                  :class="{ active: withdrawForm.method === 'emola' }" 
-                  @click="withdrawForm.method = 'emola'"
-                  style="padding: 0.5rem;"
-                >
-                  <img src="/emola-logo.png" alt="eMola" style="height: 22px; object-fit: contain;" />
-                  <span style="font-size: 0.7rem; font-weight: 700;">eMola</span>
-                </button>
-                <button 
-                  type="button" 
-                  class="method-tab-btn" 
-                  :class="{ active: withdrawForm.method === 'bank' }" 
-                  @click="withdrawForm.method = 'bank'"
-                  style="padding: 0.5rem;"
-                >
-                  <Landmark :size="20" style="color: #475569;" />
-                  <span style="font-size: 0.7rem; font-weight: 700;">Banco</span>
-                </button>
-              </div>
-            </div>
-
-            <!-- Destination Account Details -->
-            <div v-if="withdrawForm.method === 'mpesa' || withdrawForm.method === 'emola'" class="form-group" style="margin-bottom: 1rem;">
               <label class="form-label" style="font-weight: 700; font-size: 0.85rem;">
-                Número de Telemóvel {{ withdrawForm.method === 'mpesa' ? 'Vodacom' : 'Movitel' }} (9 dígitos) *
+                Número de Telemóvel Vodacom (9 dígitos) *
               </label>
               <div style="display: flex; align-items: center; border: 1.5px solid #cbd5e1; border-radius: 10px; overflow: hidden;">
                 <span style="background: #f1f5f9; padding: 0.65rem 0.85rem; font-weight: 700; color: #475569; font-size: 0.85rem;">+258</span>
                 <input 
                   type="tel" 
                   v-model="withdrawForm.destinationAccount.phoneNumber" 
-                  placeholder="84XXXXXXX / 86XXXXXXX" 
+                  placeholder="84XXXXXXX / 85XXXXXXX" 
                   maxlength="9" 
                   required 
                   style="border: none; padding: 0.65rem 0.85rem; width: 100%; outline: none; font-size: 0.95rem; font-weight: 600;" 
-                />
-              </div>
-            </div>
-
-            <div v-else-if="withdrawForm.method === 'bank'" style="display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1rem;">
-              <div class="form-group">
-                <label class="form-label" style="font-weight: 700; font-size: 0.8rem;">Banco de Destino *</label>
-                <select v-model="withdrawForm.destinationAccount.bankName" class="form-input" required>
-                  <option>Millennium bim</option>
-                  <option>BCI (Banco Comercial e de Investimentos)</option>
-                  <option>Standard Bank</option>
-                  <option>Absa Bank Moçambique</option>
-                  <option>Moza Banco</option>
-                  <option>FNB Moçambique</option>
-                  <option>Nedbank Moçambique</option>
-                  <option>Access Bank</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label class="form-label" style="font-weight: 700; font-size: 0.8rem;">Número de Conta / NIB / IBAN *</label>
-                <input 
-                  type="text" 
-                  v-model="withdrawForm.destinationAccount.accountNumber" 
-                  placeholder="Insira o NIB ou Conta" 
-                  class="form-input" 
-                  required 
-                />
-              </div>
-              <div class="form-group">
-                <label class="form-label" style="font-weight: 700; font-size: 0.8rem;">Nome Completo do Titular *</label>
-                <input 
-                  type="text" 
-                  v-model="withdrawForm.destinationAccount.holderName" 
-                  placeholder="Nome do titular da conta" 
-                  class="form-input" 
-                  required 
                 />
               </div>
             </div>

@@ -8,25 +8,16 @@
           <p>Aceda à sua conta e continue a explorar os melhores leilões de Moçambique.</p>
           <div class="visual-badges">
             <span class="v-badge">
-              <svg xmlns="http://www.w3.org/2000/svg" class="v-badge-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-              </svg>
-              Lances em Tempo Real
+              <Zap :size="16" class="v-badge-icon" />
+              Lances em tempo real
             </span>
             <span class="v-badge">
-              <svg xmlns="http://www.w3.org/2000/svg" class="v-badge-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-              </svg>
-              100% Seguro
+              <ShieldCheck :size="16" class="v-badge-icon" />
+              100% seguro
             </span>
             <span class="v-badge">
-              <svg xmlns="http://www.w3.org/2000/svg" class="v-badge-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M6 9H4.5a2.5 2.5 0 010-5H6" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M18 9h1.5a2.5 2.5 0 010-5H18" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 22h16a2 2 0 002-2V4a2 2 0 00-2-2H4a2 2 0 00-2 2v16a2 2 0 002 2z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M10 15l4-4m0 0l4 4m-4-4v12" />
-              </svg>
-              Leilões Exclusivos
+              <ArrowDownToLine :size="16" class="v-badge-icon" />
+              Leilões exclusivos
             </span>
           </div>
         </div>
@@ -68,9 +59,9 @@
                   autocomplete="current-password"
                   required
                 />
-                <button type="button" class="toggle-pass" @click="showPass = !showPass" tabindex="-1">
-                  <svg v-if="!showPass" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                  <svg v-else viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                <button type="button" class="toggle-pass" @click="showPass = !showPass" tabindex="-1" :aria-label="showPass ? 'Ocultar senha' : 'Mostrar senha'">
+                  <EyeOff v-if="showPass" :size="18" />
+                  <Eye v-else :size="18" />
                 </button>
               </div>
             </div>
@@ -107,6 +98,7 @@ import { ref, onMounted } from 'vue';
 import { useAuthStore } from '../stores/authStore';
 import { useRouter } from 'vue-router';
 import { useToastStore } from '../stores/toastStore';
+import { Zap, ShieldCheck, ArrowDownToLine, Eye, EyeOff } from '@lucide/vue';
 
 const email = ref('');
 const password = ref('');

@@ -5,22 +5,11 @@
         <!-- Close Button -->
         <button class="mpesa-close-btn" @click="closeModal" aria-label="Fechar"><X :size="20" /></button>
 
-        <!-- Brand Header (Dynamic Brand Theme for M-Pesa, eMola, Visa & Wallet) -->
-        <div 
-          class="mpesa-brand-header" 
-          :class="{
-            'header-mpesa': selectedMethod === 'mpesa',
-            'header-emola': selectedMethod === 'emola',
-            'header-visa': selectedMethod === 'visa',
-            'header-wallet': selectedMethod === 'wallet'
-          }"
-        >
+        <!-- Brand Header -->
+        <div class="mpesa-brand-header header-mpesa">
           <div class="mpesa-logo-wrap">
-            <img v-if="selectedMethod === 'mpesa'" src="/mpesa-logo.png" alt="Vodacom M-Pesa" class="checkout-brand-logo-img" />
-            <img v-else-if="selectedMethod === 'emola'" src="/emola-logo.png" alt="Movitel eMola" class="checkout-brand-logo-img" />
-            <img v-else-if="selectedMethod === 'visa'" src="/visa-logo.png" alt="Visa" class="checkout-brand-logo-img" />
-            <div v-else-if="selectedMethod === 'wallet'" class="wallet-header-icon-box"><Wallet :size="26" /></div>
-            <span class="mpesa-sub-tag">{{ selectedMethod === 'mpesa' ? 'Vodacom C2B' : selectedMethod === 'emola' ? 'Movitel eMola' : selectedMethod === 'visa' ? 'Visa Secure' : 'Carteira Digital' }}</span>
+            <img src="/mpesa-logo.png" alt="Vodacom M-Pesa" class="checkout-brand-logo-img" />
+            <span class="mpesa-sub-tag">Vodacom C2B</span>
           </div>
           <p class="mpesa-merchant">Pagamento seguro para <strong>Prime Auction</strong></p>
         </div>
@@ -78,66 +67,8 @@
             </Transition>
           </div>
           
-          <!-- Payment Method Selector Tabs: M-Pesa | eMola | Visa | Carteira Digital -->
-          <div class="method-selector-section">
-            <label class="method-section-title">Método de Pagamento</label>
-            <div class="method-tabs-grid">
-              <!-- Carteira Tab -->
-              <button 
-                type="button" 
-                class="method-tab-btn" 
-                :class="{ active: selectedMethod === 'wallet' }"
-                @click="selectedMethod = 'wallet'"
-              >
-                <div class="method-badge wallet-bg">
-                  <Wallet :size="18" />
-                </div>
-                <span class="method-tab-label">Carteira ({{ formatCurrencyCompact(userWallet?.availableBalance || 0) }})</span>
-              </button>
-
-              <!-- M-Pesa Tab -->
-              <button 
-                type="button" 
-                class="method-tab-btn" 
-                :class="{ active: selectedMethod === 'mpesa' }"
-                @click="selectedMethod = 'mpesa'"
-              >
-                <div class="method-badge mpesa-bg">
-                  <img src="/mpesa-logo.png" alt="M-Pesa" class="method-logo-img" />
-                </div>
-                <span class="method-tab-label">M-Pesa</span>
-              </button>
-
-              <!-- eMola Tab -->
-              <button 
-                type="button" 
-                class="method-tab-btn" 
-                :class="{ active: selectedMethod === 'emola' }"
-                @click="selectedMethod = 'emola'"
-              >
-                <div class="method-badge emola-bg">
-                  <img src="/emola-logo.png" alt="eMola" class="method-logo-img" />
-                </div>
-                <span class="method-tab-label">eMola</span>
-              </button>
-
-              <!-- Visa / Credit Card Tab -->
-              <button 
-                type="button" 
-                class="method-tab-btn" 
-                :class="{ active: selectedMethod === 'visa' }"
-                @click="selectedMethod = 'visa'"
-              >
-                <div class="method-badge visa-bg">
-                  <img src="/visa-logo.png" alt="Visa" class="method-logo-img" />
-                </div>
-                <span class="method-tab-label">Cartão</span>
-              </button>
-            </div>
-          </div>
-
           <!-- M-PESA FORM -->
-          <form v-if="selectedMethod === 'mpesa'" @submit.prevent="handleInitiatePayment" class="mpesa-form">
+          <form @submit.prevent="handleInitiatePayment" class="mpesa-form">
             <label class="input-label-clean">Número de telefone (9 dígitos)</label>
             <div class="phone-input-group">
               <span class="country-code">+258</span>
@@ -197,178 +128,6 @@
               <span>{{ loading ? 'A enviar pedido STK Push...' : (proposedBidAmount ? 'Pagar Taxa & Ativar Lance' : 'Pagar Taxa de Participação') }}</span>
             </button>
           </form>
-
-          <!-- EMOLA FORM -->
-          <form v-else-if="selectedMethod === 'emola'" @submit.prevent="handleInitiatePayment" class="mpesa-form">
-            <label class="input-label-clean">Número de telefone eMola (9 dígitos)</label>
-            <div class="phone-input-group">
-              <span class="country-code">+258</span>
-              <input
-                type="tel"
-                v-model="phoneNumber"
-                placeholder="86XXXXXXX / 87XXXXXXX"
-                class="phone-input"
-                maxlength="9"
-                required
-                :disabled="loading"
-              />
-            </div>
-            <p v-if="phoneError" class="input-error-msg">{{ phoneError }}</p>
-
-            <div v-if="paymentConfig.customerNameQueryEnabled" style="margin-bottom: 0.75rem; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;">
-              <button
-                type="button"
-                @click="lookupCustomerName"
-                :disabled="checkingCustomerName || !/^(84|85)\d{7}$/.test(phoneNumber.replace(/\D/g, ''))"
-                style="font-size: 0.75rem; font-weight: 700; padding: 0.35rem 0.65rem; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; cursor: pointer;"
-              >
-                <User v-if="!checkingCustomerName" :size="13" style="vertical-align:-2px" /> {{ checkingCustomerName ? 'A verificar...' : 'Verificar Titular M-Pesa' }}
-              </button>
-              <span v-if="maskedCustomerName" style="font-size: 0.78rem; font-weight: 700; color: #059669;">
-                <CheckCircle2 :size="14" style="vertical-align:-2px" /> {{ maskedCustomerName }}
-              </span>
-            </div>
-
-            <!-- Order Summary -->
-            <div class="checkout-summary-box">
-              <h5 class="summary-box-title">Detalhes da Participação</h5>
-              <div class="summary-line">
-                <span>Leilão:</span>
-                <span class="summary-auction-title">{{ auctionTitle }}</span>
-              </div>
-              <div class="summary-line">
-                <span>Taxa de Inscrição:</span>
-                <span style="font-weight: 700; color: #10b981;">{{ formatCurrency(customAmount) }}</span>
-              </div>
-              <div v-if="proposedBidAmount" class="summary-line" style="background: rgba(59, 130, 246, 0.08); padding: 6px 10px; border-radius: 8px; margin: 6px 0;">
-                <span style="color: #1e40af; font-weight: 600;">Lance a Ativar:</span>
-                <span style="font-weight: 700; color: #1e40af;">{{ formatCurrency(proposedBidAmount) }}</span>
-              </div>
-              <div class="summary-line total-line">
-                <strong>Total a Pagar Agora</strong>
-                <strong class="total-amount">{{ formatCurrency(customAmount) }}</strong>
-              </div>
-            </div>
-
-            <p class="banking-security-note" style="color: #b45309; font-weight: 600;">
-              <Clock :size="14" style="vertical-align:-2px" /> Integração directa Movitel eMola em activação. Por favor utilize M-Pesa ou Carteira Digital.
-            </p>
-
-            <button type="button" class="btn btn-vibrant-pay emola-btn-style" disabled style="opacity: 0.55; cursor: not-allowed;">
-              <span>eMola Brevemente Disponível</span>
-            </button>
-          </form>
-
-          <!-- VISA FORM -->
-          <form v-else-if="selectedMethod === 'visa'" @submit.prevent="handleInitiatePayment" class="mpesa-form">
-            <label class="input-label-clean">Número do Cartão de Crédito</label>
-            <input
-              type="text"
-              placeholder="4532 •••• •••• ••••"
-              class="phone-input"
-              style="width: 100%; border-radius: 12px; margin-bottom: 0.75rem;"
-            />
-            <div style="display: flex; gap: 0.5rem; margin-bottom: 0.75rem;">
-              <input type="text" placeholder="MM/AA" class="phone-input" style="flex: 1; border-radius: 12px;" />
-              <input type="text" placeholder="CVV" class="phone-input" style="flex: 1; border-radius: 12px;" />
-            </div>
-
-            <!-- Order Summary -->
-            <div class="checkout-summary-box">
-              <h5 class="summary-box-title">Detalhes da Participação</h5>
-              <div class="summary-line">
-                <span>Leilão:</span>
-                <span class="summary-auction-title">{{ auctionTitle }}</span>
-              </div>
-              <div class="summary-line">
-                <span>Taxa de Inscrição:</span>
-                <span style="font-weight: 700; color: #10b981;">{{ formatCurrency(customAmount) }}</span>
-              </div>
-              <div v-if="proposedBidAmount" class="summary-line" style="background: rgba(59, 130, 246, 0.08); padding: 6px 10px; border-radius: 8px; margin: 6px 0;">
-                <span style="color: #1e40af; font-weight: 600;">Lance a Ativar:</span>
-                <span style="font-weight: 700; color: #1e40af;">{{ formatCurrency(proposedBidAmount) }}</span>
-              </div>
-              <div class="summary-line total-line">
-                <strong>Total a Pagar Agora</strong>
-                <strong class="total-amount">{{ formatCurrency(customAmount) }}</strong>
-              </div>
-            </div>
-
-            <p class="banking-security-note" style="color: #b45309; font-weight: 600;">
-              <Clock :size="14" style="vertical-align:-2px" /> Pagamento por Cartão Visa/Mastercard em activação. Por favor utilize M-Pesa ou Carteira Digital.
-            </p>
-
-            <button type="button" class="btn btn-vibrant-pay visa-btn-style" disabled style="opacity: 0.55; cursor: not-allowed;">
-              <span>Cartão Brevemente Disponível</span>
-            </button>
-          </form>
-
-          <!-- WALLET FORM (Reserva com Saldo da Carteira) -->
-          <div v-else-if="selectedMethod === 'wallet'" class="wallet-form-pane">
-            <div class="wallet-balance-box">
-              <div class="wb-icon-col"><Wallet :size="26" /></div>
-              <div class="wb-text-col">
-                <span class="wb-label">Saldo Disponível na Carteira</span>
-                <div class="wb-amount">{{ formatCurrency(userWallet?.availableBalance || 0) }}</div>
-              </div>
-              <span 
-                class="wb-status-pill"
-                :class="(userWallet?.availableBalance || 0) >= customAmount ? 'pill-ok' : 'pill-low'"
-              >
-                <CheckCircle2 v-if="(userWallet?.availableBalance || 0) >= customAmount" :size="13" style="vertical-align:-2px" /> {{ (userWallet?.availableBalance || 0) >= customAmount ? 'Saldo Suficiente' : 'Saldo Insuficiente' }}
-              </span>
-            </div>
-
-            <!-- Order Summary -->
-            <div class="checkout-summary-box">
-              <h5 class="summary-box-title">Resumo da Reserva via Carteira</h5>
-              <div class="summary-line">
-                <span>Leilão:</span>
-                <span class="summary-auction-title">{{ auctionTitle }}</span>
-              </div>
-              <div class="summary-line">
-                <span>Garantia Reembolsável:</span>
-                <span style="font-weight: 700; color: #10b981;">{{ formatCurrency(customAmount) }}</span>
-              </div>
-              <div v-if="proposedBidAmount" class="summary-line" style="background: rgba(59, 130, 246, 0.08); padding: 6px 10px; border-radius: 8px; margin: 6px 0;">
-                <span style="color: #1e40af; font-weight: 600;">Lance a Ativar:</span>
-                <span style="font-weight: 700; color: #1e40af;">{{ formatCurrency(proposedBidAmount) }}</span>
-              </div>
-              <div class="summary-line total-line">
-                <strong>Saldo Restante após Reserva</strong>
-                <strong :style="{ color: (userWallet?.availableBalance || 0) >= customAmount ? '#10b981' : '#ef4444' }">
-                  {{ formatCurrency(Math.max(0, (userWallet?.availableBalance || 0) - customAmount)) }}
-                </strong>
-              </div>
-            </div>
-
-            <div v-if="(userWallet?.availableBalance || 0) >= customAmount">
-              <p class="banking-security-note">
-                <Zap :size="14" style="vertical-align:-2px" /> <strong>1-Clique Sem Custos Adicionais:</strong> O montante será reservado do seu saldo e libertado de volta para a sua carteira assim que o leilão terminar.
-              </p>
-
-              <button 
-                type="button" 
-                @click="handlePayWithWallet" 
-                class="btn btn-vibrant-pay wallet-btn-style"
-                :disabled="loading"
-              >
-                <span v-if="loading" class="spinner-inline"></span>
-                <span>{{ loading ? 'A reservar garantia...' : (proposedBidAmount ? 'Pagar com Carteira & Ativar Lance' : 'Confirmar Reserva com Saldo da Carteira') }}</span>
-              </button>
-            </div>
-
-            <div v-else class="wallet-insufficient-alert">
-              <span class="alert-icon"><TriangleAlert :size="22" /></span>
-              <div>
-                <strong style="color: #991b1b; display: block; margin-bottom: 2px;">Saldo Insuficiente</strong>
-                <p style="margin: 0; color: #7f1d1d; font-size: 0.8rem; line-height: 1.35;">
-                  O seu saldo de {{ formatCurrency(userWallet?.availableBalance || 0) }} é inferior ao valor da garantia ({{ formatCurrency(customAmount) }}).
-                  Por favor, escolha <strong>M-Pesa</strong> ou <strong>eMola</strong> acima para pagar diretamente pelo telemóvel.
-                </p>
-              </div>
-            </div>
-          </div>
         </div>
 
         <!-- STEP 2: Waiting for Mobile Phone USSD Push PIN Entry -->
@@ -449,8 +208,6 @@
                 <img src="/logo prime.png" alt="Prime Auction" class="cert-prime-logo" />
                 <div class="cert-partner-logos-row">
                   <img src="/mpesa-logo.png" alt="M-Pesa" class="cert-partner-mini-img" title="Vodacom M-Pesa" />
-                  <img src="/emola-logo.png" alt="eMola" class="cert-partner-mini-img" title="Movitel eMola" />
-                  <img src="/visa-logo.png" alt="Visa" class="cert-partner-mini-img" title="Visa Secure" />
                 </div>
               </div>
               <span class="ticket-status-badge"><BadgeCheck :size="13" style="vertical-align:-2px" /> CERTIFICADO AUTENTICADO</span>
@@ -490,11 +247,6 @@
                 <span class="cert-partners-title">Parceiros de Liquidação & Apoio:</span>
                 <div class="cert-pills-row">
                   <span class="cert-partner-pill">Vodacom M-Pesa</span>
-                  <span class="cert-partner-pill">Movitel eMola</span>
-                  <span class="cert-partner-pill">Visa</span>
-                  <span class="cert-partner-pill">BCI</span>
-                  <span class="cert-partner-pill">Millennium bim</span>
-                  <span class="cert-partner-pill">Standard Bank</span>
                 </div>
               </div>
               <p class="cert-legal-footer-text"><Lock :size="13" style="vertical-align:-2px" /> Autenticado digitalmente pela Prime Auction e Rede de Parceiros Financeiros de Moçambique.</p>
@@ -523,7 +275,7 @@ import axios from 'axios';
 import { io } from 'socket.io-client';
 import { useToastStore } from '../stores/toastStore';
 import { useAuthStore } from '../stores/authStore';
-import { X, Wallet, ShieldCheck, ChevronDown, Info, User, CheckCircle2, Clock, Zap, TriangleAlert, Smartphone, Lock, Check, BadgeCheck, Printer } from '@lucide/vue';
+import { X, Wallet, ShieldCheck, ChevronDown, Info, User, CheckCircle2, Smartphone, Lock, Check, BadgeCheck, Printer, Landmark } from '@lucide/vue';
 
 const props = defineProps({
   isOpen: { type: Boolean, default: false },
@@ -540,8 +292,6 @@ const toastStore = useToastStore();
 const authStore = useAuthStore();
 
 const step = ref('phone'); // 'phone' | 'ussd' | 'success'
-const selectedMethod = ref('mpesa'); // 'mpesa' | 'emola' | 'visa' | 'wallet'
-const userWallet = ref({ availableBalance: 0, reservedBalance: 0, totalRefunded: 0 });
 const phoneNumber = ref('');
 const phoneError = ref('');
 const loading = ref(false);
@@ -701,10 +451,9 @@ watch(() => props.isOpen, (newVal) => {
       }
     }
 
-    // Fetch user wallet summary & payment gateway capabilities
+    // Fetch payment gateway capabilities
     maskedCustomerName.value = '';
     fetchPaymentConfig();
-    fetchWalletSummary();
   } else {
     stopStatusChecking();
   }
@@ -721,14 +470,6 @@ const addAmount = (inc) => {
 const formatCurrency = (val) => {
   if (!val) return '0,00 MZN';
   return new Intl.NumberFormat('pt-MZ', { minimumFractionDigits: 2 }).format(val) + ' MZN';
-};
-
-const formatCurrencyCompact = (val) => {
-  if (!val) return '0 MZN';
-  if (val >= 1000) {
-    return (val / 1000).toFixed(val % 1000 === 0 ? 0 : 1) + 'k MZN';
-  }
-  return Number(val).toLocaleString('pt-MZ') + ' MZN';
 };
 
 const formatDate = (dateStr) => {
@@ -815,69 +556,9 @@ const checkPaymentStatusOnce = async () => {
   }
 };
 
-const fetchWalletSummary = async () => {
-  if (!authStore.isAuthenticated) return;
-  try {
-    const apiUrl = API_URL;
-    const res = await axios.get(`${apiUrl}/api/wallet/summary`, {
-      headers: { Authorization: `Bearer ${authStore.token}` }
-    });
-    if (res.data?.success) {
-      userWallet.value = res.data.data;
-      // If user has enough available balance, prioritize wallet payment!
-      if (res.data.data.availableBalance >= (props.amount || 0)) {
-        selectedMethod.value = 'wallet';
-      }
-    }
-  } catch (err) {
-    console.error('Error fetching wallet summary:', err);
-  }
-};
-
-const handlePayWithWallet = async () => {
-  loading.value = true;
-  try {
-    const apiUrl = API_URL;
-    const res = await axios.post(`${apiUrl}/api/wallet/pay-fee`, {
-      auctionId: props.auctionId
-    }, {
-      headers: { Authorization: `Bearer ${authStore.token}` }
-    });
-
-    if (res.data && res.data.success) {
-      receiptData.value = {
-        receiptNumber: res.data.data.transaction?._id,
-        reference: res.data.data.transaction?.reference,
-        amount: res.data.data.transaction?.amount || customAmount.value,
-        phoneNumber: authStore.user?.phone || 'Carteira Digital Prime',
-        status: 'CONCLUÍDO (VALOR RESERVADO)',
-        isRefundableFee: true,
-        auctionTitle: props.auctionTitle,
-        userName: authStore.user?.name,
-        date: new Date(),
-        paymentMethod: 'Carteira Digital Prime Auction'
-      };
-      step.value = 'success';
-      stopStatusChecking();
-      toastStore.success('Garantia reservada com sucesso da sua carteira!');
-      emit('success', receiptData.value);
-    }
-  } catch (err) {
-    console.error('Error paying fee with wallet:', err);
-    toastStore.error(err.response?.data?.message || 'Erro ao processar reserva com a carteira');
-  } finally {
-    loading.value = false;
-  }
-};
-
 const handleInitiatePayment = async () => {
   phoneError.value = '';
   const cleaned = phoneNumber.value.replace(/\D/g, '');
-
-  if (selectedMethod.value !== 'mpesa') {
-    phoneError.value = 'Este método encontra-se em integração. Por favor seleccione M-Pesa ou Carteira Digital.';
-    return;
-  }
 
   if (!/^(84|85)\d{7}$/.test(cleaned)) {
     phoneError.value = 'Número M-Pesa inválido. Insira um número Vodacom (começando por 84 ou 85).';

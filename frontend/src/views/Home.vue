@@ -7,10 +7,7 @@
         <canvas ref="particleCanvasRef" class="antigravity-canvas"></canvas>
 
         <button class="antigravity-close-btn" @click="closeWelcomeCard" aria-label="Fechar">
-          <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
+          <X :size="20" />
         </button>
 
         <div class="antigravity-content">
@@ -30,13 +27,11 @@
 
           <div class="antigravity-actions">
             <button @click="closeWelcomeCard" class="antigravity-btn-primary">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
-                <polygon points="5 3 19 12 5 21 5 3"></polygon>
-              </svg>
-              <span>Explorar Leilões</span>
+              <Play :size="18" />
+              <span>Explorar leilões</span>
             </button>
             <router-link to="/register" @click="closeWelcomeCard" class="antigravity-btn-secondary">
-              Criar Conta Grátis
+              Criar conta grátis
             </router-link>
           </div>
         </div>
@@ -62,22 +57,21 @@
           class="hero-title hero-title-glowing" 
           :class="{ 'in-view': isHeroInView }"
         >
-          Seu Próximo Carro
+          Seu próximo carro
         </h1>
+        <p class="hero-subtitle">Licitações em tempo real, pagamento via M-Pesa e veículos 100% verificados.</p>
       </div>
       
       <div class="hero-actions animate-fade-in" style="animation-delay: 0.3s; z-index: 2; position: relative;">
-        <a @click.prevent="scrollDown" href="#search-section" class="btn btn-primary btn-pill hero-btn">Explore os Leilões</a>
-        <router-link to="/register" class="btn btn-secondary btn-pill hero-btn">Criar Conta Grátis</router-link>
+        <a @click.prevent="scrollDown" href="#search-section" class="btn btn-primary btn-pill hero-btn">Explorar leilões</a>
+        <router-link to="/register" class="btn btn-secondary btn-pill hero-btn">Criar conta grátis</router-link>
       </div>
 
       <!-- Floating Ribbon Bar at the bottom of Hero -->
       <div class="hero-floating-ribbon animate-fade-in">
         <div class="ribbon-item">
           <span class="ribbon-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" class="ribbon-icon-svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-            </svg>
+            <Zap :size="20" class="ribbon-icon-svg" />
           </span>
           <div class="ribbon-text">
             <strong>Liquidação Instantânea</strong>
@@ -86,9 +80,7 @@
         </div>
         <div class="ribbon-divider"></div>
         <div class="ribbon-item">
-          <svg xmlns="http://www.w3.org/2000/svg" class="ribbon-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-          </svg>
+          <ShieldCheck :size="20" class="ribbon-icon" />
           <div class="ribbon-text">
             <strong>100% Verificado</strong>
             <span>Plataforma e artigos auditados</span>
@@ -96,9 +88,7 @@
         </div>
         <div class="ribbon-divider"></div>
         <div class="ribbon-item">
-          <svg xmlns="http://www.w3.org/2000/svg" class="ribbon-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-          </svg>
+          <Sun :size="20" class="ribbon-icon" />
           <div class="ribbon-text">
             <strong>Leilões de Luxo</strong>
             <span>Oportunidades únicas em Moçambique</span>
@@ -120,10 +110,7 @@
               class="search-input"
             />
             <button type="submit" class="search-icon-btn" aria-label="Pesquisar">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="11" cy="11" r="8"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              </svg>
+              <Search :size="20" />
             </button>
           </div>
           <router-link to="/auctions" class="btn btn-advanced-search">Pesquisa Avançada</router-link>
@@ -160,59 +147,35 @@
         <div class="quick-categories">
           <span class="quick-categories-label">Marcas populares:</span>
           <router-link to="/auctions?category=Veículos&make=Toyota" class="quick-cat-btn">
-            <svg xmlns="http://www.w3.org/2000/svg" class="quick-cat-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 19V9a7 7 0 0114 0v10" />
-            </svg>
+            <Car :size="16" class="quick-cat-icon" />
             Toyota
           </router-link>
           <router-link to="/auctions?category=Veículos&make=Volkswagen" class="quick-cat-btn">
-            <svg xmlns="http://www.w3.org/2000/svg" class="quick-cat-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 19V9a7 7 0 0114 0v10" />
-            </svg>
+            <Car :size="16" class="quick-cat-icon" />
             Volkswagen
           </router-link>
           <router-link to="/auctions?category=Veículos&make=Honda" class="quick-cat-btn">
-            <svg xmlns="http://www.w3.org/2000/svg" class="quick-cat-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 19V9a7 7 0 0114 0v10" />
-            </svg>
+            <Car :size="16" class="quick-cat-icon" />
             Honda
           </router-link>
           <router-link to="/auctions?category=Veículos&make=Ford" class="quick-cat-btn">
-            <svg xmlns="http://www.w3.org/2000/svg" class="quick-cat-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 19V9a7 7 0 0114 0v10" />
-            </svg>
+            <Car :size="16" class="quick-cat-icon" />
             Ford
           </router-link>
           <router-link to="/auctions?category=Veículos&make=BMW" class="quick-cat-btn">
-            <svg xmlns="http://www.w3.org/2000/svg" class="quick-cat-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 19V9a7 7 0 0114 0v10" />
-            </svg>
+            <Car :size="16" class="quick-cat-icon" />
             BMW
           </router-link>
           <router-link to="/auctions?category=Veículos&make=Mercedes-Benz" class="quick-cat-btn">
-            <svg xmlns="http://www.w3.org/2000/svg" class="quick-cat-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 19V9a7 7 0 0114 0v10" />
-            </svg>
+            <Car :size="16" class="quick-cat-icon" />
             Mercedes
           </router-link>
           <router-link to="/auctions?category=Veículos&make=Nissan" class="quick-cat-btn">
-            <svg xmlns="http://www.w3.org/2000/svg" class="quick-cat-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 19V9a7 7 0 0114 0v10" />
-            </svg>
+            <Car :size="16" class="quick-cat-icon" />
             Nissan
           </router-link>
           <router-link to="/auctions?category=Veículos&make=Hyundai" class="quick-cat-btn">
-            <svg xmlns="http://www.w3.org/2000/svg" class="quick-cat-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 19V9a7 7 0 0114 0v10" />
-            </svg>
+            <Car :size="16" class="quick-cat-icon" />
             Hyundai
           </router-link>
         </div>
@@ -225,16 +188,14 @@
         <div class="timed-banner-content">
           <div class="timed-banner-text">
             <span class="timed-badge">
-              <svg xmlns="http://www.w3.org/2000/svg" class="timed-badge-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              LEILÃO TEMPORIZADO
+              <Timer :size="16" class="timed-badge-icon" />
+              Leilão temporizado
             </span>
-            <h2 class="timed-banner-title">Veículos & Automóveis Leilão Online</h2>
-            <p class="timed-banner-subtitle">Licite agora - os melhores preços garantidos!</p>
+            <h2 class="timed-banner-title">Leilões de veículos online</h2>
+            <p class="timed-banner-subtitle">Os melhores preços, todos os dias.</p>
           </div>
           <router-link to="/auctions" class="btn btn-timed-bid">
-            LICITAR AGORA
+            Ver leilões
           </router-link>
         </div>
       </div>
@@ -249,44 +210,33 @@
             <p class="sell-description">Traga o seu carro para uma filial Prime Auction para compra imediata ou venda online connosco. Rápido, fácil e seguro.</p>
             <div class="sell-buttons">
               <router-link to="/vender" class="btn btn-sell-primary">
-                <svg xmlns="http://www.w3.org/2000/svg" class="sell-btn-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-                </svg>
-                Vender Online
+                <Plus :size="18" class="sell-btn-icon" />
+                Vender online
               </router-link>
-              <a href="#" class="btn btn-sell-secondary">
-                <svg xmlns="http://www.w3.org/2000/svg" class="sell-btn-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                </svg>
-                Encontrar Filial
+              <a href="#branch-section" class="btn btn-sell-secondary">
+                <MapPin :size="18" class="sell-btn-icon" />
+                Encontrar filial
               </a>
             </div>
           </div>
           <div class="sell-features">
             <div class="sell-feature">
               <div class="sell-feature-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-                </svg>
+                <Zap :size="22" />
               </div>
               <h3>Rápido</h3>
               <p>Venda em poucos dias</p>
             </div>
             <div class="sell-feature">
               <div class="sell-feature-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
+                <Banknote :size="22" />
               </div>
-              <h3>Melhor Preço</h3>
+              <h3>Melhor preço</h3>
               <p>Leilão competitivo</p>
             </div>
             <div class="sell-feature">
               <div class="sell-feature-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                </svg>
+                <Lock :size="22" />
               </div>
               <h3>Seguro</h3>
               <p>Pagamento garantido</p>
@@ -297,7 +247,7 @@
     </section>
 
     <!-- Bring Your Car to Branch Section -->
-    <section class="branch-section">
+    <section class="branch-section" id="branch-section">
       <div class="container">
         <div class="branch-content">
           <div class="branch-text">
@@ -306,44 +256,34 @@
             <div class="branch-features">
               <div class="branch-feature-item">
                 <div class="branch-feature-icon">
-                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                  </svg>
+                  <MapPin :size="22" />
                 </div>
-                <h4>Múltiplas Localizações</h4>
-                <p>Filiais convenientes em todo Moçambique</p>
+                <h4>Múltiplas localizações</h4>
+                <p>Filiais em todo Moçambique</p>
               </div>
               <div class="branch-feature-item">
                 <div class="branch-feature-icon">
-                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
-                  </svg>
+                  <ClipboardCheck :size="22" />
                 </div>
-                <h4>Avaliação Gratuita</h4>
+                <h4>Avaliação gratuita</h4>
                 <p>Avaliação profissional sem custo</p>
               </div>
               <div class="branch-feature-item">
                 <div class="branch-feature-icon">
-                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
-                  </svg>
+                  <Banknote :size="22" />
                 </div>
-                <h4>Dinheiro Imediato</h4>
+                <h4>Dinheiro imediato</h4>
                 <p>Receba no local se aceitar</p>
               </div>
             </div>
             <router-link to="/vender" class="btn btn-branch-primary">
-              Agendar Avaliação
+              Agendar avaliação
             </router-link>
           </div>
           <div class="branch-image">
             <div class="branch-placeholder">
-              <svg xmlns="http://www.w3.org/2000/svg" class="branch-car-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0" />
-              </svg>
-              <p>Traga o Seu Veículo</p>
+              <Car :size="72" :stroke-width="1.25" class="branch-car-icon" />
+              <p>Traga o seu veículo</p>
             </div>
           </div>
         </div>
@@ -392,12 +332,10 @@
         <div class="calendar-bar-header">
           <div class="calendar-bar-title-group">
             <span class="calendar-bar-badge">
-              <svg xmlns="http://www.w3.org/2000/svg" class="calendar-badge-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-              </svg>
-              PESQUISA POR DIA DE LEILÃO
+              <CalendarDays :size="16" class="calendar-badge-icon" />
+              Pesquisa por dia
             </span>
-            <h3 class="calendar-bar-title">Calendário Semanal & Mensal</h3>
+            <h3 class="calendar-bar-title">Calendário de leilões</h3>
           </div>
           <div class="calendar-bar-actions">
             <button 
@@ -458,11 +396,8 @@
       <div class="container">
         <div class="section-header">
           <h2 class="section-title-premium">
-            <svg xmlns="http://www.w3.org/2000/svg" class="section-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9.879 16.121A3 3 0 1012.015 11L11 14H9c0 .768.293 1.536.879 2.121z" />
-            </svg>
-            Junte-se aos Nossos Leilões ao Vivo
+            <Flame :size="22" class="section-icon" />
+            Leilões ao vivo
           </h2>
           <router-link to="/auctions" class="view-all-link">Ver todos</router-link>
         </div>
@@ -477,13 +412,10 @@
           <div class="empty-state-inner">
             <div class="empty-icon-pulse">
               <span class="icon-pulse-shadow" style="background-color: rgba(239, 68, 68, 0.15);"></span>
-              <svg xmlns="http://www.w3.org/2000/svg" class="icon-pulse-core" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-              </svg>
+              <EyeOff :size="30" class="icon-pulse-core" />
             </div>
-            <h3 class="empty-title">Sem Leilões ao Vivo</h3>
-            <p class="empty-text">De momento, não existem eventos a decorrer em direto. Espreite os leilões agendados ou explore o catálogo geral.</p>
+            <h3 class="empty-title">Sem leilões ao vivo</h3>
+            <p class="empty-text">Não há eventos a decorrer. Explore os próximos leilões ou o catálogo.</p>
             <div class="empty-actions">
               <router-link to="/auctions" class="btn btn-empty-action">Ver Catálogo Geral</router-link>
               <a href="#upcoming-auctions" class="btn btn-empty-action-outline">Ver Próximos Leilões</a>
@@ -512,31 +444,19 @@
                 <div class="event-details">
                   <h4 class="event-card-title" @click="goToAuction(event.id)">{{ event.title }}</h4>
                   <div class="detail-item">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="detail-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 19V9a7 7 0 0114 0v10" />
-                    </svg>
-                    <span class="detail-text"><strong>{{ event.lots }}</strong> Lotes</span>
+                    <Layers :size="16" class="detail-icon" />
+                    <span class="detail-text"><strong>{{ event.lots }}</strong> lotes</span>
                   </div>
                   <div class="detail-item">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="detail-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                    </svg>
+                    <MapPin :size="16" class="detail-icon" />
                     <span class="detail-text">{{ event.location }}</span>
                   </div>
                   <div class="detail-item">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="detail-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                    </svg>
+                    <FileText :size="16" class="detail-icon" />
                     <span class="detail-text">{{ event.code }}</span>
                   </div>
                   <div class="detail-item">
-                    <span class="detail-icon">
-                      <svg xmlns="http://www.w3.org/2000/svg" class="detail-icon-svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
-                      </svg>
-                    </span>
+                    <Tag :size="16" class="detail-icon" />
                     <span class="detail-text">{{ event.type }}</span>
                   </div>
                   
@@ -549,7 +469,7 @@
               <!-- Event Footer Buttons -->
               <div class="event-card-footer">
                 <router-link :to="'/auction/' + event.id" class="btn btn-event-outline">Catálogo</router-link>
-                <router-link :to="'/auction/' + event.id" class="btn btn-event-solid">Entrar no Leilão</router-link>
+                <router-link :to="'/auction/' + event.id" class="btn btn-event-solid">Entrar</router-link>
               </div>
               <div v-if="event.hasPreBid" class="event-prebid-note">
                 Pré-licitação aberta. Faça o seu lance agora.
@@ -565,10 +485,8 @@
       <div class="container">
         <div class="section-header">
           <h2 class="section-title-premium">
-            <svg xmlns="http://www.w3.org/2000/svg" class="section-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-            Leilões Temporizados Diários
+            <Timer :size="22" class="section-icon" />
+            Leilões temporizados
           </h2>
           <router-link to="/auctions" class="view-all-link">Ver todos</router-link>
         </div>
@@ -582,10 +500,10 @@
           <div class="empty-state-glow"></div>
           <div class="empty-state-inner">
 
-            <h3 class="empty-title">Sem Destaques de Momento</h3>
-            <p class="empty-text">Estamos a selecionar os melhores artigos e veículos para apresentar nesta secção. Volte brevemente!</p>
+            <h3 class="empty-title">Sem destaques de momento</h3>
+            <p class="empty-text">Os melhores artigos aparecem aqui. Volte em breve!</p>
             <div class="empty-actions">
-              <router-link to="/vender" class="btn btn-empty-action">Propor o Seu Artigo</router-link>
+              <router-link to="/vender" class="btn btn-empty-action">Vender o meu artigo</router-link>
             </div>
           </div>
         </div>
@@ -609,15 +527,11 @@
               <!-- Badges Overlay -->
               <div class="badge-overlay-container">
                 <span class="badge-item date-badge">
-                  <svg xmlns="http://www.w3.org/2000/svg" class="badge-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                  </svg>
+                  <CalendarDays :size="14" class="badge-icon" />
                   {{ formatBadgeDate(auction.endTime) }}
                 </span>
                 <span class="badge-item bid-badge">
-                  <svg xmlns="http://www.w3.org/2000/svg" class="badge-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
-                  </svg>
+                  <Tag :size="14" class="badge-icon" />
                   {{ auction.bids?.length || 0 }}
                 </span>
                 <button
@@ -626,9 +540,7 @@
                   :class="{ liked: isLiked(auction._id) }"
                   aria-label="Gostar"
                 >
-                  <svg xmlns="http://www.w3.org/2000/svg" class="heart-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-                  </svg>
+                  <Heart :size="14" class="heart-icon" :fill="isLiked(auction._id) ? 'currentColor' : 'none'" />
                   {{ getLikesCount(auction._id) }}
                 </button>
               </div>
@@ -662,8 +574,8 @@
         <div v-else-if="upcomingAuctions.length === 0" class="premium-empty-state">
           <div class="empty-state-glow"></div>
           <div class="empty-state-inner">
-            <h3 class="empty-title">Sem Leilões</h3>
-            <p class="empty-text">Acompanhe o calendário para novidades!</p>
+            <h3 class="empty-title">Sem leilões por vir</h3>
+            <p class="empty-text">Acompanhe o calendário para novidades.</p>
             <div class="empty-actions">
               <router-link to="/calendario" class="btn btn-empty-action">Ver Calendário</router-link>
             </div>
@@ -681,7 +593,7 @@
             >
               <div class="upcoming-img-wrapper">
                 <img :src="getCardImageUrl(auction.imageUrl)" :alt="auction.title" class="upcoming-img" loading="lazy" decoding="async" />
-                <span class="upcoming-badge-time"><Timer :size="14" style="vertical-align:-2px" /> Começa em: {{ getCountdownText(auction.startTime) }}</span>
+                <span class="upcoming-badge-time"><Timer :size="14" style="vertical-align:-2px" /> Começa em {{ getCountdownText(auction.startTime) }}</span>
               </div>
               <div class="upcoming-info">
                 <span class="upcoming-category">{{ auction.category }}</span>
@@ -692,7 +604,7 @@
                 </div>
               </div>
               <div class="upcoming-footer">
-                <button class="btn btn-upcoming-detail">Ver Detalhes</button>
+                <button class="btn btn-upcoming-detail">Ver detalhes</button>
               </div>
             </div>
           </div>
@@ -704,11 +616,8 @@
     <section class="interests-section">
       <div class="container">
         <h2 class="section-title-premium">
-          <svg xmlns="http://www.w3.org/2000/svg" class="section-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-          </svg>
-          O que outros estão interessados...
+          <Eye :size="22" class="section-icon" />
+          Os mais procurados
         </h2>
         
         <div v-if="loadingAuctions" class="loading-placeholder">
@@ -717,7 +626,7 @@
         </div>
         
         <div v-else-if="comingSoonItems.length === 0" class="empty-state-card" style="text-align: center; padding: 3rem 1.5rem; background: white; border-radius: 12px; border: 1px solid #e5e7eb;">
-          <p>Nenhum leilão em destaque no momento.</p>
+          <p>Nenhum leilão em destaque de momento.</p>
         </div>
         
         <div v-else class="interests-grid">
@@ -731,10 +640,7 @@
             <div class="interest-img-wrapper">
               <img :src="getCardImageUrl(item.imageUrl)" :alt="item.title" class="interest-img" loading="lazy" decoding="async" />
               <span class="coming-soon-badge" style="background-color: #e31b23;">
-                <svg xmlns="http://www.w3.org/2000/svg" class="badge-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z" />
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.879 16.121A3 3 0 1012.015 11L11 14H9c0 .768.293 1.536.879 2.121z" />
-                </svg>
+                <Flame :size="14" class="badge-icon" />
                 Popular
               </span>
               
@@ -744,9 +650,7 @@
                 :class="{ liked: isLiked(item._id) }"
                 aria-label="Gostar"
               >
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-                </svg>
+                <Heart :size="16" fill="currentColor" />
                 <span>{{ getLikesCount(item._id) }}</span>
               </button>
             </div>
@@ -754,10 +658,8 @@
             <div class="interest-info">
               <h3 class="interest-title">{{ item.title }}</h3>
               <p class="interest-sub">
-                <svg xmlns="http://www.w3.org/2000/svg" class="interest-icon-inline" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
-                </svg>
-                {{ item.bids?.length || 0 }} Lances &bull; Lance Atual: <strong>{{ formatCurrency(item.currentPrice) }}</strong>
+                <Tag :size="14" class="interest-icon-inline" />
+                {{ item.bids?.length || 0 }} lances · lance atual: <strong>{{ formatCurrency(item.currentPrice) }}</strong>
               </p>
             </div>
           </div>
@@ -772,32 +674,28 @@
     <section class="newsletter-section">
       <div class="newsletter-container">
         <h2 class="newsletter-title">
-          <svg xmlns="http://www.w3.org/2000/svg" class="newsletter-title-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-          </svg>
-          Subscreva, receba notificações
+          <Mail :size="22" class="newsletter-title-icon" />
+          Receba novidades por email
         </h2>
-        <p class="newsletter-subtitle">Seja notificado sobre novos leilões e ofertas exclusivas</p>
+        <p class="newsletter-subtitle">Seja avisado sobre novos leilões e ofertas exclusivas.</p>
         <form @submit.prevent="handleNewsletterSubscribe" class="newsletter-form">
           <div class="newsletter-input-group">
             <input
               type="email"
               v-model="newsletterEmail"
-              placeholder="Digite o seu melhor e-mail..."
+              placeholder="O seu email..."
               class="newsletter-input"
               required
               :disabled="subscribingNewsletter"
             />
             <button type="submit" class="btn btn-newsletter-submit" :disabled="subscribingNewsletter">
               <span v-if="subscribingNewsletter" class="spinner-inline"></span>
-              {{ subscribingNewsletter ? 'A processar...' : 'Subscrever Grátis' }}
+              {{ subscribingNewsletter ? 'A subscrever...' : 'Subscrever' }}
             </button>
           </div>
           <p class="newsletter-disclaimer">
-            <svg xmlns="http://www.w3.org/2000/svg" class="newsletter-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 14px; height: 14px; vertical-align: middle; margin-right: 4px;">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-            </svg>
-            Respeitamos a sua privacidade. Sem spam, pode cancelar a qualquer momento.
+            <Lock :size="14" style="vertical-align: -2px; margin-right: 4px;" />
+            Sem spam. Pode cancelar a qualquer momento.
           </p>
         </form>
       </div>
@@ -815,7 +713,7 @@ import { useRouter } from 'vue-router';
 import { useToastStore } from '../stores/toastStore';
 import { useAuthStore } from '../stores/authStore';
 import { getCardImageUrl, getThumbnailUrl, getBannerImageUrl, optimizeImageUrl } from '../utils/imageOptimizer';
-import { X, Pin, Timer, ChevronLeft, ChevronRight } from '@lucide/vue';
+import { X, Pin, Timer, ChevronLeft, ChevronRight, Search, Car, Zap, ShieldCheck, Sun, Play, Plus, MapPin, Banknote, Lock, ClipboardCheck, CalendarDays, Flame, Eye, EyeOff, Layers, FileText, Tag, Heart, Mail } from '@lucide/vue';
 
 const router = useRouter();
 const toastStore = useToastStore();
@@ -1651,37 +1549,18 @@ onUnmounted(() => {
 }
 
 .hero-title-glowing {
-  background: linear-gradient(135deg, #ffffff 0%, #00a651 25%, #ffffff 50%, #00ff88 75%, #ffffff 100%);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #ffffff;
   opacity: 0;
-  transform: translateY(45px) scale(0.92);
-  filter: blur(12px);
-  transition: opacity 1.1s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 1.1s cubic-bezier(0.16, 1, 0.3, 1),
-              filter 1.1s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: transform, opacity, filter;
-  text-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+  transform: translateY(30px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
 }
 
 .hero-title-glowing.in-view {
   opacity: 1;
-  transform: translateY(0) scale(1);
-  filter: blur(0);
-  animation: metallicShimmer 6s linear infinite;
-}
-
-@keyframes metallicShimmer {
-  0% {
-    background-position: 0% center;
-  }
-  50% {
-    background-position: 100% center;
-  }
-  100% {
-    background-position: 0% center;
-  }
+  transform: translateY(0);
 }
 
 .hero-subtitle {
@@ -1767,9 +1646,8 @@ onUnmounted(() => {
   min-width: 200px;
   flex: 1;
   padding: 0.875rem 1.5rem;
-  font-size: 0.875rem;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+  font-size: 0.9rem;
+  letter-spacing: 0.2px;
   font-weight: 600;
   max-width: 260px;
   cursor: pointer;
@@ -1820,10 +1698,9 @@ onUnmounted(() => {
 
 /* ─── Timed Auction Banner (GoBid Style) ─── */
 .timed-auction-banner {
-  background-color: #000000;
-  padding: 2rem 1.5rem;
+  background-color: #0f172a;
+  padding: 2.5rem 1.5rem;
   color: white;
-  border-bottom: 3px solid var(--gobid-yellow);
 }
 
 .timed-banner-content {
@@ -1904,9 +1781,10 @@ onUnmounted(() => {
 
 /* ─── Sell Section (Yellow Banner - GoBid Style) ─── */
 .sell-section {
-  background-color: var(--gobid-yellow);
-  padding: 3rem 1.5rem;
+  background-color: #ffffff;
+  padding: 3.5rem 1.5rem;
   color: #171a20;
+  border-bottom: 1px solid #e5e7eb;
 }
 
 .sell-content {
@@ -1991,7 +1869,8 @@ onUnmounted(() => {
 .sell-feature {
   text-align: center;
   padding: 1.5rem;
-  background: rgba(255, 255, 255, 0.3);
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
   border-radius: 12px;
   min-width: 120px;
 }
@@ -2110,10 +1989,9 @@ onUnmounted(() => {
 
 /* ─── Branch Section (Bring Your Car to Branch) ─── */
 .branch-section {
-  background-color: #000000;
+  background-color: #0f172a;
   padding: 4rem 1.5rem;
   color: white;
-  border-top: 3px solid var(--gobid-green);
 }
 
 .branch-content {

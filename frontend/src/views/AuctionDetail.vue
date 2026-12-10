@@ -8,15 +8,13 @@
           <div class="image-overlay">
             <div class="top-overlay-bar">
               <button class="back-btn" @click="$router.back()">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+                <ChevronLeft :size="20" />
                 Voltar
               </button>
 
               <!-- Image Counter Badge -->
               <div v-if="allImages.length > 1" class="image-counter-badge">
-                <svg xmlns="http://www.w3.org/2000/svg" class="badge-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                </svg>
+                <Image :size="18" class="badge-icon" />
                 {{ currentImageIndex + 1 }} / {{ allImages.length }}
               </div>
             </div>
@@ -24,10 +22,10 @@
             <!-- Gallery Image Navigation Arrows (Left & Right) -->
             <div v-if="allImages.length > 1" class="gallery-nav-arrows">
               <button type="button" class="gallery-arrow-btn prev-arrow" @click.stop="prevImage" title="Imagem anterior" aria-label="Imagem anterior">
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="15 18 9 12 15 6"/></svg>
+                <ChevronLeft :size="24" :stroke-width="3" />
               </button>
               <button type="button" class="gallery-arrow-btn next-arrow" @click.stop="nextImage" title="Próxima imagem" aria-label="Próxima imagem">
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="9 18 15 12 9 6"/></svg>
+                <ChevronRight :size="24" :stroke-width="3" />
               </button>
             </div>
 
@@ -40,13 +38,8 @@
                 @click.stop="toggleAutoPlay"
                 :title="isAutoPlaying ? 'Pausar slideshow' : 'Iniciar slideshow'"
               >
-                <svg v-if="!isAutoPlaying" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-                  <polygon points="5 3 19 12 5 21 5 3"/>
-                </svg>
-                <svg v-else viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-                  <rect x="6" y="4" width="4" height="16"/>
-                  <rect x="14" y="4" width="4" height="16"/>
-                </svg>
+                <Play v-if="!isAutoPlaying" :size="20" fill="currentColor" />
+                <Pause v-else :size="20" fill="currentColor" />
               </button>
             </div>
           </div>
@@ -143,8 +136,8 @@
                 <div v-if="!authStore.isAuthenticated" class="auth-message">
                   <p>Faça login para colocar o seu lance.</p>
                   <div class="auth-buttons">
-                    <router-link to="/login" class="btn btn-login">Login</router-link>
-                    <router-link to="/register" class="btn btn-signup">Sign Up</router-link>
+                    <router-link to="/login" class="btn btn-login">Entrar</router-link>
+                    <router-link to="/register" class="btn btn-signup">Criar conta</router-link>
                   </div>
                 </div>
                 <div v-else class="bid-form">
@@ -202,9 +195,7 @@
                 <span class="lot-number">{{ auction.lotNumber || Math.floor(Math.random() * 100) + 1 }}</span>
               </div>
               <div class="auction-date">
-                <svg xmlns="http://www.w3.org/2000/svg" class="date-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                </svg>
+                <CalendarDays :size="18" class="date-icon" />
                 {{ new Date(auction.endTime).toLocaleDateString('pt-MZ', { weekday: 'short', day: 'numeric', month: 'short' }) }}
               </div>
             </div>
@@ -255,22 +246,22 @@
             <h3 class="section-title">Fazer Lance</h3>
             
             <div v-if="isUpcoming" class="auth-warning" style="background-color: rgba(255, 152, 0, 0.05); border: 1px solid rgba(255, 152, 0, 0.2); color: #f57c00;">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: #f57c00; margin-right: 8px;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"></polyline></svg>
+              <Clock :size="18" style="color: #f57c00; margin-right: 8px; vertical-align: -3px;" />
               Este leilão está agendado e ainda não começou. Começa em: <strong>{{ getCountdownText(auction.startTime) }} ({{ new Date(auction.startTime).toLocaleString('pt-MZ') }})</strong>.
             </div>
             <div v-else-if="!authStore.isAuthenticated" class="auth-warning">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <Info :size="18" style="vertical-align: -3px; margin-right: 4px;" />
               Faça login para licitar.
               <div class="auth-buttons">
-                <router-link to="/login" class="btn btn-login">Login</router-link>
-                <router-link to="/register" class="btn btn-signup">Sign Up</router-link>
+                <router-link to="/login" class="btn btn-login">Entrar</router-link>
+                <router-link to="/register" class="btn btn-signup">Criar conta</router-link>
               </div>
             </div>
             <div v-else-if="authStore.isAdmin" class="auth-warning">
               Administradores não podem participar nos leilões.
             </div>
             <div v-else-if="isOwner" class="auth-warning owner-warning">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <Info :size="18" style="vertical-align: -3px; margin-right: 4px;" />
               Você é o vendedor deste leilão. Não pode licitar no seu próprio artigo.
             </div>
             <form v-else @submit.prevent="placeBid" class="bid-form">
@@ -289,20 +280,19 @@
               <div v-if="isBidInvalid" class="bid-validation-alert animate-fade-in">
                 <span class="val-alert-icon"><TriangleAlert :size="20" /></span>
                 <div class="val-alert-body">
-                  <strong>Lance Inválido:</strong> O valor introduzido ({{ formatCurrency(bidAmount) }}) é menor ou igual ao lance atual ({{ formatCurrency(auction.currentPrice) }}).
-                  O próximo lance deve ser no mínimo <strong>{{ formatCurrency(auction.currentPrice + 1) }}</strong>.
+                  <strong>Lance inválido.</strong> Deve ser maior que {{ formatCurrency(auction.currentPrice) }}. Mínimo: <strong>{{ formatCurrency(auction.currentPrice + 1) }}</strong>.
                 </div>
               </div>
               <div v-else-if="bidAmount > auction.currentPrice" class="bid-validation-success animate-fade-in">
                 <span class="val-success-icon"><CheckCircle2 :size="20" /></span>
                 <div class="val-success-body">
-                  <span>Lance Válido! Proposta de <strong>+{{ formatCurrency(bidAmount - auction.currentPrice) }}</strong> acima do valor atual.</span>
+                  <span>Lance válido — <strong>+{{ formatCurrency(bidAmount - auction.currentPrice) }}</strong> acima do atual.</span>
                   <div v-if="auction.applyTax !== false" class="bid-tax-note">
                     <span v-if="!auction.taxInclusive">
-                      Detalhamento: <strong>{{ formatCurrency(bidAmount) }}</strong> + IVA ({{ auction.taxRate || 15 }}%): <strong>{{ formatCurrency(bidAmount * ((auction.taxRate || 15) / 100)) }}</strong> = <strong>Total: {{ formatCurrency(bidAmount * (1 + (auction.taxRate || 15) / 100)) }}</strong>
+                      Total estimado com IVA ({{ auction.taxRate || 15 }}%): <strong>{{ formatCurrency(bidAmount * (1 + (auction.taxRate || 15) / 100)) }}</strong>
                     </span>
                     <span v-else>
-                      Total com IVA ({{ auction.taxRate || 15 }}%) incluído: <strong>{{ formatCurrency(bidAmount) }}</strong> (IVA: {{ formatCurrency(bidAmount - (bidAmount / (1 + (auction.taxRate || 15) / 100))) }})
+                      IVA ({{ auction.taxRate || 15 }}%) incluído: <strong>{{ formatCurrency(bidAmount) }}</strong>
                     </span>
                   </div>
                 </div>
@@ -312,15 +302,15 @@
               <div v-if="auction.hasPaidFee" class="participation-banner participant-active animate-fade-in">
                 <span class="banner-icon"><ShieldCheck :size="22" /></span>
                 <div class="banner-content">
-                  <span class="banner-title">Participação Habilitada</span>
-                  <span class="banner-desc">Taxa de inscrição confirmada. Os seus lances são registados instantaneamente.</span>
+                  <span class="banner-title">Pode licitar</span>
+                  <span class="banner-desc">Taxa paga. Os seus lances são registados de imediato.</span>
                 </div>
               </div>
               <div v-else class="participation-banner fee-required animate-fade-in">
                 <span class="banner-icon"><ShieldCheck :size="22" /></span>
                 <div class="banner-content">
-                  <span class="banner-title">Garantia Reembolsável: <strong>{{ formatCurrency(auction.participationFee || 1000) }}</strong></span>
-                  <span class="banner-desc">Taxa de inscrição 100% devolvida à sua carteira digital após o encerramento do leilão.</span>
+                  <span class="banner-title">Pague <strong>{{ formatCurrency(auction.participationFee || 1000) }}</strong> para participar</span>
+                  <span class="banner-desc">Valor devolvido no final do leilão.</span>
                 </div>
               </div>
 
@@ -340,13 +330,13 @@
                   class="btn btn-primary btn-pill bid-submit"
                   :disabled="isBidInvalid || isOwner"
                 >
-                  {{ auction.hasPaidFee ? 'Licitar Agora' : 'Pagar Taxa & Licitar' }}
+                  {{ auction.hasPaidFee ? 'Licitar agora' : 'Pagar taxa e licitar' }}
                 </button>
               </div>
 
               <!-- Quick bid buttons -->
               <div class="quick-bid-suggestions">
-                <span class="suggestion-label">Sugestões de incremento a partir do lance atual:</span>
+                <span class="suggestion-label">Atalhos rápidos:</span>
                 <div class="suggestion-btns">
                   <button 
                     type="button" 
@@ -427,15 +417,11 @@
           <!-- Action Buttons (GoBid Style) -->
           <div class="action-buttons">
             <button class="btn-action" @click="showBidCalculator = true">
-              <svg xmlns="http://www.w3.org/2000/svg" class="action-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-              </svg>
+              <Calculator :size="18" class="action-icon" />
               Calculadora de Lances
             </button>
             <button class="btn-action" @click="showHowAuctionsWork = true">
-              <svg xmlns="http://www.w3.org/2000/svg" class="action-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
+              <CircleHelp :size="18" class="action-icon" />
               Como Funcionam os Leilões?
             </button>
           </div>
@@ -723,7 +709,7 @@
                     </div>
                   </div>
                   <div v-else class="auth-warning" style="margin-bottom: 1.5rem;">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    <Info :size="18" style="vertical-align: -3px; margin-right: 4px;" />
                     <router-link to="/login">Faça login</router-link> para publicar um comentário ou fazer perguntas.
                   </div>
 
@@ -788,17 +774,15 @@
 
               <!-- TAB 4: Pagamento & Garantia -->
               <div v-else-if="activeTab === 'payment'" class="tab-pane animate-fade-in">
-                <!-- Multimeios Payment Box (M-Pesa, eMola, Visa) -->
+                <!-- M-Pesa Payment Box -->
                 <div v-if="auction" class="multimeios-pay-card animate-fade-in">
                   <div class="pay-card-header">
                     <div class="pay-logos-group">
                       <img src="/mpesa-logo.png" alt="M-Pesa" class="pay-mini-logo" />
-                      <img src="/emola-logo.png" alt="eMola" class="pay-mini-logo" />
-                      <img src="/visa-logo.png" alt="Visa" class="pay-mini-logo" />
                     </div>
                     <strong class="pay-card-title">Pagamento Direto do Artigo</strong>
                   </div>
-                  <p class="pay-card-subtitle">Efetue a liquidação em segurança usando M-Pesa, eMola ou Cartão de Crédito.</p>
+                  <p class="pay-card-subtitle">Efetue a liquidação em segurança usando M-Pesa.</p>
                   <button @click="handleDirectPayClick" type="button" class="btn btn-pay-royal">
                     <span>Pagar {{ formatCurrency(bidAmount > (auction?.currentPrice || 0) ? bidAmount : auction?.currentPrice) }}</span>
                   </button>
@@ -1027,9 +1011,7 @@
       <div class="custom-modal-card animate-scale-in" style="max-width: 500px;">
         <div class="modal-header-row">
           <span class="modal-title-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-            </svg>
+            <Calculator :size="22" />
           </span>
           <h4>Calculadora de Lances</h4>
           <button type="button" class="wizard-close-btn" @click="showBidCalculator = false"><X :size="18" /></button>
@@ -1077,9 +1059,7 @@
       <div class="custom-modal-card animate-scale-in" style="max-width: 600px;">
         <div class="modal-header-row">
           <span class="modal-title-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
+            <CircleHelp :size="22" />
           </span>
           <h4>Como Funcionam os Leilões</h4>
           <button type="button" class="wizard-close-btn" @click="showHowAuctionsWork = false"><X :size="18" /></button>
@@ -1135,24 +1115,17 @@
   <Transition name="lightbox">
     <div v-if="showLightbox" class="lightbox-overlay" @click="closeLightbox" @keydown.esc="closeLightbox">
       <button class="lightbox-close" @click="closeLightbox" aria-label="Fechar">
-        <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2">
-          <line x1="18" y1="6" x2="6" y2="18"/>
-          <line x1="6" y1="6" x2="18" y2="18"/>
-        </svg>
+        <X :size="32" />
       </button>
 
       <button v-if="allImages.length > 1" class="lightbox-nav lightbox-prev" @click.stop="lightboxPrevImage" aria-label="Imagem anterior">
-        <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2">
-          <polyline points="15 18 9 12 15 6"/>
-        </svg>
+        <ChevronLeft :size="48" :stroke-width="2" />
       </button>
 
       <img :src="lightboxImage" class="lightbox-image" @click.stop alt="Imagem em tela cheia" />
 
       <button v-if="allImages.length > 1" class="lightbox-nav lightbox-next" @click.stop="lightboxNextImage" aria-label="Próxima imagem">
-        <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2">
-          <polyline points="9 18 15 12 9 6"/>
-        </svg>
+        <ChevronRight :size="48" :stroke-width="2" />
       </button>
 
       <div class="lightbox-counter">
@@ -1172,7 +1145,7 @@ import { useAuthStore } from '../stores/authStore';
 import { useToastStore } from '../stores/toastStore';
 import MpesaModal from '../components/MpesaModal.vue';
 import StarRating from '../components/StarRating.vue';
-import { Tag, Gavel, User, ShieldCheck, Check, BarChart3, TriangleAlert, CheckCircle2, Trophy, FileText, Star, ClipboardList, MessageCircle, Trash2, Heart, Truck, Headset, X, Phone, MapPin, Users, Cake, ArrowRight, ChevronLeft, ChevronRight } from '@lucide/vue';
+import { Tag, Gavel, User, ShieldCheck, Check, BarChart3, TriangleAlert, CheckCircle2, Trophy, FileText, Star, ClipboardList, MessageCircle, Trash2, Heart, Truck, Headset, X, Phone, MapPin, Users, Cake, ArrowRight, ChevronLeft, ChevronRight, Image, CalendarDays, Clock, Info, Calculator, CircleHelp, Play, Pause } from '@lucide/vue';
 
 const route = useRoute();
 const authStore = useAuthStore();
