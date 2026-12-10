@@ -4327,6 +4327,17 @@ onUnmounted(() => {
   color: #fca5a5;
 }
 
+.btn-comment-like.liked svg {
+  animation: heartPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes heartPop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.5); }
+  70% { transform: scale(0.85); }
+  100% { transform: scale(1); }
+}
+
 .no-comments-state {
   text-align: center;
   padding: 2.5rem 1rem;

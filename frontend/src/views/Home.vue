@@ -2786,6 +2786,17 @@ onUnmounted(() => {
   color: #ef4444;
 }
 
+.heart-badge.liked .heart-icon {
+  animation: heartPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes heartPop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.5); }
+  70% { transform: scale(0.85); }
+  100% { transform: scale(1); }
+}
+
 .sales-card-info {
   padding: 1rem 1.25rem;
   display: flex;
@@ -3069,6 +3080,10 @@ onUnmounted(() => {
 .interest-heart-btn.liked {
   background-color: #fee2e2;
   color: #ef4444;
+}
+
+.interest-heart-btn.liked svg {
+  animation: heartPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .interest-info {

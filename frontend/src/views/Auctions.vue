@@ -270,7 +270,7 @@
               </div>
               <div class="time-col">
                 <span class="price-label">{{ auction.status === 'upcoming' ? 'Começa em' : (auction.status === 'active' ? 'Termina em' : 'Terminado') }}</span>
-                <span class="time-value" :style="{ color: auction.status === 'active' ? '#ef4444' : '#6b7280', fontWeight: '600' }">
+                <span class="time-value" :class="{ 'time-urgent': isEndingSoon(auction) }" :style="{ color: auction.status === 'active' ? '#ef4444' : '#6b7280', fontWeight: '600' }">
                   {{ auction.status === 'finished' ? 'Terminado' : getCountdownText(auction.status === 'upcoming' ? auction.startTime : auction.endTime) }}
                 </span>
               </div>
@@ -488,6 +488,12 @@ const getCountdownText = (targetDateString) => {
     return `${hours}h ${minutes}m ${seconds}s`;
   }
   return `${minutes}m ${seconds}s`;
+};
+
+const isEndingSoon = (auction) => {
+  if (auction.status !== 'active' || !auction.endTime) return false;
+  const diff = new Date(auction.endTime).getTime() - now.value.getTime();
+  return diff > 0 && diff < 5 * 60 * 1000;
 };
 
 const getCategoryEmoji = (name) => {
@@ -970,6 +976,15 @@ onUnmounted(() => {
   font-size: 0.85rem;
   font-weight: 500;
   color: var(--text-secondary);
+}
+
+.time-urgent {
+  animation: urgentPulse 1s ease-in-out infinite;
+}
+
+@keyframes urgentPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
 }
 
 .card-cta {

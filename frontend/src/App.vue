@@ -1,7 +1,11 @@
 <template>
   <Navbar />
   <main>
-    <router-view />
+    <router-view v-slot="{ Component }">
+      <Transition name="page-fade" mode="out-in">
+        <component :is="Component" />
+      </Transition>
+    </router-view>
   </main>
 
   <ChatAssistant />
@@ -137,6 +141,20 @@ onUnmounted(() => {
 
 main {
   flex-grow: 1;
+}
+
+/* Page transition */
+.page-fade-enter-active,
+.page-fade-leave-active {
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+.page-fade-enter-from {
+  opacity: 0;
+  transform: translateY(10px);
+}
+.page-fade-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
 }
 
 .app-footer {

@@ -8,16 +8,9 @@
     </div>
     
     <!-- Mobile Menu Toggle Button -->
-    <button class="mobile-menu-btn" @click="toggleMobileMenu" aria-label="Toggle menu" :aria-expanded="isMobileMenuOpen">
-      <svg v-if="!isMobileMenuOpen" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="3" y1="12" x2="21" y2="12"></line>
-        <line x1="3" y1="6" x2="21" y2="6"></line>
-        <line x1="3" y1="18" x2="21" y2="18"></line>
-      </svg>
-      <svg v-else viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="18" y1="6" x2="6" y2="18"></line>
-        <line x1="6" y1="6" x2="18" y2="18"></line>
-      </svg>
+    <button class="mobile-menu-btn" @click="toggleMobileMenu" aria-label="Menu" :aria-expanded="isMobileMenuOpen">
+      <Menu v-if="!isMobileMenuOpen" :size="22" />
+      <X v-else :size="22" />
     </button>
 
     <!-- Overlay -->
@@ -32,44 +25,39 @@
 
       <nav class="nav-links">
         <router-link to="/" @click="closeMobileMenu">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <Home :size="17" />
           Início
         </router-link>
         <router-link to="/auctions" @click="closeMobileMenu">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <Gavel :size="17" />
           Leilões Activos
         </router-link>
         <router-link to="/leiloes-ao-vivo" @click="closeMobileMenu">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M13 10V3L4 14h7v7l9-11h-7z" />
-          </svg>
+          <Zap :size="17" />
           Leilões ao Vivo
         </router-link>
         <router-link to="/calendario" @click="closeMobileMenu">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          <CalendarDays :size="17" />
           Calendário
         </router-link>
         <router-link to="/contacto" @click="closeMobileMenu">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-            <polyline points="22,6 12,13 2,6"/>
-          </svg>
+          <Mail :size="17" />
           Contacto
         </router-link>
         <router-link to="/vender" @click="closeMobileMenu">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          <PlusSquare :size="17" />
           Vender
         </router-link>
         <router-link v-if="authStore.isAdmin" to="/admin" @click="closeMobileMenu">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <LayoutGrid :size="17" />
           Painel Admin
         </router-link>
         <router-link v-if="authStore.isAdmin" to="/analytics" @click="closeMobileMenu">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+          <BarChart3 :size="17" />
           Analytics
         </router-link>
         <router-link v-if="authStore.isAuthenticated" to="/profile" @click="closeMobileMenu">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <User :size="17" />
           O Meu Perfil
         </router-link>
       </nav>
@@ -84,29 +72,14 @@
           aria-label="Notificações"
           title="Notificações"
         >
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
-            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
-          </svg>
+          <Bell :size="20" />
           <span v-if="unreadNotifsCount > 0" class="notif-badge-pill">{{ unreadNotifsCount }}</span>
         </button>
 
         <!-- Theme Toggle Button -->
-        <button class="theme-toggle-btn" @click="toggleTheme" aria-label="Alterar tema" :title="theme === 'light' ? 'Ativar Modo Escuro' : 'Ativar Modo Claro'">
-          <svg v-if="theme === 'light'" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-          <svg v-else viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-          </svg>
+        <button class="theme-toggle-btn" @click="toggleTheme" aria-label="Alternar tema" :title="theme === 'light' ? 'Modo escuro' : 'Modo claro'">
+          <Moon v-if="theme === 'light'" :size="17" />
+          <Sun v-else :size="17" />
         </button>
 
         <router-link v-if="!authStore.isAuthenticated" to="/login" class="nav-btn nav-btn-ghost" @click="closeMobileMenu">Login</router-link>
@@ -133,7 +106,7 @@
         </router-link>
 
         <a v-if="authStore.isAuthenticated" @click.prevent="handleLogout" class="nav-btn nav-btn-ghost" style="cursor:pointer">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 6px;"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <LogOut :size="16" style="margin-right: 6px; vertical-align: -3px;" />
           Sair
         </a>
       </div>
@@ -186,7 +159,7 @@ import axios from 'axios';
 import { useAuthStore } from '../stores/authStore';
 import { useRouter } from 'vue-router';
 import { useToastStore } from '../stores/toastStore';
-import { X, Bell } from '@lucide/vue';
+import { X, Bell, Menu, Home, Gavel, Zap, CalendarDays, Mail, PlusSquare, LayoutGrid, BarChart3, User, Moon, Sun, LogOut } from '@lucide/vue';
 
 const authStore = useAuthStore();
 const router = useRouter();
@@ -332,8 +305,8 @@ onUnmounted(() => {
 <style scoped>
 /* ─── Base Navbar ─── */
 .tesla-nav {
-  padding: 0 2rem;
-  height: 72px;
+  padding: 0 1.5rem;
+  height: 60px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -361,7 +334,7 @@ html.dark .tesla-nav {
 .tesla-nav.scrolled {
   background-color: rgba(255, 255, 255, 0.98);
   box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-  height: 64px;
+  height: 54px;
 }
 
 :deep(.dark) .tesla-nav.scrolled,
@@ -378,14 +351,14 @@ html.dark .tesla-nav.scrolled {
 }
 
 .logo-img {
-  height: 42px;
+  height: 34px;
   width: auto;
   object-fit: contain;
   transition: height 0.3s ease;
 }
 
 .tesla-nav.scrolled .logo-img {
-  height: 34px;
+  height: 28px;
 }
 
 .logo-img-drawer {
@@ -435,7 +408,7 @@ html.dark .mobile-menu-btn {
   align-items: center;
   flex-grow: 1;
   justify-content: space-between;
-  margin-left: 3rem;
+  margin-left: 2rem;
 }
 
 /* ─── Mobile Drawer Header (hidden on desktop) ─── */
@@ -446,9 +419,9 @@ html.dark .mobile-menu-btn {
 /* ─── Nav Links ─── */
 .nav-links {
   display: flex;
-  gap: 0.25rem;
+  gap: 0.15rem;
   font-weight: 500;
-  font-size: 0.875rem;
+  font-size: 0.85rem;
 }
 
 .nav-links a {
@@ -456,17 +429,17 @@ html.dark .mobile-menu-btn {
   align-items: center;
   gap: 6px;
   text-decoration: none;
-  color: #0f172a;
-  font-weight: 600;
-  font-size: 0.9rem;
+  color: var(--text-secondary, #475569);
+  font-weight: 500;
+  font-size: 0.85rem;
   transition: all 0.2s ease;
-  padding: 0.5rem 0.85rem;
+  padding: 0.45rem 0.7rem;
   border-radius: 8px;
 }
 
 .dark .nav-links a,
 html.dark .nav-links a {
-  color: #f8fafc;
+  color: #cbd5e1;
 }
 
 .nav-links a svg {
@@ -474,26 +447,26 @@ html.dark .nav-links a {
 }
 
 .nav-links a:hover {
-  color: #1a56db;
-  background-color: rgba(26, 86, 219, 0.08);
+  color: var(--text-primary);
+  background-color: rgba(0, 0, 0, 0.05);
 }
 
 .dark .nav-links a:hover,
 html.dark .nav-links a:hover {
-  color: #60a5fa;
-  background-color: rgba(59, 130, 246, 0.15);
+  color: #f8fafc;
+  background-color: rgba(255, 255, 255, 0.08);
 }
 
 .nav-links a.router-link-active {
-  color: #1a56db;
-  background-color: rgba(26, 86, 219, 0.12);
-  font-weight: 700;
+  color: var(--btn-primary-bg);
+  background-color: rgba(0, 166, 81, 0.1);
+  font-weight: 600;
 }
 
 .dark .nav-links a.router-link-active,
 html.dark .nav-links a.router-link-active {
-  color: #60a5fa;
-  background-color: rgba(59, 130, 246, 0.2);
+  color: var(--btn-primary-bg);
+  background-color: rgba(62, 106, 225, 0.15);
 }
 
 /* ─── Nav Action Buttons ─── */
@@ -509,10 +482,10 @@ html.dark .nav-links a.router-link-active {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.5rem 1.1rem;
+  padding: 0.45rem 1rem;
   border-radius: var(--radius-pill);
   font-weight: 500;
-  font-size: 0.875rem;
+  font-size: 0.85rem;
   text-decoration: none;
   transition: all 0.2s ease;
   cursor: pointer;
@@ -593,10 +566,10 @@ html.dark .nav-links a.router-link-active {
 /* ─── Tablet breakpoint ─── */
 @media (max-width: 1024px) {
   .tesla-nav {
-    padding: 0 2rem;
+    padding: 0 1.25rem;
   }
   .nav-content {
-    margin-left: 2rem;
+    margin-left: 1.5rem;
   }
 }
 
