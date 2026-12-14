@@ -27,51 +27,18 @@
   </Transition>
 
   <footer class="app-footer">
-    <div class="footer-content">
-      <div class="footer-section">
-        <div class="footer-brand">
-          <img src="/logo prime.png" alt="Prime Auction" class="footer-logo-img" />
-          <h3>Prime Auction</h3>
-          <p>A melhor plataforma de leilões em Moçambique</p>
-        </div>
-      </div>
-
-      <div class="footer-section">
-        <h4>Leilões</h4>
-        <ul class="footer-links">
-          <li><router-link to="/auctions" class="footer-link">Leilões Activos</router-link></li>
-          <li><router-link to="/calendario" class="footer-link">Calendário</router-link></li>
-          <li><router-link to="/vender" class="footer-link">Vender Connosco</router-link></li>
-        </ul>
-      </div>
-
-      <div class="footer-section">
-        <h4>Suporte</h4>
-        <ul class="footer-links">
-          <li><a href="#" class="footer-link">FAQ</a></li>
-          <li><a href="#" class="footer-link">Contacto</a></li>
-          <li><a href="#" class="footer-link">Termos e Condições</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-section">
-        <h4>Contacto</h4>
-        <ul class="footer-links">
-          <li><a href="tel:+258841234567" class="footer-link">+258 84 123 4567</a></li>
-          <li><a href="mailto:info@primeauction.mz" class="footer-link">info@primeauction.mz</a></li>
-          <li>Maputo, Moçambique</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <p>&copy; {{ new Date().getFullYear() }} Prime Auctions. Todos os direitos reservados.</p>
-      <p class="footer-attribution">
-        Powered by <a href="https://www.wehosthere.com/" target="_blank" rel="noopener noreferrer" class="footer-link">
-          Wehosthere <img src="/wehosthere.png" alt="Wehosthere" class="footer-logo" />
-        </a>
-      </p>
-    </div>
+    <nav class="footer-minimal-nav" aria-label="Rodapé">
+      <span class="footer-copy">Prime Auction &copy; {{ new Date().getFullYear() }}</span>
+      <router-link to="/auctions" class="footer-link">Leilões Activos</router-link>
+      <router-link to="/calendario" class="footer-link">Calendário</router-link>
+      <router-link to="/vender" class="footer-link">Vender Connosco</router-link>
+      <router-link to="/contacto" class="footer-link">Contacto</router-link>
+      <a href="tel:+258841234567" class="footer-link">+258 84 123 4567</a>
+      <a href="mailto:info@primeauction.mz" class="footer-link">info@primeauction.mz</a>
+      <a href="https://www.wehosthere.com/" target="_blank" rel="noopener noreferrer" class="footer-link">
+        Wehosthere
+      </a>
+    </nav>
   </footer>
 
   <!-- Global Toast Notifications -->
@@ -159,145 +126,67 @@ main {
 
 .app-footer {
   background-color: #ffffff;
-  color: #171a20;
-  padding: 4rem 2rem 2rem;
-  border-top: 1px solid #e2e4e8;
-  font-size: 0.85rem;
+  color: #5c5e62;
+  padding: 2rem 1.5rem 2.25rem;
+  border-top: none;
+  font-size: 0.75rem;
   margin-top: auto;
 }
 
 .dark .app-footer {
   background-color: #0d0f12;
-  color: #f3f4f6;
-  border-top: 1px solid #1f2937;
+  color: #9ca3af;
+  border-top: none;
 }
 
-.footer-content {
+.footer-minimal-nav {
   max-width: 1200px;
   margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 2.5rem;
-  margin-bottom: 2.5rem;
-}
-
-.footer-section h4 {
-  color: #171a20;
-  font-size: 0.78rem;
-  font-weight: 600;
-  margin-bottom: 1rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-.dark .footer-section h4 {
-  color: #f3f4f6;
-}
-
-.footer-brand {
-  text-align: left;
-}
-
-.footer-brand h3 {
-  color: #171a20;
-  font-size: 1.15rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  margin: 0.5rem 0;
-}
-
-.dark .footer-brand h3 {
-  color: #ffffff;
-}
-
-.footer-brand p {
-  color: #5c5e62;
-  font-size: 0.85rem;
-  line-height: 1.5;
-}
-
-.footer-logo-img {
-  height: 36px;
-  width: auto;
-}
-
-.footer-links {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.footer-links li {
-  margin-bottom: 0.55rem;
-  color: #5c5e62;
-}
-
-.footer-bottom {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding-top: 1.5rem;
-  border-top: 1px solid #e2e4e8;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  color: #5c5e62;
-  font-size: 0.8rem;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem 1.15rem;
 }
 
-.dark .footer-bottom {
-  border-top-color: #1f2937;
+.footer-copy {
+  color: #5c5e62;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.dark .footer-copy {
   color: #9ca3af;
 }
 
-.footer-attribution {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
 .footer-link {
-  color: #393c41;
+  color: #5c5e62;
   text-decoration: none;
   font-weight: 500;
+  white-space: nowrap;
   transition: color 0.2s ease;
 }
 
 .footer-link:hover {
-  color: #3e6ae1;
+  color: #171a20;
   text-decoration: none;
 }
 
 .dark .footer-link {
-  color: #cbd5e1;
+  color: #9ca3af;
 }
 
 .dark .footer-link:hover {
-  color: #60a5fa;
-}
-
-.footer-logo {
-  height: 24px;
-  width: auto;
-  vertical-align: middle;
-  display: inline-block;
-  transition: opacity 0.2s ease;
-}
-
-.footer-link:hover .footer-logo {
-  opacity: 0.8;
+  color: #ffffff;
 }
 
 @media (max-width: 600px) {
-  .footer-content {
-    grid-template-columns: 1fr;
-    text-align: center;
+  .app-footer {
+    padding: 1.75rem 1rem 2rem;
   }
 
-  .footer-bottom {
-    flex-direction: column;
-    text-align: center;
+  .footer-minimal-nav {
+    gap: 0.55rem 0.9rem;
   }
 }
 
