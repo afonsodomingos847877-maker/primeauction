@@ -778,7 +778,7 @@
                 <div v-if="auction" class="multimeios-pay-card animate-fade-in">
                   <div class="pay-card-header">
                     <div class="pay-logos-group">
-                      <img src="/mpesa-logo.png" alt="M-Pesa" class="pay-mini-logo" />
+                      <img src="/mpesa-logo.jpg" alt="M-Pesa" class="pay-mini-logo" />
                     </div>
                     <strong class="pay-card-title">Pagamento Direto do Artigo</strong>
                   </div>

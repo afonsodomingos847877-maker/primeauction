@@ -8,7 +8,7 @@
         <!-- Brand Header -->
         <div class="mpesa-brand-header header-mpesa">
           <div class="mpesa-logo-wrap">
-            <img src="/mpesa-logo.png" alt="Vodacom M-Pesa" class="checkout-brand-logo-img" />
+            <img src="/mpesa-logo.jpg" alt="Vodacom M-Pesa" class="checkout-brand-logo-img" />
             <span class="mpesa-sub-tag">Vodacom C2B</span>
           </div>
           <p class="mpesa-merchant">Pagamento seguro para <strong>Prime Auction</strong></p>
@@ -207,7 +207,7 @@
               <div class="receipt-partner-logos-wrap">
                 <img src="/logo prime.png" alt="Prime Auction" class="cert-prime-logo" />
                 <div class="cert-partner-logos-row">
-                  <img src="/mpesa-logo.png" alt="M-Pesa" class="cert-partner-mini-img" title="Vodacom M-Pesa" />
+                  <img src="/mpesa-logo.jpg" alt="M-Pesa" class="cert-partner-mini-img" title="Vodacom M-Pesa" />
                 </div>
               </div>
               <span class="ticket-status-badge"><BadgeCheck :size="13" style="vertical-align:-2px" /> CERTIFICADO AUTENTICADO</span>

@@ -8,18 +8,12 @@
         </button>
 
         <div class="antigravity-content">
-          <div class="antigravity-pill-badge">
-            <img src="/logo prime.png" alt="Prime Auction" class="antigravity-logo" />
-            <span>Prime Auction</span>
-          </div>
-
           <h1 class="antigravity-title">
-            Descubra o futuro dos <br />
-            <span class="gradient-text">leilões em Moçambique</span>
+            Leilões em Moçambique
           </h1>
 
           <p class="antigravity-subtitle">
-            Licitações em tempo real, liquidação instantânea via M-Pesa e veículos 100% auditados.
+            Tempo real. M-Pesa. 100% auditado.
           </p>
 
           <div class="antigravity-actions">
@@ -548,7 +542,7 @@
               
               <!-- M-Pesa Badge Tag Overlay -->
               <div class="card-mpesa-tag">
-                <img src="/mpesa-logo.png" alt="M-Pesa" class="card-mpesa-icon" />
+                <img src="/mpesa-logo.jpg" alt="M-Pesa" class="card-mpesa-icon" />
                 <span>M-Pesa</span>
               </div>
 

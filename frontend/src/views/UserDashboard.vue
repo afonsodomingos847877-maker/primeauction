@@ -869,7 +869,7 @@
             <div style="display: flex; align-items: center; justify-content: space-between; background: #f8fafc; border: 1px solid #e2e8f0; padding: 0.75rem 1rem; border-radius: 10px; margin-bottom: 1.25rem;">
               <span style="font-size: 0.75rem; font-weight: 700; color: #475569;">Parceiros de Liquidação:</span>
               <div style="display: flex; align-items: center; gap: 8px;">
-                <img src="/mpesa-logo.png" alt="M-Pesa" style="height: 20px; width: auto; border-radius: 4px; border: 1px solid #e2e8f0; padding: 1px 4px; background: white;" title="Vodacom M-Pesa" />
+                <img src="/mpesa-logo.jpg" alt="M-Pesa" style="height: 20px; width: auto; border-radius: 4px; border: 1px solid #e2e8f0; padding: 1px 4px; background: white;" title="Vodacom M-Pesa" />
               </div>
             </div>
 
@@ -918,13 +918,9 @@
 
               <!-- Bottom Financial Partner Logos & Legal Footer -->
               <div style="margin-top: 1rem; border-top: 1px solid #f1f5f9; padding-top: 0.75rem;">
-                <span style="font-size: 0.7rem; font-weight: 700; color: #64748b; display: block; margin-bottom: 0.3rem;">Bancos & Parceiros Financeiros Associados:</span>
+                <span style="font-size: 0.7rem; font-weight: 700; color: #64748b; display: block; margin-bottom: 0.3rem;">Método de Pagamento Oficial:</span>
                 <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-                  <span style="font-size: 0.68rem; font-weight: 700; background: #f1f5f9; color: #334155; padding: 2px 6px; border-radius: 4px; border: 1px solid #cbd5e1;">BCI</span>
-                  <span style="font-size: 0.68rem; font-weight: 700; background: #f1f5f9; color: #334155; padding: 2px 6px; border-radius: 4px; border: 1px solid #cbd5e1;">Millennium bim</span>
-                  <span style="font-size: 0.68rem; font-weight: 700; background: #f1f5f9; color: #334155; padding: 2px 6px; border-radius: 4px; border: 1px solid #cbd5e1;">Standard Bank</span>
-                  <span style="font-size: 0.68rem; font-weight: 700; background: #f1f5f9; color: #334155; padding: 2px 6px; border-radius: 4px; border: 1px solid #cbd5e1;">Santam</span>
-                  <span style="font-size: 0.68rem; font-weight: 700; background: #f1f5f9; color: #334155; padding: 2px 6px; border-radius: 4px; border: 1px solid #cbd5e1;">MFC</span>
+                  <span style="font-size: 0.68rem; font-weight: 700; background: #f4f4f4; color: #171a20; padding: 3px 8px; border-radius: 4px; border: 1px solid #e2e4e8;">Vodacom M-Pesa</span>
                 </div>
                 <p style="font-size: 0.7rem; color: #94a3b8; margin-top: 0.5rem; margin-bottom: 0; line-height: 1.35;">
                   <svg xmlns="http://www.w3.org/2000/svg" class="security-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 12px; height: 12px; vertical-align: middle; margin-right: 4px;">
@@ -964,16 +960,16 @@
 
           <form @submit.prevent="handleSubmitWithdrawal" style="padding: 1.5rem; background: #ffffff;">
             <!-- Available balance indicator -->
-            <div style="background: #f0fdf4; border: 1.5px solid #bbf7d0; border-radius: 12px; padding: 0.85rem 1rem; margin-bottom: 1.25rem; display: flex; justify-content: space-between; align-items: center;">
+            <div style="background: #f4f4f4; border: 1px solid #e2e4e8; border-radius: 6px; padding: 0.85rem 1rem; margin-bottom: 1.25rem; display: flex; justify-content: space-between; align-items: center;">
               <div>
-                <span style="font-size: 0.72rem; color: #166534; font-weight: 700; text-transform: uppercase;">Saldo Disponível para Levantamento</span>
-                <div style="font-size: 1.25rem; font-weight: 900; color: #15803d;">{{ formatCurrency(walletSummary.availableBalance || 0) }}</div>
+                <span style="font-size: 0.7rem; color: #5c5e62; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em;">Saldo Disponível</span>
+                <div style="font-size: 1.25rem; font-weight: 700; color: #171a20;">{{ formatCurrency(walletSummary.availableBalance || 0) }}</div>
               </div>
               <button 
                 type="button" 
                 @click="withdrawForm.amount = walletSummary.availableBalance" 
-                class="btn btn-sm btn-pill" 
-                style="background: #22c55e; color: white; border: none; font-size: 0.75rem; font-weight: 700; padding: 0.35rem 0.75rem;"
+                class="btn btn-sm" 
+                style="background: #171a20; color: #ffffff; border: none; border-radius: 4px; font-size: 0.75rem; font-weight: 500; padding: 0.45rem 0.85rem;"
               >
                 Levantar Tudo
               </button>
@@ -1025,7 +1021,7 @@
               <button type="button" @click="closeWithdrawModal" class="btn btn-outline" style="flex: 1; padding: 0.75rem; font-weight: 700; border-radius: 10px;" :disabled="submittingWithdraw">
                 Cancelar
               </button>
-              <button type="submit" class="btn btn-primary" style="flex: 1.5; padding: 0.75rem; font-weight: 700; border-radius: 10px; background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%); border: none;" :disabled="submittingWithdraw || !withdrawForm.amount || withdrawForm.amount < 50 || withdrawForm.amount > (walletSummary.availableBalance || 0)">
+              <button type="submit" class="btn btn-primary" style="flex: 1.5; padding: 0.75rem; font-weight: 500; border-radius: 4px; background: #3e6ae1; border: none;" :disabled="submittingWithdraw || !withdrawForm.amount || withdrawForm.amount < 50 || withdrawForm.amount > (walletSummary.availableBalance || 0)">
                 <span v-if="submittingWithdraw" class="spinner-sm" style="display: inline-block; vertical-align: middle; margin-right: 6px;"></span>
                 <span>{{ submittingWithdraw ? 'A processar...' : 'Confirmar Pedido' }}</span>
               </button>
@@ -1103,10 +1099,6 @@
                 <span style="font-size: 0.68rem; font-weight: 700; color: #64748b; display: block; margin-bottom: 0.35rem;">Rede de Pagamentos e Custódia:</span>
                 <div style="display: flex; gap: 6px; flex-wrap: wrap;">
                   <span style="font-size: 0.68rem; font-weight: 700; background: #ffffff; color: #334155; padding: 2px 6px; border-radius: 4px; border: 1px solid #cbd5e1;">Vodacom M-Pesa</span>
-                  <span style="font-size: 0.68rem; font-weight: 700; background: #ffffff; color: #334155; padding: 2px 6px; border-radius: 4px; border: 1px solid #cbd5e1;">Movitel eMola</span>
-                  <span style="font-size: 0.68rem; font-weight: 700; background: #ffffff; color: #334155; padding: 2px 6px; border-radius: 4px; border: 1px solid #cbd5e1;">Visa</span>
-                  <span style="font-size: 0.68rem; font-weight: 700; background: #ffffff; color: #334155; padding: 2px 6px; border-radius: 4px; border: 1px solid #cbd5e1;">Millennium bim</span>
-                  <span style="font-size: 0.68rem; font-weight: 700; background: #ffffff; color: #334155; padding: 2px 6px; border-radius: 4px; border: 1px solid #cbd5e1;">BCI</span>
                 </div>
                 <p style="font-size: 0.68rem; color: #94a3b8; margin-top: 0.5rem; margin-bottom: 0; line-height: 1.35;">
                   <Lock :size="13" style="vertical-align:-2px" /> Documento financeiro gerado eletronicamente com registo atómico e auditável pelo sistema Prime Auction Moçambique.
