@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <Transition name="mpesa-fade">
     <div v-if="isOpen" class="mpesa-modal-overlay" @click.self="closeModal">
       <div class="mpesa-modal-card animate-scale-in">
@@ -48,14 +48,14 @@
                   <div class="tg-opt-item">
                     <span class="tg-opt-icon"><Wallet :size="20" /></span>
                     <div>
-                      <strong>Opção A — Manter o Saldo:</strong>
+                      <strong>Opção A - Manter o Saldo:</strong>
                       <p>Mantenha o saldo na sua carteira digital para participar em futuros leilões sem novo pagamento.</p>
                     </div>
                   </div>
                   <div class="tg-opt-item">
                     <span class="tg-opt-icon"><Landmark :size="20" /></span>
                     <div>
-                      <strong>Opção B — Solicitar Levantamento:</strong>
+                      <strong>Opção B - Solicitar Levantamento:</strong>
                       <p>Transfira o saldo disponível para a sua conta bancária ou M-Pesa quando o leilão terminar.</p>
                     </div>
                   </div>
@@ -130,66 +130,56 @@
           </form>
         </div>
 
-        <!-- STEP 2: Waiting for Mobile Phone USSD Push PIN Entry -->
+        <!-- STEP 2: Waiting for Mobile Phone USSD Push PIN Entry (Minimalist Tesla Style) -->
         <div v-else-if="step === 'ussd'" class="mpesa-step-content ussd-step">
           <div class="waiting-phone-card">
             <div class="phone-pulse-icon">
-              <span class="pulse-ring"></span>
-              <span class="phone-emoji"><Smartphone :size="34" :stroke-width="1.75" /></span>
+              <span class="phone-emoji"><Smartphone :size="28" :stroke-width="1.6" /></span>
             </div>
-            
-            <h4 class="waiting-title">Aguardando Confirmação no Telemóvel</h4>
-            
+
+            <h4 class="waiting-title">Confirme no telemóvel</h4>
+            <p class="waiting-subtitle">
+              Enviámos um pedido M-Pesa para <strong>+258 {{ phoneNumber }}</strong>. Introduza o seu PIN para concluir.
+            </p>
+
             <div class="waiting-info-box">
-              <p class="waiting-msg">
-                Foi enviada uma notificação M-Pesa para o número <strong>+258 {{ phoneNumber }}</strong>.
-              </p>
               <div class="waiting-highlight-row">
-                <span>Valor a Pagar:</span>
+                <span>Valor</span>
                 <strong class="highlight-val">{{ formatCurrency(customAmount) }}</strong>
               </div>
               <div class="waiting-highlight-row">
-                <span>Referência:</span>
+                <span>Referência</span>
                 <span class="ref-badge">{{ paymentData?.reference }}</span>
               </div>
             </div>
 
-            <div class="instructions-steps-box">
-              <p class="instruction-lead"><strong>Como concluir o pagamento:</strong></p>
-              <ol class="instructions-list">
-                <li>Olhe para o ecrã do seu telemóvel Vodacom.</li>
-                <li>Insira o seu <strong>PIN M-Pesa de 4 dígitos</strong> no telemóvel.</li>
-                <li>Pressione <strong>Enviar / OK</strong> no telemóvel.</li>
-              </ol>
-            </div>
-
             <div class="waiting-status-bar">
               <span class="spinner-small"></span>
-              <span>A aguardar autorização da Vodacom M-Pesa...</span>
+              <span>A aguardar confirmação M-Pesa...</span>
             </div>
 
-            <div class="ussd-actions" style="margin-top: 1.25rem;">
+            <div class="ussd-actions">
               <button type="button" @click="cancelPayment" class="btn-ussd-cancel" :disabled="loading">
                 Voltar
               </button>
-              <button type="button" @click="checkPaymentStatusOnce" class="btn-vibrant-pay" style="flex: 1; padding: 0.75rem;" :disabled="loading">
+              <button type="button" @click="checkPaymentStatusOnce" class="btn-vibrant-pay btn-ussd-primary" :disabled="loading">
                 <span v-if="loading" class="spinner-inline"></span>
-                <span>{{ loading ? 'A verificar...' : 'Verificar Estado' }}</span>
-              </button>
-              <button
-                v-if="paymentConfig.simulationAllowed"
-                type="button"
-                @click="handleSimulatedSuccess"
-                class="btn-ussd-cancel"
-                style="border-color: #10b981; color: #059669;"
-                :disabled="loading"
-              >
-                Simular (Sandbox)
+                <span>{{ loading ? 'A verificar...' : 'Verificar estado' }}</span>
               </button>
             </div>
 
+            <button
+              v-if="paymentConfig.simulationAllowed"
+              type="button"
+              @click="handleSimulatedSuccess"
+              class="btn-sandbox-link"
+              :disabled="loading"
+            >
+              Simular confirmação (Sandbox)
+            </button>
+
             <p class="banking-security-footer">
-              <Lock :size="14" style="vertical-align:-2px" /> <strong>Segurança Garantida:</strong> A Prime Auction nunca solicita o seu PIN M-Pesa no site. Digite-o apenas no seu telemóvel.
+              <Lock :size="12" style="vertical-align:-2px" /> Nunca pedimos o seu PIN no site - digite apenas no telemóvel.
             </p>
           </div>
         </div>
@@ -694,33 +684,34 @@ const closeModal = () => {
   max-width: 420px;
   max-height: 88vh;
   overflow-y: auto;
-  border-radius: 20px;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+  border-radius: 8px;
+  box-shadow: 0 20px 50px rgba(23, 26, 32, 0.2);
   position: relative;
-  border: 1px solid rgba(226, 232, 240, 0.8);
+  border: 1px solid #e2e4e8;
 }
 
 .mpesa-close-btn {
   position: absolute;
-  top: 0.75rem;
-  right: 0.75rem;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: rgba(0, 0, 0, 0.15);
-  border: none;
-  color: #ffffff;
+  top: 0.9rem;
+  right: 0.9rem;
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: #5c5e62;
   font-size: 0.9rem;
   cursor: pointer;
   z-index: 10;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.2s;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .mpesa-close-btn:hover {
-  background: rgba(0, 0, 0, 0.3);
+  background: #f4f4f4;
+  color: #171a20;
 }
 
 /* Payment Method Tabs Selector Grid */
@@ -872,25 +863,26 @@ const closeModal = () => {
 .btn-vibrant-pay {
   width: 100%;
   background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+  background: #3e6ae1;
   color: #ffffff;
   border: none;
-  padding: 0.9rem;
-  border-radius: 12px;
-  font-size: 0.95rem;
-  font-weight: 800;
+  padding: 0.82rem 1.25rem;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  font-weight: 500;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(34, 197, 94, 0.3);
-  transition: all 0.2s ease;
+  box-shadow: none;
+  transition: background-color 0.2s ease;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
 }
 
-.btn-vibrant-pay:hover {
-  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
-  transform: translateY(-1px);
-  box-shadow: 0 6px 18px rgba(34, 197, 94, 0.4);
+.btn-vibrant-pay:hover:not(:disabled) {
+  background: #3457b1;
+  transform: none;
+  box-shadow: none;
 }
 
 .emola-btn-style {
@@ -903,17 +895,34 @@ const closeModal = () => {
   box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
 }
 
-/* Brand Header */
+/* Brand Header - Minimalist White (Tesla Style) */
 .mpesa-brand-header {
-  background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%);
-  color: white;
-  padding: 1rem 1.25rem;
+  background: #ffffff;
+  color: #171a20;
+  padding: 1.25rem 1.5rem 1rem;
   text-align: center;
-  transition: background 0.4s ease;
+  border-bottom: 1px solid #e2e4e8;
 }
 
 .mpesa-brand-header.header-mpesa {
-  background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%);
+  background: #ffffff;
+}
+
+.mpesa-brand-header .mpesa-sub-tag {
+  background: #f4f4f4;
+  color: #393c41;
+  border: 1px solid #e2e4e8;
+  border-radius: 4px;
+}
+
+.mpesa-brand-header .mpesa-merchant {
+  color: #5c5e62;
+  font-size: 0.8rem;
+  margin-top: 0.35rem;
+}
+
+.mpesa-brand-header .mpesa-merchant strong {
+  color: #171a20;
 }
 
 .mpesa-brand-header.header-emola {
@@ -1479,26 +1488,50 @@ const closeModal = () => {
 
 .ussd-actions {
   display: flex;
-  gap: 0.75rem;
+  gap: 0.65rem;
+  margin-top: 1.25rem;
 }
 
 .btn-ussd-cancel {
   flex: 1;
-  background: #ffffff;
-  border: 1.5px solid #cbd5e1;
-  color: #475569;
-  padding: 0.75rem;
-  border-radius: 12px;
-  font-weight: 700;
-  font-size: 0.9rem;
+  background: #f4f4f4;
+  border: none;
+  color: #171a20;
+  padding: 0.78rem 1rem;
+  border-radius: 4px;
+  font-weight: 500;
+  font-size: 0.875rem;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease;
 }
 
 .btn-ussd-cancel:hover:not(:disabled) {
-  background: #f1f5f9;
-  color: #0f172a;
-  border-color: #94a3b8;
+  background: #e8e8e8;
+  color: #171a20;
+}
+
+.btn-ussd-primary {
+  flex: 1.4;
+  padding: 0.78rem 1rem;
+}
+
+.btn-sandbox-link {
+  margin-top: 0.75rem;
+  width: 100%;
+  background: transparent;
+  border: 1px dashed #d4d7dc;
+  color: #5c5e62;
+  border-radius: 4px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-sandbox-link:hover:not(:disabled) {
+  border-color: #171a20;
+  color: #171a20;
 }
 
 .btn-ussd-confirm {
@@ -1927,43 +1960,64 @@ const closeModal = () => {
 
 .waiting-title {
   font-size: 1.02rem;
-  font-weight: 800;
-  color: #0f172a;
-  margin-bottom: 0.5rem;
+  font-weight: 600;
+  font-size: 1.25rem;
+  color: #171a20;
+  margin-bottom: 0.4rem;
+  letter-spacing: -0.02em;
+}
+
+.waiting-subtitle {
+  font-size: 0.85rem;
+  color: #5c5e62;
+  line-height: 1.5;
+  max-width: 340px;
+  margin: 0 auto 1.25rem;
+}
+
+.waiting-subtitle strong {
+  color: #171a20;
+  font-weight: 600;
 }
 
 .waiting-info-box {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  padding: 0.6rem 0.75rem;
-  margin-bottom: 0.6rem;
+  background: #f4f4f4;
+  border: none;
+  border-radius: 6px;
+  padding: 0.85rem 1rem;
+  margin-bottom: 1rem;
   text-align: left;
-}
-
-.waiting-msg {
-  font-size: 0.8rem;
-  color: #334155;
-  margin-bottom: 0.4rem;
-  line-height: 1.4;
 }
 
 .waiting-highlight-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.8rem;
-  padding: 0.25rem 0;
-  border-top: 1px solid #f1f5f9;
+  font-size: 0.82rem;
+  color: #5c5e62;
+  padding: 0.3rem 0;
+  border-top: 1px solid #e2e4e8;
+}
+
+.waiting-highlight-row:first-child {
+  border-top: none;
+}
+
+.waiting-highlight-row .highlight-val {
+  color: #171a20;
+  font-weight: 600;
+  font-size: 0.92rem;
 }
 
 .ref-badge {
-  background: #e0e7ff;
-  color: #3730a3;
-  font-weight: 700;
+  background: #ffffff;
+  color: #171a20;
+  border: 1px solid #e2e4e8;
+  font-weight: 600;
   font-size: 0.72rem;
-  padding: 0.1rem 0.45rem;
-  border-radius: 6px;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  font-family: ui-monospace, Consolas, monospace;
 }
 
 .instructions-steps-box {

@@ -286,7 +286,7 @@
               <div v-else-if="bidAmount > auction.currentPrice" class="bid-validation-success animate-fade-in">
                 <span class="val-success-icon"><CheckCircle2 :size="20" /></span>
                 <div class="val-success-body">
-                  <span>Lance válido — <strong>+{{ formatCurrency(bidAmount - auction.currentPrice) }}</strong> acima do atual.</span>
+                  <span>Lance válido - <strong>+{{ formatCurrency(bidAmount - auction.currentPrice) }}</strong> acima do atual.</span>
                   <div v-if="auction.applyTax !== false" class="bid-tax-note">
                     <span v-if="!auction.taxInclusive">
                       Total estimado com IVA ({{ auction.taxRate || 15 }}%): <strong>{{ formatCurrency(bidAmount * (1 + (auction.taxRate || 15) / 100)) }}</strong>

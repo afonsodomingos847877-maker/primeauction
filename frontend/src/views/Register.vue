@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <div class="auth-container">
     <div class="auth-tesla-shell">
       <!-- Left: Form (Tesla "Dados do condutor" style) -->
@@ -91,17 +91,32 @@
         </div>
       </div>
 
-      <!-- Right: Clean automotive showcase -->
+      <!-- Right: Clean automotive showcase with interactive color switcher -->
       <div class="auth-visual">
         <div class="auth-visual-frame">
-          <img
-            :src="authShowcaseImage"
-            alt="Prime Auction — Registo"
-            class="auth-car-img"
-            loading="eager"
-            fetchpriority="high"
-            decoding="async"
-          />
+          <div class="auth-car-stage">
+            <img
+              :src="authShowcaseImage"
+              alt="Prime Auction - Registo"
+              class="auth-car-img"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+            />
+            <div v-if="!hasCustomAdminImage" class="car-color-picker" role="group" aria-label="Escolher cor do veículo">
+              <button
+                v-for="option in carColors"
+                :key="option.id"
+                type="button"
+                class="color-swatch"
+                :class="{ active: selectedCarColor === option.id }"
+                :style="{ backgroundColor: option.hex }"
+                :title="option.label"
+                :aria-label="`Cor ${option.label}`"
+                @click="selectCarColor(option.id)"
+              ></button>
+            </div>
+          </div>
           <div class="auth-visual-caption">
             <h2>Junte-se à Prime Auction.</h2>
             <p>Crie a sua conta gratuitamente e comece a participar nos melhores leilões de Moçambique hoje mesmo.</p>
@@ -127,7 +142,23 @@ import { useToastStore } from '../stores/toastStore';
 import { getDetailImageUrl } from '../utils/imageOptimizer';
 import { Check, Zap, ArrowDownToLine, Eye, EyeOff } from '@lucide/vue';
 
-const DEFAULT_AUTH_IMAGE = '/auth-lexus.jpg';
+const carColors = [
+  { id: 'white', label: 'Branco', hex: '#ffffff', src: '/auth-lexus.jpg' },
+  { id: 'black', label: 'Preto', hex: '#171a20', src: '/auth-lexus-black.jpg' },
+  { id: 'red', label: 'Vermelho', hex: '#cc1f26', src: '/auth-lexus-red.jpg' },
+  { id: 'yellow', label: 'Amarelo', hex: '#f5c400', src: '/auth-lexus-yellow.jpg' }
+];
+
+const getSavedColor = () => {
+  try {
+    const saved = localStorage.getItem('prime_auth_car_color');
+    return carColors.some(c => c.id === saved) ? saved : 'white';
+  } catch {
+    return 'white';
+  }
+};
+
+const selectedCarColor = ref(getSavedColor());
 const getCachedAuthImage = () => {
   try {
     return localStorage.getItem('prime_auth_image_url') || '';
@@ -135,18 +166,39 @@ const getCachedAuthImage = () => {
     return '';
   }
 };
-const authShowcaseImage = ref(getDetailImageUrl(getCachedAuthImage() || DEFAULT_AUTH_IMAGE));
+const customAdminImage = ref(getCachedAuthImage());
+const hasCustomAdminImage = ref(Boolean(customAdminImage.value));
+
+const authShowcaseImage = ref(
+  hasCustomAdminImage.value
+    ? getDetailImageUrl(customAdminImage.value)
+    : carColors.find(c => c.id === selectedCarColor.value)?.src || '/auth-lexus.jpg'
+);
+
+const selectCarColor = (colorId) => {
+  selectedCarColor.value = colorId;
+  const chosen = carColors.find(c => c.id === colorId);
+  if (chosen) {
+    authShowcaseImage.value = chosen.src;
+    try { localStorage.setItem('prime_auth_car_color', colorId); } catch {}
+  }
+};
 
 const fetchAuthShowcaseImage = async () => {
   try {
     const res = await axios.get(`${API_URL}/api/settings/homepage`);
     const url = res.data?.data?.authImageUrl;
     if (url) {
+      customAdminImage.value = url;
+      hasCustomAdminImage.value = true;
       authShowcaseImage.value = getDetailImageUrl(url);
       try { localStorage.setItem('prime_auth_image_url', url); } catch {}
+    } else {
+      hasCustomAdminImage.value = false;
+      try { localStorage.removeItem('prime_auth_image_url'); } catch {}
     }
   } catch {
-    // keep cached or default
+    // keep cached or selected Lexus color
   }
 };
 
@@ -470,11 +522,51 @@ onMounted(() => {
   background-color: #f4f4f4;
 }
 
+.auth-car-stage {
+  position: relative;
+}
+
 .auth-car-img {
   display: block;
   width: 100%;
   height: 460px;
   object-fit: cover;
+  transition: opacity 0.25s ease;
+}
+
+.car-color-picker {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(23, 26, 32, 0.08);
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(23, 26, 32, 0.12);
+}
+
+.color-swatch {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(23, 26, 32, 0.22);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.color-swatch:hover {
+  transform: scale(1.12);
+}
+
+.color-swatch.active {
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 3.5px #171a20;
+  transform: scale(1.08);
 }
 
 .auth-visual-caption {

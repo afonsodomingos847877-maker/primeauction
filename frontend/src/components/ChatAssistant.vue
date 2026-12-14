@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <div class="chat-assistant-container" :class="{ 'is-open': isOpen }">
     <!-- Pulsing Trigger Button -->
     <button @click="toggleChat" class="chat-trigger-btn" aria-label="Abrir assistente de suporte">
@@ -253,7 +253,7 @@ const generateBotResponse = (userText) => {
     botText = 'Perfeito! Deixe os seus dados de contacto e a sua mensagem no formulário abaixo, e um agente de apoio ao cliente entrará em contacto muito brevemente.';
     isForm = true;
   } else if (text.includes('ola') || text.includes('olá') || text.includes('bom dia') || text.includes('boa tarde') || text.includes('boa noite') || text.includes('hello') || text.includes('hi')) {
-    botText = 'Olá! Sou o <strong>PrimeAssist</strong>, o assistente virtual da Prime Auction. Leiloamos produtos de <strong>diversas categorias</strong> — veículos, electrónica, imóveis, maquinaria e muito mais! Como o posso ajudar hoje?';
+    botText = 'Olá! Sou o <strong>PrimeAssist</strong>, o assistente virtual da Prime Auction. Leiloamos produtos de <strong>diversas categorias</strong> - veículos, electrónica, imóveis, maquinaria e muito mais! Como o posso ajudar hoje?';
   } else if (text.includes('regist') || text.includes('criar conta') || text.includes('cadastr')) {
     botText = 'Para se registar na Prime Auction, clique em <strong>"Criar Conta"</strong> no menu de navegação. O registo é gratuito e permite-lhe licitar em todos os nossos leilões de diversas categorias de produtos.';
   } else {

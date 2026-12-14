@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <div class="admin-container">
     <div class="container animate-fade-in" style="padding-top: 105px; padding-bottom: 80px;">
       <div class="page-header" style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem;">
@@ -1641,7 +1641,7 @@
                   </td>
                   <td><code style="color: #e60000; font-weight: 700;">{{ pay.mpesaTransactionId }}</code></td>
                   <td>{{ pay.reference }}</td>
-                  <td>{{ pay.auction?.title || '—' }}</td>
+                  <td>{{ pay.auction?.title || '-' }}</td>
                   <td><strong style="color: #16a34a;">{{ formatCurrency(pay.amount) }}</strong></td>
                   <td>
                     <span :class="['badge', pay.status === 'completed' ? 'badge-active' : 'badge-ended']">
@@ -1780,7 +1780,7 @@
                   </td>
                   <td style="font-size: 0.75rem; color: var(--text-light); max-width: 150px;">
                     <span v-if="w.rejectionReason" style="color: #b91c1c;">Motivo: {{ w.rejectionReason }}</span>
-                    <span v-else>{{ w.adminNotes || '—' }}</span>
+                    <span v-else>{{ w.adminNotes || '-' }}</span>
                   </td>
                   <td>
                     <div class="action-btns" v-if="w.status === 'pending' || w.status === 'processing'">
@@ -3851,7 +3851,7 @@ onMounted(async () => {
     // No saved settings yet, leave defaults
   }
 
-  // Load partners settings — fall back to defaults if none saved yet
+  // Load partners settings - fall back to defaults if none saved yet
   try {
     await fetchPartners();
   } catch (err) {

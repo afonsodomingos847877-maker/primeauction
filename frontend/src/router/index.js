@@ -1,4 +1,4 @@
-import { createRouter, createWebHistory } from 'vue-router'
+﻿import { createRouter, createWebHistory } from 'vue-router'
 import Home from '../views/Home.vue'
 
 const routes = [
@@ -80,7 +80,7 @@ router.beforeEach((to, _from, next) => {
       // We do not decode the JWT here because the token payload only holds { id, iat, exp }.
       userRole = localStorage.getItem('userRole')
     } catch {
-      // Corrupted storage — treat as unauthenticated
+      // Corrupted storage - treat as unauthenticated
       localStorage.removeItem('token')
       localStorage.removeItem('userRole')
     }
@@ -89,7 +89,7 @@ router.beforeEach((to, _from, next) => {
   const isAuthenticated = !!token
   const isAdmin = userRole === 'admin'
 
-  // 1. Guest-only routes (login / register) — redirect to home if already logged in
+  // 1. Guest-only routes (login / register) - redirect to home if already logged in
   if (to.meta.guestOnly && isAuthenticated) {
     return next({ name: 'Home' })
   }
@@ -99,7 +99,7 @@ router.beforeEach((to, _from, next) => {
     return next({ name: 'Login', query: { redirect: to.fullPath } })
   }
 
-  // 3. Admin-only routes — redirect regular users to home
+  // 3. Admin-only routes - redirect regular users to home
   if (to.meta.requiresAdmin && !isAdmin) {
     return next({ name: 'Home' })
   }

@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <div class="dashboard-container">
     <div class="container animate-fade-in" style="padding-top: 105px; padding-bottom: 80px;">
 
@@ -307,7 +307,7 @@
                     </span>
                   </td>
                   <td>{{ new Date(prop.createdAt).toLocaleDateString('pt-MZ') }}</td>
-                  <td class="admin-notes-cell">{{ prop.adminNotes || '—' }}</td>
+                  <td class="admin-notes-cell">{{ prop.adminNotes || '-' }}</td>
                 </tr>
               </tbody>
             </table>
@@ -515,7 +515,7 @@
                     <span v-if="tx.auction" style="font-size: 0.85rem; font-weight: 600; color: #1e40af;">
                       {{ tx.auction.title }}
                     </span>
-                    <span v-else style="color: #94a3b8; font-size: 0.8rem;">—</span>
+                    <span v-else style="color: #94a3b8; font-size: 0.8rem;">-</span>
                   </td>
                   <td>
                     <span class="tx-type-badge" :class="'type-' + tx.type">
@@ -640,7 +640,7 @@
                     >
                       Cancelar
                     </button>
-                    <span v-else style="font-size: 0.75rem; color: #94a3b8;">—</span>
+                    <span v-else style="font-size: 0.75rem; color: #94a3b8;">-</span>
                   </td>
                 </tr>
               </tbody>
@@ -764,7 +764,7 @@
               <div class="form-group">
                 <label class="form-label" for="edit-province">Província</label>
                 <select id="edit-province" v-model="profileForm.province" class="form-input">
-                  <option value="">— Selecionar Província —</option>
+                  <option value="">- Selecionar Província -</option>
                   <option>Maputo Cidade</option>
                   <option>Maputo Província</option>
                   <option>Gaza</option>
@@ -782,7 +782,7 @@
               <div class="form-group">
                 <label class="form-label" for="edit-gender">Sexo</label>
                 <select id="edit-gender" v-model="profileForm.gender" class="form-input">
-                  <option value="">— Selecionar Sexo —</option>
+                  <option value="">- Selecionar Sexo -</option>
                   <option>Masculino</option>
                   <option>Feminino</option>
                   <option>Outro</option>

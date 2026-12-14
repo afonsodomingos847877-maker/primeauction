@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <div class="home-container">
     <!-- Welcome Experience (Minimalist Tesla Style) -->
     <Transition name="fade-welcome">
@@ -1338,7 +1338,7 @@ const fetchActiveAuctions = async () => {
         const date = new Date(auction.endTime);
         const dayNames = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
         const monthNames = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
-        const dateText = `${dayNames[date.getDay()]}, ${date.getDate()} ${monthNames[date.getMonth()]} — ${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`;
+        const dateText = `${dayNames[date.getDay()]}, ${date.getDate()} ${monthNames[date.getMonth()]} - ${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`;
         
         return {
           id: auction._id,
@@ -1452,7 +1452,7 @@ const fetchHeroBanners = async () => {
       }
     }
   } catch (err) {
-    // No banners configured yet — uses fallback heroImage
+    // No banners configured yet - uses fallback heroImage
     console.info('No hero banners configured, using default.');
   }
 };
@@ -1687,7 +1687,7 @@ onUnmounted(() => {
   line-height: 1.6;
 }
 
-/* Floating Ribbon Bar — Clean Frosted White (Tesla Style) */
+/* Floating Ribbon Bar - Clean Frosted White (Tesla Style) */
 .hero-floating-ribbon {
   position: relative;
   z-index: 3;
@@ -2601,7 +2601,7 @@ onUnmounted(() => {
   mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
 }
 
-/* The scrolling track — two groups side by side */
+/* The scrolling track - two groups side by side */
 .partners-marquee-track {
   display: flex;
   width: max-content;
@@ -2701,10 +2701,10 @@ onUnmounted(() => {
 }
 
 .view-all-link {
-  color: #006643;
+  color: #3e6ae1;
   text-decoration: none;
-  font-size: 0.9rem;
-  font-weight: 600;
+  font-size: 0.875rem;
+  font-weight: 500;
   transition: opacity 0.2s;
 }
 
@@ -2766,10 +2766,10 @@ onUnmounted(() => {
 }
 
 .event-card-header {
-  background-color: #171a20;
-  color: #ffffff;
+  background-color: #ffd204;
+  color: #171a20;
   padding: 0.65rem 1rem;
-  font-weight: 500;
+  font-weight: 600;
   font-size: 0.82rem;
   display: flex;
   justify-content: space-between;
@@ -2877,11 +2877,11 @@ onUnmounted(() => {
 .event-custom-badge {
   display: inline-block;
   align-self: flex-start;
-  background-color: #005a36;
-  color: white;
+  background-color: #171a20;
+  color: #ffffff;
   font-size: 0.7rem;
   font-weight: 600;
-  padding: 0.2rem 0.5rem;
+  padding: 0.2rem 0.55rem;
   border-radius: 4px;
   margin-top: 4px;
 }
@@ -2912,19 +2912,20 @@ onUnmounted(() => {
 
 .btn-event-solid {
   flex: 1.2;
-  background-color: #171a20;
-  color: white;
-  padding: 0.5rem;
+  background-color: #ffd204;
+  color: #171a20;
+  padding: 0.55rem;
   font-size: 0.8rem;
   font-weight: 600;
   border-radius: 4px;
   text-align: center;
   text-transform: uppercase;
   border: none;
+  transition: background-color 0.2s ease;
 }
 
 .btn-event-solid:hover {
-  background-color: #333333;
+  background-color: #e5bc00;
 }
 
 .event-prebid-note {
@@ -3116,9 +3117,9 @@ onUnmounted(() => {
 }
 
 .sales-price-val {
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: #006643;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #171a20;
 }
 
 /* ─── Upcoming Auctions Section ─── */
@@ -3253,9 +3254,9 @@ onUnmounted(() => {
 }
 
 .upcoming-price-val {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--text-primary);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #171a20;
 }
 
 .upcoming-footer {

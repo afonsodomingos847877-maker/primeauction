@@ -305,8 +305,8 @@ onUnmounted(() => {
 <style scoped>
 /* ─── Base Navbar (Tesla Minimalist Style) ─── */
 .tesla-nav {
-  padding: 0 2rem;
-  height: 56px;
+  padding: 0 1.75rem;
+  height: 48px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -335,7 +335,7 @@ html.dark .tesla-nav {
   background-color: rgba(255, 255, 255, 0.98);
   border-bottom-color: #e2e4e8;
   box-shadow: 0 1px 0 rgba(23, 26, 32, 0.04);
-  height: 54px;
+  height: 46px;
 }
 
 :deep(.dark) .tesla-nav.scrolled,
@@ -352,14 +352,14 @@ html.dark .tesla-nav.scrolled {
 }
 
 .logo-img {
-  height: 34px;
+  height: 28px;
   width: auto;
   object-fit: contain;
-  transition: height 0.3s ease;
+  transition: height 0.25s ease;
 }
 
 .tesla-nav.scrolled .logo-img {
-  height: 28px;
+  height: 25px;
 }
 
 .logo-img-drawer {
@@ -428,14 +428,14 @@ html.dark .mobile-menu-btn {
 .nav-links a {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   text-decoration: none;
   color: #171a20;
   font-weight: 500;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   letter-spacing: 0.01em;
   transition: background-color 0.2s ease, color 0.2s ease;
-  padding: 0.4rem 0.75rem;
+  padding: 0.3rem 0.65rem;
   border-radius: 4px;
 }
 
@@ -484,10 +484,10 @@ html.dark .nav-links a.router-link-active {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.45rem 1.1rem;
+  padding: 0.34rem 0.9rem;
   border-radius: 4px;
   font-weight: 500;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   text-decoration: none;
   transition: background-color 0.2s ease, color 0.2s ease;
   cursor: pointer;
@@ -516,13 +516,13 @@ html.dark .nav-links a.router-link-active {
 .nav-user-chip {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 4px 12px 4px 4px;
+  gap: 6px;
+  padding: 2px 10px 2px 2px;
   border-radius: var(--radius-pill);
-  border: 1.5px solid rgba(0,0,0,0.08);
+  border: 1px solid rgba(0,0,0,0.08);
   text-decoration: none;
   color: var(--text-primary);
-  font-size: 0.875rem;
+  font-size: 0.8rem;
   font-weight: 500;
   transition: all 0.2s ease;
   background: rgba(255,255,255,0.7);
@@ -537,20 +537,20 @@ html.dark .nav-links a.router-link-active {
 }
 
 .nav-avatar-img {
-  width: 30px;
-  height: 30px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   object-fit: cover;
   flex-shrink: 0;
 }
 
 .nav-avatar-initial {
-  width: 30px;
-  height: 30px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   background: #171a20;
   color: white;
-  font-size: 0.8rem;
+  font-size: 0.72rem;
   font-weight: 600;
   display: flex;
   align-items: center;
@@ -686,13 +686,13 @@ html.dark .nav-links a.router-link-active {
   border: 1px solid var(--border-color, rgba(0, 0, 0, 0.08));
   color: var(--text-primary);
   cursor: pointer;
-  padding: 0.5rem;
+  padding: 0.35rem;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
+  width: 32px;
+  height: 32px;
   transition: all 0.3s ease;
   flex-shrink: 0;
   outline: none;
@@ -740,16 +740,16 @@ html.dark .nav-links a.router-link-active {
   border: 1px solid var(--border-color, #e2e8f0);
   color: var(--text-primary, #334155);
   cursor: pointer;
-  padding: 0.5rem;
+  padding: 0.35rem;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 32px;
+  height: 32px;
   transition: all 0.2s ease;
   flex-shrink: 0;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
 }
 
 .nav-notif-btn:hover {

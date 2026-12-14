@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <div class="auth-container">
     <div class="auth-split">
       <!-- Left decorative panel -->
@@ -49,7 +49,7 @@
               {{ successMessage }}
             </p>
             <div v-if="devResetUrl" class="dev-link-box">
-              <span class="dev-label">Modo Dev — Link directo:</span>
+              <span class="dev-label">Modo Dev - Link directo:</span>
               <a :href="devResetUrl" class="dev-reset-link">Clique aqui para redefinir</a>
             </div>
             <div class="fp-actions">
