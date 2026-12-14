@@ -96,13 +96,27 @@
         <div class="auth-visual-frame">
           <div class="auth-car-stage">
             <img
+              v-if="hasCustomAdminImage"
               :src="authShowcaseImage"
               alt="Prime Auction - Registo"
-              class="auth-car-img"
+              class="auth-car-img auth-car-layer active"
               loading="eager"
               fetchpriority="high"
               decoding="async"
             />
+            <template v-else>
+              <img
+                v-for="option in carColors"
+                :key="option.id"
+                :src="option.src"
+                :alt="`Lexus ${option.label}`"
+                class="auth-car-img auth-car-layer"
+                :class="{ active: selectedCarColor === option.id }"
+                :loading="option.id === 'white' ? 'eager' : 'lazy'"
+                :fetchpriority="option.id === 'white' ? 'high' : 'low'"
+                decoding="async"
+              />
+            </template>
             <div v-if="!hasCustomAdminImage" class="car-color-picker" role="group" aria-label="Escolher cor do veículo">
               <button
                 v-for="option in carColors"
@@ -558,20 +572,37 @@ onUnmounted(() => {
 
 .auth-car-stage {
   position: relative;
+  width: 100%;
+  height: 460px;
+  overflow: hidden;
+  background-color: #d8d9db;
 }
 
 .auth-car-img {
   display: block;
   width: 100%;
-  height: 460px;
+  height: 100%;
   object-fit: cover;
-  transition: opacity 0.25s ease;
+}
+
+.auth-car-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity;
+  pointer-events: none;
+}
+
+.auth-car-layer.active {
+  opacity: 1;
 }
 
 .car-color-picker {
   position: absolute;
   bottom: 14px;
   right: 14px;
+  z-index: 3;
   display: flex;
   align-items: center;
   gap: 8px;
