@@ -105,7 +105,7 @@ import { useToastStore } from '../stores/toastStore';
 import { getDetailImageUrl } from '../utils/imageOptimizer';
 import { Zap, ShieldCheck, ArrowDownToLine, Eye, EyeOff } from '@lucide/vue';
 
-const DEFAULT_AUTH_IMAGE = 'https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=1200&q=85';
+const DEFAULT_AUTH_IMAGE = '/auth-lexus.jpg';
 const getCachedAuthImage = () => {
   try {
     return localStorage.getItem('prime_auth_image_url') || '';

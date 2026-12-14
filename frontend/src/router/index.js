@@ -40,7 +40,31 @@ const routes = [
 
 const router = createRouter({
   history: createWebHistory(),
-  routes
+  routes,
+  scrollBehavior() {
+    return { top: 0 }
+  }
+})
+
+// Reset any body scroll/click locks whenever changing routes
+router.afterEach(() => {
+  document.body.style.overflow = ''
+  document.body.style.pointerEvents = ''
+})
+
+// Recover automatically if a lazy-loaded route chunk is missing after a new deployment
+router.onError((error, to) => {
+  const isChunkError =
+    /Failed to fetch dynamically imported module|Importing a module script failed|Loading chunk/i.test(
+      error?.message || ''
+    )
+  if (isChunkError && to?.fullPath) {
+    const reloadKey = 'prime_chunk_reload_' + to.fullPath
+    if (!sessionStorage.getItem(reloadKey)) {
+      sessionStorage.setItem(reloadKey, '1')
+      window.location.assign(to.fullPath)
+    }
+  }
 })
 
 // ---------------------------------------------------------------------------

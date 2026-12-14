@@ -189,7 +189,174 @@
       </div>
     </section>
 
-    <!-- Timed Auction Banner (GoBid Style) -->
+    <!-- Live Auctions Section (Leilões ao Vivo) -->
+    <section v-reveal class="live-events-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title-premium">
+            <Flame :size="22" class="section-icon" />
+            Leilões ao vivo
+          </h2>
+          <router-link to="/auctions" class="view-all-link">Ver todos</router-link>
+        </div>
+        
+        <div v-if="loadingAuctions" class="loading-placeholder">
+          <div class="loading-spinner"></div>
+          <p>A carregar leilões ao vivo...</p>
+        </div>
+        
+        <div v-else-if="liveEvents.length === 0" class="premium-empty-state">
+          <div class="empty-state-glow"></div>
+          <div class="empty-state-inner">
+            <div class="empty-icon-pulse">
+              <span class="icon-pulse-shadow" style="background-color: rgba(239, 68, 68, 0.15);"></span>
+              <EyeOff :size="30" class="icon-pulse-core" />
+            </div>
+            <h3 class="empty-title">Sem leilões ao vivo</h3>
+            <p class="empty-text">Não há eventos a decorrer. Explore os próximos leilões ou o catálogo.</p>
+            <div class="empty-actions">
+              <router-link to="/auctions" class="btn btn-empty-action">Ver Catálogo Geral</router-link>
+              <a href="#upcoming-auctions" class="btn btn-empty-action-outline">Ver Próximos Leilões</a>
+            </div>
+          </div>
+        </div>
+        
+        <div v-else class="live-events-scroll-container">
+          <div class="live-events-scroll">
+            <div 
+              v-for="event in filteredLiveEvents" 
+              :key="event.id" 
+              class="event-card"
+            >
+              <!-- Event Header Date -->
+              <div class="event-card-header">
+                <span>{{ event.dateText }}</span>
+              </div>
+              
+              <!-- Event Body -->
+              <div class="event-card-body">
+                <div class="event-img-container" @click="goToAuction(event.id)" style="cursor: pointer;">
+                  <img :src="event.image" alt="Imagem do Evento" class="event-img" loading="lazy" decoding="async" />
+                </div>
+                
+                <div class="event-details">
+                  <h4 class="event-card-title" @click="goToAuction(event.id)">{{ event.title }}</h4>
+                  <div class="detail-item">
+                    <Layers :size="16" class="detail-icon" />
+                    <span class="detail-text"><strong>{{ event.lots }}</strong> lotes</span>
+                  </div>
+                  <div class="detail-item">
+                    <MapPin :size="16" class="detail-icon" />
+                    <span class="detail-text">{{ event.location }}</span>
+                  </div>
+                  <div class="detail-item">
+                    <FileText :size="16" class="detail-icon" />
+                    <span class="detail-text">{{ event.code }}</span>
+                  </div>
+                  <div class="detail-item">
+                    <Tag :size="16" class="detail-icon" />
+                    <span class="detail-text">{{ event.type }}</span>
+                  </div>
+                  
+                  <div v-if="event.badge" class="event-custom-badge">
+                    {{ event.badge }}
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Event Footer Buttons -->
+              <div class="event-card-footer">
+                <router-link :to="'/auction/' + event.id" class="btn btn-event-outline">Catálogo</router-link>
+                <router-link :to="'/auction/' + event.id" class="btn btn-event-solid">Entrar</router-link>
+              </div>
+              <div v-if="event.hasPreBid" class="event-prebid-note">
+                Pré-licitação aberta. Faça o seu lance agora.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Daily Timed Auctions Section -->
+    <section v-reveal class="featured-sales-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title-premium">
+            <Timer :size="22" class="section-icon" />
+            Leilões temporizados
+          </h2>
+          <router-link to="/auctions" class="view-all-link">Ver todos</router-link>
+        </div>
+
+        <div v-if="loadingAuctions" class="loading-placeholder">
+          <div class="loading-spinner"></div>
+          <p>A carregar destaques...</p>
+        </div>
+        
+        <div v-else-if="featuredAuctions.length === 0" class="premium-empty-state">
+          <div class="empty-state-glow"></div>
+          <div class="empty-state-inner">
+
+            <h3 class="empty-title">Sem destaques de momento</h3>
+            <p class="empty-text">Os melhores artigos aparecem aqui. Volte em breve!</p>
+            <div class="empty-actions">
+              <router-link to="/vender" class="btn btn-empty-action">Vender o meu artigo</router-link>
+            </div>
+          </div>
+        </div>
+
+        <div v-else class="sales-grid">
+          <div 
+            v-for="auction in filteredFeaturedAuctions" 
+            :key="auction._id"
+            class="sales-card"
+            @click="goToAuction(auction._id)"
+          >
+            <div class="sales-card-img-wrapper">
+              <img :src="getCardImageUrl(auction.imageUrl)" :alt="auction.title" class="sales-card-img" loading="lazy" decoding="async" />
+              
+              <!-- M-Pesa Badge Tag Overlay -->
+              <div class="card-mpesa-tag">
+                <img src="/mpesa-logo.jpg" alt="M-Pesa" class="card-mpesa-icon" />
+                <span>M-Pesa</span>
+              </div>
+
+              <!-- Badges Overlay -->
+              <div class="badge-overlay-container">
+                <span class="badge-item date-badge">
+                  <CalendarDays :size="14" class="badge-icon" />
+                  {{ formatBadgeDate(auction.endTime) }}
+                </span>
+                <span class="badge-item bid-badge">
+                  <Tag :size="14" class="badge-icon" />
+                  {{ auction.bids?.length || 0 }}
+                </span>
+                <button
+                  @click.stop="toggleLike(auction._id)"
+                  class="badge-item heart-badge"
+                  :class="{ liked: isLiked(auction._id) }"
+                  aria-label="Gostar"
+                >
+                  <Heart :size="14" class="heart-icon" :fill="isLiked(auction._id) ? 'currentColor' : 'none'" />
+                  {{ getLikesCount(auction._id) }}
+                </button>
+              </div>
+            </div>
+
+            <div class="sales-card-info">
+              <h3 class="sales-car-title">{{ auction.title }}</h3>
+              <div class="sales-price-row">
+                <span class="sales-price-label">Lance Actual</span>
+                <span class="sales-price-val">{{ formatCurrency(auction.currentPrice) }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timed Auction Banner -->
     <section v-reveal class="timed-auction-banner">
       <div class="container">
         <div class="timed-banner-content">
@@ -409,173 +576,6 @@
           <button @click="selectedCalendarDate = null" style="background: #0284c7; color: white; border: none; padding: 0.3rem 0.75rem; border-radius: 6px; font-size: 0.78rem; font-weight: 700; cursor: pointer;">
             Limpar Filtro
           </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Live Auctions Section (Leilões ao Vivo) -->
-    <section v-reveal class="live-events-section">
-      <div class="container">
-        <div class="section-header">
-          <h2 class="section-title-premium">
-            <Flame :size="22" class="section-icon" />
-            Leilões ao vivo
-          </h2>
-          <router-link to="/auctions" class="view-all-link">Ver todos</router-link>
-        </div>
-        
-        <div v-if="loadingAuctions" class="loading-placeholder">
-          <div class="loading-spinner"></div>
-          <p>A carregar leilões ao vivo...</p>
-        </div>
-        
-        <div v-else-if="liveEvents.length === 0" class="premium-empty-state">
-          <div class="empty-state-glow"></div>
-          <div class="empty-state-inner">
-            <div class="empty-icon-pulse">
-              <span class="icon-pulse-shadow" style="background-color: rgba(239, 68, 68, 0.15);"></span>
-              <EyeOff :size="30" class="icon-pulse-core" />
-            </div>
-            <h3 class="empty-title">Sem leilões ao vivo</h3>
-            <p class="empty-text">Não há eventos a decorrer. Explore os próximos leilões ou o catálogo.</p>
-            <div class="empty-actions">
-              <router-link to="/auctions" class="btn btn-empty-action">Ver Catálogo Geral</router-link>
-              <a href="#upcoming-auctions" class="btn btn-empty-action-outline">Ver Próximos Leilões</a>
-            </div>
-          </div>
-        </div>
-        
-        <div v-else class="live-events-scroll-container">
-          <div class="live-events-scroll">
-            <div 
-              v-for="event in filteredLiveEvents" 
-              :key="event.id" 
-              class="event-card"
-            >
-              <!-- Event Header Date -->
-              <div class="event-card-header">
-                <span>{{ event.dateText }}</span>
-              </div>
-              
-              <!-- Event Body -->
-              <div class="event-card-body">
-                <div class="event-img-container" @click="goToAuction(event.id)" style="cursor: pointer;">
-                  <img :src="event.image" alt="Imagem do Evento" class="event-img" loading="lazy" decoding="async" />
-                </div>
-                
-                <div class="event-details">
-                  <h4 class="event-card-title" @click="goToAuction(event.id)">{{ event.title }}</h4>
-                  <div class="detail-item">
-                    <Layers :size="16" class="detail-icon" />
-                    <span class="detail-text"><strong>{{ event.lots }}</strong> lotes</span>
-                  </div>
-                  <div class="detail-item">
-                    <MapPin :size="16" class="detail-icon" />
-                    <span class="detail-text">{{ event.location }}</span>
-                  </div>
-                  <div class="detail-item">
-                    <FileText :size="16" class="detail-icon" />
-                    <span class="detail-text">{{ event.code }}</span>
-                  </div>
-                  <div class="detail-item">
-                    <Tag :size="16" class="detail-icon" />
-                    <span class="detail-text">{{ event.type }}</span>
-                  </div>
-                  
-                  <div v-if="event.badge" class="event-custom-badge">
-                    {{ event.badge }}
-                  </div>
-                </div>
-              </div>
-              
-              <!-- Event Footer Buttons -->
-              <div class="event-card-footer">
-                <router-link :to="'/auction/' + event.id" class="btn btn-event-outline">Catálogo</router-link>
-                <router-link :to="'/auction/' + event.id" class="btn btn-event-solid">Entrar</router-link>
-              </div>
-              <div v-if="event.hasPreBid" class="event-prebid-note">
-                Pré-licitação aberta. Faça o seu lance agora.
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Daily Timed Auctions Section -->
-    <section v-reveal class="featured-sales-section">
-      <div class="container">
-        <div class="section-header">
-          <h2 class="section-title-premium">
-            <Timer :size="22" class="section-icon" />
-            Leilões temporizados
-          </h2>
-          <router-link to="/auctions" class="view-all-link">Ver todos</router-link>
-        </div>
-
-        <div v-if="loadingAuctions" class="loading-placeholder">
-          <div class="loading-spinner"></div>
-          <p>A carregar destaques...</p>
-        </div>
-        
-        <div v-else-if="featuredAuctions.length === 0" class="premium-empty-state">
-          <div class="empty-state-glow"></div>
-          <div class="empty-state-inner">
-
-            <h3 class="empty-title">Sem destaques de momento</h3>
-            <p class="empty-text">Os melhores artigos aparecem aqui. Volte em breve!</p>
-            <div class="empty-actions">
-              <router-link to="/vender" class="btn btn-empty-action">Vender o meu artigo</router-link>
-            </div>
-          </div>
-        </div>
-
-        <div v-else class="sales-grid">
-          <div 
-            v-for="auction in filteredFeaturedAuctions" 
-            :key="auction._id"
-            class="sales-card"
-            @click="goToAuction(auction._id)"
-          >
-            <div class="sales-card-img-wrapper">
-              <img :src="getCardImageUrl(auction.imageUrl)" :alt="auction.title" class="sales-card-img" loading="lazy" decoding="async" />
-              
-              <!-- M-Pesa Badge Tag Overlay -->
-              <div class="card-mpesa-tag">
-                <img src="/mpesa-logo.jpg" alt="M-Pesa" class="card-mpesa-icon" />
-                <span>M-Pesa</span>
-              </div>
-
-              <!-- Badges Overlay -->
-              <div class="badge-overlay-container">
-                <span class="badge-item date-badge">
-                  <CalendarDays :size="14" class="badge-icon" />
-                  {{ formatBadgeDate(auction.endTime) }}
-                </span>
-                <span class="badge-item bid-badge">
-                  <Tag :size="14" class="badge-icon" />
-                  {{ auction.bids?.length || 0 }}
-                </span>
-                <button
-                  @click.stop="toggleLike(auction._id)"
-                  class="badge-item heart-badge"
-                  :class="{ liked: isLiked(auction._id) }"
-                  aria-label="Gostar"
-                >
-                  <Heart :size="14" class="heart-icon" :fill="isLiked(auction._id) ? 'currentColor' : 'none'" />
-                  {{ getLikesCount(auction._id) }}
-                </button>
-              </div>
-            </div>
-
-            <div class="sales-card-info">
-              <h3 class="sales-car-title">{{ auction.title }}</h3>
-              <div class="sales-price-row">
-                <span class="sales-price-label">Lance Actual</span>
-                <span class="sales-price-val">{{ formatCurrency(auction.currentPrice) }}</span>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -1688,7 +1688,7 @@ onUnmounted(() => {
   line-height: 1.6;
 }
 
-/* Floating Ribbon Bar */
+/* Floating Ribbon Bar — Clean Frosted White (Tesla Style) */
 .hero-floating-ribbon {
   position: relative;
   z-index: 3;
@@ -1697,13 +1697,13 @@ onUnmounted(() => {
   align-items: center;
   justify-content: center;
   gap: 1.5rem;
-  background: rgba(15, 23, 42, 0.75);
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  padding: 0.85rem 1.75rem;
-  border-radius: 99px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(23, 26, 32, 0.08);
+  padding: 0.85rem 1.85rem;
+  border-radius: 8px;
+  box-shadow: 0 8px 28px rgba(23, 26, 32, 0.12);
   max-width: 92%;
   width: auto;
 }
@@ -1720,10 +1720,13 @@ onUnmounted(() => {
   gap: 0.75rem;
 }
 
-.ribbon-icon {
-  width: 20px;
-  height: 20px;
-  stroke-width: 2;
+.ribbon-icon,
+.ribbon-icon-svg {
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.9;
+  color: #393c41;
+  flex-shrink: 0;
 }
 
 .ribbon-text {
@@ -1733,20 +1736,20 @@ onUnmounted(() => {
 }
 
 .ribbon-text strong {
-  color: #ffffff;
+  color: #171a20;
   font-size: 0.82rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .ribbon-text span {
-  color: #94a3b8;
+  color: #5c5e62;
   font-size: 0.72rem;
 }
 
 .ribbon-divider {
   width: 1px;
   height: 28px;
-  background: rgba(255, 255, 255, 0.2);
+  background: #e2e4e8;
 }
 
 .hero-actions {
@@ -2764,11 +2767,11 @@ onUnmounted(() => {
 }
 
 .event-card-header {
-  background-color: #ffd204;
-  color: #171a20;
-  padding: 0.6rem 1rem;
-  font-weight: 600;
-  font-size: 0.85rem;
+  background-color: #171a20;
+  color: #ffffff;
+  padding: 0.65rem 1rem;
+  font-weight: 500;
+  font-size: 0.82rem;
   display: flex;
   justify-content: space-between;
 }
@@ -2789,7 +2792,7 @@ onUnmounted(() => {
 }
 
 .event-card-title:hover {
-  color: #006643;
+  color: #3e6ae1;
 }
 
 .event-card-body {

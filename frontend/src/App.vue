@@ -1,10 +1,8 @@
 <template>
   <Navbar />
   <main>
-    <router-view v-slot="{ Component }">
-      <Transition name="page-fade" mode="out-in">
-        <component :is="Component" />
-      </Transition>
+    <router-view v-slot="{ Component, route }">
+      <component :is="Component" v-if="Component" :key="route.path" />
     </router-view>
   </main>
 
