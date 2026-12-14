@@ -134,7 +134,7 @@
 
 <script setup>
 import { API_URL } from '../services/api';
-import { ref, computed, onMounted } from 'vue';
+import { ref, computed, onMounted, onUnmounted } from 'vue';
 import { useAuthStore } from '../stores/authStore';
 import { useRouter } from 'vue-router';
 import axios from 'axios';
@@ -175,13 +175,37 @@ const authShowcaseImage = ref(
     : carColors.find(c => c.id === selectedCarColor.value)?.src || '/auth-lexus.jpg'
 );
 
-const selectCarColor = (colorId) => {
+let colorCycleInterval = null;
+let colorResumeTimeout = null;
+
+const selectCarColor = (colorId, isManual = true) => {
   selectedCarColor.value = colorId;
   const chosen = carColors.find(c => c.id === colorId);
   if (chosen) {
     authShowcaseImage.value = chosen.src;
-    try { localStorage.setItem('prime_auth_car_color', colorId); } catch {}
+    if (isManual) {
+      try { localStorage.setItem('prime_auth_car_color', colorId); } catch {}
+      pauseAutoCycleTemporarily();
+    }
   }
+};
+
+const startAutoCycle = () => {
+  if (colorCycleInterval) clearInterval(colorCycleInterval);
+  colorCycleInterval = setInterval(() => {
+    if (hasCustomAdminImage.value) return;
+    const currentIndex = carColors.findIndex(c => c.id === selectedCarColor.value);
+    const nextIndex = (currentIndex + 1) % carColors.length;
+    selectCarColor(carColors[nextIndex].id, false);
+  }, 4000);
+};
+
+const pauseAutoCycleTemporarily = () => {
+  if (colorCycleInterval) clearInterval(colorCycleInterval);
+  if (colorResumeTimeout) clearTimeout(colorResumeTimeout);
+  colorResumeTimeout = setTimeout(() => {
+    startAutoCycle();
+  }, 8000);
 };
 
 const fetchAuthShowcaseImage = async () => {
@@ -248,6 +272,11 @@ const handleGoogleLogin = () => {
 // Verificar token na URL após callback do Google
 onMounted(() => {
   fetchAuthShowcaseImage();
+  carColors.forEach((c) => {
+    const img = new Image();
+    img.src = c.src;
+  });
+  startAutoCycle();
   const urlParams = new URLSearchParams(window.location.search);
   const token = urlParams.get('token');
   
@@ -260,6 +289,11 @@ onMounted(() => {
     // Limpar token da URL
     window.history.replaceState({}, document.title, window.location.pathname);
   }
+});
+
+onUnmounted(() => {
+  if (colorCycleInterval) clearInterval(colorCycleInterval);
+  if (colorResumeTimeout) clearTimeout(colorResumeTimeout);
 });
 </script>
 
