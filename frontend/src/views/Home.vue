@@ -66,7 +66,6 @@
         >
           Seu próximo carro
         </h1>
-        <p class="hero-subtitle">Licitações em tempo real, pagamento via M-Pesa e veículos 100% verificados.</p>
       </div>
       
       <div class="hero-actions animate-fade-in" style="animation-delay: 0.3s; z-index: 2; position: relative;">
