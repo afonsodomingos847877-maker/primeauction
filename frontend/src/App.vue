@@ -158,12 +158,18 @@ main {
 }
 
 .app-footer {
-  background-color: #000000;
-  color: #ffffff;
-  padding: 3rem 2rem 1.5rem;
-  border-top: 3px solid #00a651;
-  font-size: 0.9rem;
+  background-color: #ffffff;
+  color: #171a20;
+  padding: 4rem 2rem 2rem;
+  border-top: 1px solid #e2e4e8;
+  font-size: 0.85rem;
   margin-top: auto;
+}
+
+.dark .app-footer {
+  background-color: #0d0f12;
+  color: #f3f4f6;
+  border-top: 1px solid #1f2937;
 }
 
 .footer-content {
@@ -171,17 +177,21 @@ main {
   margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 2rem;
-  margin-bottom: 2rem;
+  gap: 2.5rem;
+  margin-bottom: 2.5rem;
 }
 
 .footer-section h4 {
-  color: #00a651;
-  font-size: 1rem;
-  font-weight: 700;
+  color: #171a20;
+  font-size: 0.78rem;
+  font-weight: 600;
   margin-bottom: 1rem;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.08em;
+}
+
+.dark .footer-section h4 {
+  color: #f3f4f6;
 }
 
 .footer-brand {
@@ -189,20 +199,25 @@ main {
 }
 
 .footer-brand h3 {
-  color: #ffffff;
-  font-size: 1.25rem;
-  font-weight: 700;
+  color: #171a20;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   margin: 0.5rem 0;
 }
 
+.dark .footer-brand h3 {
+  color: #ffffff;
+}
+
 .footer-brand p {
-  color: #a3a3a3;
+  color: #5c5e62;
   font-size: 0.85rem;
   line-height: 1.5;
 }
 
 .footer-logo-img {
-  height: 40px;
+  height: 36px;
   width: auto;
 }
 
@@ -213,19 +228,27 @@ main {
 }
 
 .footer-links li {
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.55rem;
+  color: #5c5e62;
 }
 
 .footer-bottom {
   max-width: 1200px;
   margin: 0 auto;
   padding-top: 1.5rem;
-  border-top: 1px solid #2a2d36;
+  border-top: 1px solid #e2e4e8;
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
   gap: 0.75rem;
+  color: #5c5e62;
+  font-size: 0.8rem;
+}
+
+.dark .footer-bottom {
+  border-top-color: #1f2937;
+  color: #9ca3af;
 }
 
 .footer-attribution {
@@ -235,15 +258,23 @@ main {
 }
 
 .footer-link {
-  color: #ffffff;
+  color: #393c41;
   text-decoration: none;
   font-weight: 500;
   transition: color 0.2s ease;
 }
 
 .footer-link:hover {
-  color: #00a651;
-  text-decoration: underline;
+  color: #3e6ae1;
+  text-decoration: none;
+}
+
+.dark .footer-link {
+  color: #cbd5e1;
+}
+
+.dark .footer-link:hover {
+  color: #60a5fa;
 }
 
 .footer-logo {
@@ -270,29 +301,36 @@ main {
   }
 }
 
-/* ─── Scroll to Top Button (GoBid Style) ─── */
+/* ─── Scroll to Top Button (Minimal Tesla Style) ─── */
 .scroll-top-btn {
   position: fixed;
   bottom: 5.5rem;
   right: 2rem;
   z-index: 998;
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  background: #00a651;
-  color: #ffffff;
-  border: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #171a20;
+  border: 1px solid #e2e4e8;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 20px rgba(0, 166, 81, 0.3);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 14px rgba(23, 26, 32, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
 .scroll-top-btn:hover {
-  transform: translateY(-3px) scale(1.08);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+  background: #f4f4f4;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(23, 26, 32, 0.12);
+}
+
+.dark .scroll-top-btn {
+  background: #22252b;
+  color: #f3f4f6;
+  border-color: #393c41;
 }
 
 .scroll-top-btn:active {

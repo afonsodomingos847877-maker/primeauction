@@ -357,52 +357,43 @@ onMounted(() => {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
 }
 
-/* Pulsing circular trigger button */
+/* Minimal Tesla-style floating chat button */
 .chat-trigger-btn {
   width: 46px;
   height: 46px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #1a56db 0%, #10b981 100%);
+  border-radius: 4px;
+  background: #393c41;
   border: none;
-  color: white;
+  color: #ffffff;
   cursor: pointer;
-  box-shadow: 0 8px 25px rgba(26, 86, 219, 0.45);
+  box-shadow: 0 4px 14px rgba(23, 26, 32, 0.22);
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
   z-index: 10;
 }
 
 .chat-trigger-btn:hover {
-  transform: scale(1.08) rotate(5deg);
-  box-shadow: 0 10px 28px rgba(26, 86, 219, 0.55);
+  background: #171a20;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(23, 26, 32, 0.28);
 }
 
 .chat-trigger-btn:active {
-  transform: scale(0.95);
+  transform: scale(0.96);
 }
 
 .trigger-icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.3s ease;
+  transition: transform 0.2s ease;
 }
 
 .pulse-ring {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  border-radius: 50%;
-  border: 1px solid rgba(26, 86, 219, 0.5);
-  animation: pulse-animation 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
-  z-index: -1;
-  pointer-events: none;
+  display: none;
 }
 
 @keyframes pulse-animation {

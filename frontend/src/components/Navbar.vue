@@ -303,10 +303,10 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
-/* ─── Base Navbar ─── */
+/* ─── Base Navbar (Tesla Minimalist Style) ─── */
 .tesla-nav {
-  padding: 0 1.5rem;
-  height: 60px;
+  padding: 0 2rem;
+  height: 56px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -315,25 +315,26 @@ onUnmounted(() => {
   left: 0;
   right: 0;
   z-index: 1000;
-  background-color: rgba(255, 255, 255, 0.98);
+  background-color: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(226, 232, 240, 0.9);
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
-  transition: all 0.3s ease;
+  border-bottom: 1px solid rgba(226, 228, 232, 0.65);
+  box-shadow: none;
+  transition: all 0.25s ease;
 }
 
 :deep(.dark) .tesla-nav,
 .dark .tesla-nav,
 html.dark .tesla-nav {
-  background-color: rgba(15, 23, 42, 0.98) !important;
-  border-bottom-color: rgba(30, 41, 59, 0.9) !important;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3) !important;
+  background-color: rgba(13, 15, 18, 0.92) !important;
+  border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+  box-shadow: none !important;
 }
 
 .tesla-nav.scrolled {
   background-color: rgba(255, 255, 255, 0.98);
-  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  border-bottom-color: #e2e4e8;
+  box-shadow: 0 1px 0 rgba(23, 26, 32, 0.04);
   height: 54px;
 }
 
@@ -429,17 +430,18 @@ html.dark .mobile-menu-btn {
   align-items: center;
   gap: 6px;
   text-decoration: none;
-  color: var(--text-secondary, #475569);
+  color: #171a20;
   font-weight: 500;
   font-size: 0.85rem;
-  transition: all 0.2s ease;
-  padding: 0.45rem 0.7rem;
-  border-radius: 8px;
+  letter-spacing: 0.01em;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  padding: 0.4rem 0.75rem;
+  border-radius: 4px;
 }
 
 .dark .nav-links a,
 html.dark .nav-links a {
-  color: #cbd5e1;
+  color: #e5e7eb;
 }
 
 .nav-links a svg {
@@ -447,26 +449,26 @@ html.dark .nav-links a {
 }
 
 .nav-links a:hover {
-  color: var(--text-primary);
-  background-color: rgba(0, 0, 0, 0.05);
+  color: #171a20;
+  background-color: #f4f4f4;
 }
 
 .dark .nav-links a:hover,
 html.dark .nav-links a:hover {
-  color: #f8fafc;
+  color: #ffffff;
   background-color: rgba(255, 255, 255, 0.08);
 }
 
 .nav-links a.router-link-active {
-  color: var(--btn-primary-bg);
-  background-color: rgba(0, 166, 81, 0.1);
+  color: #171a20;
+  background-color: #f4f4f4;
   font-weight: 600;
 }
 
 .dark .nav-links a.router-link-active,
 html.dark .nav-links a.router-link-active {
-  color: var(--btn-primary-bg);
-  background-color: rgba(62, 106, 225, 0.15);
+  color: #ffffff;
+  background-color: rgba(62, 106, 225, 0.22);
 }
 
 /* ─── Nav Action Buttons ─── */
@@ -482,32 +484,32 @@ html.dark .nav-links a.router-link-active {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.45rem 1rem;
-  border-radius: var(--radius-pill);
+  padding: 0.45rem 1.1rem;
+  border-radius: 4px;
   font-weight: 500;
   font-size: 0.85rem;
   text-decoration: none;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
   cursor: pointer;
   border: none;
 }
 
 .nav-btn-ghost {
-  color: var(--text-primary);
+  color: #171a20;
   background-color: transparent;
 }
 
 .nav-btn-ghost:hover {
-  background-color: rgba(0, 0, 0, 0.06);
+  background-color: #f4f4f4;
 }
 
 .nav-btn-solid {
-  background-color: var(--btn-primary-bg);
-  color: white;
+  background-color: #3e6ae1;
+  color: #ffffff;
 }
 
 .nav-btn-solid:hover {
-  background-color: #3457b2;
+  background-color: #3457b1;
 }
 
 /* ─── User Avatar Chip ─── */
@@ -546,10 +548,10 @@ html.dark .nav-links a.router-link-active {
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--btn-primary-bg), #7c3aed);
+  background: #171a20;
   color: white;
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: 600;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -841,9 +843,9 @@ html.dark .nav-links a.router-link-active {
 .btn-mark-all-read {
   background: none;
   border: none;
-  color: #ec4899;
+  color: #3e6ae1;
   font-size: 0.78rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   transition: opacity 0.2s;
 }
@@ -906,11 +908,11 @@ html.dark .nav-links a.router-link-active {
 }
 
 .notif-item.unread {
-  background: #fff5f7;
+  background: rgba(62, 106, 225, 0.06);
 }
 
 .dark .notif-item.unread {
-  background: rgba(236, 72, 153, 0.1);
+  background: rgba(62, 106, 225, 0.14);
 }
 
 .notif-item-left {
@@ -920,12 +922,12 @@ html.dark .nav-links a.router-link-active {
 }
 
 .unread-dot-red {
-  width: 10px;
-  height: 10px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  background: #ef4444;
+  background: #3e6ae1;
   flex-shrink: 0;
-  margin-top: 5px;
+  margin-top: 6px;
 }
 
 .notif-msg {

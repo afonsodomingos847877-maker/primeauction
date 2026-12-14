@@ -1473,7 +1473,7 @@ onUnmounted(() => {
   padding: clamp(100px, 18vh, 160px) 1.5rem clamp(40px, 6vh, 80px);
   position: relative;
   overflow: hidden;
-  background-color: var(--gobid-black);
+  background-color: #171a20;
 }
 
 .hero-bg-slides {
@@ -1510,14 +1510,14 @@ onUnmounted(() => {
   align-items: center;
   justify-content: center;
   gap: 1rem;
-  background-color: var(--gobid-black);
+  background-color: #171a20;
 }
 
 .hero-spinner {
-  width: 52px;
-  height: 52px;
-  border: 4px solid rgba(255, 255, 255, 0.15);
-  border-top-color: var(--gobid-green);
+  width: 48px;
+  height: 48px;
+  border: 3px solid rgba(255, 255, 255, 0.16);
+  border-top-color: #3e6ae1;
   border-radius: 50%;
   animation: heroSpin 0.8s linear infinite;
 }
@@ -1562,24 +1562,24 @@ onUnmounted(() => {
 .pulse-green-dot {
   width: 8px;
   height: 8px;
-  background-color: var(--gobid-green);
+  background-color: #3e6ae1;
   border-radius: 50%;
-  box-shadow: 0 0 0 0 rgba(0, 166, 81, 0.7);
+  box-shadow: 0 0 0 0 rgba(62, 106, 225, 0.7);
   animation: pulse-green 1.8s infinite;
 }
 
 @keyframes pulse-green {
   0% {
     transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(0, 166, 81, 0.7);
+    box-shadow: 0 0 0 0 rgba(62, 106, 225, 0.7);
   }
   70% {
     transform: scale(1);
-    box-shadow: 0 0 0 10px rgba(0, 166, 81, 0);
+    box-shadow: 0 0 0 10px rgba(62, 106, 225, 0);
   }
   100% {
     transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(0, 166, 81, 0);
+    box-shadow: 0 0 0 0 rgba(62, 106, 225, 0);
   }
 }
 
@@ -1712,22 +1712,22 @@ onUnmounted(() => {
 }
 
 .btn-primary.hero-btn {
-  background-color: var(--gobid-green);
-  color: white;
+  background-color: #3e6ae1;
+  color: #ffffff;
+  border-radius: 4px;
 }
 .btn-primary.hero-btn:hover {
-  background-color: #008c44;
+  background-color: #3457b1;
 }
 
 .btn-secondary.hero-btn {
-  background-color: rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  color: #ffffff;
-  border: 1px solid rgba(255,255,255,0.4);
+  background-color: #ffffff;
+  color: #171a20;
+  border: none;
+  border-radius: 4px;
 }
 .btn-secondary.hero-btn:hover {
-  background-color: rgba(255, 255, 255, 0.28);
+  background-color: #f4f4f4;
 }
 
 .down-arrow {
@@ -1746,19 +1746,26 @@ onUnmounted(() => {
   50% { transform: translateX(-50%) translateY(-10px); }
 }
 
-/* ─── Search Section (Green Banner - GoBid Style) ─── */
+/* ─── Search Section (Clean Architectural Tesla Style) ─── */
 .search-section {
-  background-color: var(--gobid-green);
-  padding: 2.5rem 1.5rem;
-  color: white;
+  background-color: #ffffff;
+  padding: 3.5rem 1.5rem;
+  color: #171a20;
   text-align: left;
+  border-bottom: 1px solid #e2e4e8;
 }
 
-/* ─── Timed Auction Banner (GoBid Style) ─── */
+.dark .search-section {
+  background-color: #0d0f12;
+  color: #f3f4f6;
+  border-bottom-color: #1f2937;
+}
+
+/* ─── Timed Auction Banner ─── */
 .timed-auction-banner {
-  background-color: #0f172a;
-  padding: 2.5rem 1.5rem;
-  color: white;
+  background-color: #171a20;
+  padding: 3rem 1.5rem;
+  color: #ffffff;
 }
 
 .timed-banner-content {
@@ -1774,16 +1781,18 @@ onUnmounted(() => {
   flex: 1;
 }
 
+/* ─── Timed Auction Banner ─── */
 .timed-badge {
-  display: inline-block;
-  background-color: var(--gobid-yellow);
-  color: #000000;
-  padding: 0.4rem 1rem;
+  display: inline-flex;
+  align-items: center;
+  background-color: #3e6ae1;
+  color: #ffffff;
+  padding: 0.35rem 0.9rem;
   border-radius: 4px;
-  font-size: 0.85rem;
-  font-weight: 700;
+  font-size: 0.78rem;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 0.08em;
   margin-bottom: 0.75rem;
 }
 
@@ -1802,24 +1811,22 @@ onUnmounted(() => {
 }
 
 .btn-timed-bid {
-  background-color: var(--gobid-green);
-  color: white;
+  background-color: #3e6ae1;
+  color: #ffffff;
   border: none;
-  padding: 1rem 2rem;
-  border-radius: 8px;
-  font-weight: 700;
-  font-size: 1rem;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+  padding: 0.9rem 2rem;
+  border-radius: 4px;
+  font-weight: 500;
+  font-size: 0.9rem;
+  letter-spacing: 0.01em;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: background-color 0.2s ease, transform 0.15s ease;
   white-space: nowrap;
 }
 
 .btn-timed-bid:hover {
-  background-color: #008c44;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 166, 81, 0.4);
+  background-color: #3457b1;
+  transform: translateY(-1px);
 }
 
 @media (max-width: 768px) {
@@ -1837,12 +1844,12 @@ onUnmounted(() => {
   }
 }
 
-/* ─── Sell Section (Yellow Banner - GoBid Style) ─── */
+/* ─── Sell Section (Minimalist White Canvas - Tesla Style) ─── */
 .sell-section {
-  background-color: #ffffff;
-  padding: 3.5rem 1.5rem;
+  background-color: #fafafa;
+  padding: 4rem 1.5rem;
   color: #171a20;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e2e4e8;
 }
 
 .sell-content {
@@ -1879,39 +1886,39 @@ onUnmounted(() => {
 }
 
 .btn-sell-primary {
-  background-color: var(--gobid-black);
-  color: white;
+  background-color: #3e6ae1;
+  color: #ffffff;
   border: none;
-  padding: 0.875rem 1.5rem;
-  border-radius: 8px;
-  font-weight: 600;
+  padding: 0.85rem 1.75rem;
+  border-radius: 4px;
+  font-weight: 500;
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  transition: all 0.3s ease;
+  transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
 .btn-sell-primary:hover {
-  background-color: #333;
-  transform: translateY(-2px);
+  background-color: #3457b1;
+  transform: translateY(-1px);
 }
 
 .btn-sell-secondary {
-  background-color: transparent;
-  color: var(--gobid-black);
-  border: 2px solid var(--gobid-black);
-  padding: 0.875rem 1.5rem;
-  border-radius: 8px;
-  font-weight: 600;
+  background-color: #ffffff;
+  color: #171a20;
+  border: 1.5px solid #171a20;
+  padding: 0.85rem 1.75rem;
+  border-radius: 4px;
+  font-weight: 500;
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  transition: all 0.3s ease;
+  transition: all 0.2s ease;
 }
 
 .btn-sell-secondary:hover {
-  background-color: var(--gobid-black);
-  color: white;
+  background-color: #171a20;
+  color: #ffffff;
 }
 
 .sell-btn-icon {
@@ -1942,9 +1949,9 @@ onUnmounted(() => {
 }
 
 .sell-feature-icon svg {
-  width: 32px;
-  height: 32px;
-  color: var(--gobid-black);
+  width: 30px;
+  height: 30px;
+  color: #171a20;
 }
 
 .sell-feature h3 {
@@ -1966,7 +1973,7 @@ onUnmounted(() => {
   display: inline-block;
   vertical-align: middle;
   margin-right: 0.5rem;
-  color: var(--gobid-green);
+  color: #3e6ae1;
 }
 
 /* Timed Badge Icon */
@@ -1975,21 +1982,21 @@ onUnmounted(() => {
   height: 16px;
   display: inline-block;
   vertical-align: middle;
-  margin-right: 0.5rem;
-  color: #000000;
+  margin-right: 0.45rem;
+  color: #ffffff;
 }
 
 .timed-badge {
   display: inline-flex;
   align-items: center;
-  background-color: var(--gobid-yellow);
-  color: #000000;
-  padding: 0.4rem 1rem;
+  background-color: #3e6ae1;
+  color: #ffffff;
+  padding: 0.35rem 0.9rem;
   border-radius: 4px;
-  font-size: 0.85rem;
-  font-weight: 700;
+  font-size: 0.78rem;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 0.08em;
   margin-bottom: 0.75rem;
 }
 
@@ -2020,9 +2027,9 @@ onUnmounted(() => {
 }
 
 .branch-feature-icon svg {
-  width: 32px;
-  height: 32px;
-  color: var(--gobid-green);
+  width: 30px;
+  height: 30px;
+  color: #60a5fa;
 }
 
 @media (max-width: 768px) {
@@ -2114,23 +2121,22 @@ onUnmounted(() => {
 }
 
 .btn-branch-primary {
-  background-color: var(--gobid-green);
-  color: white;
+  background-color: #3e6ae1;
+  color: #ffffff;
   border: none;
-  padding: 1rem 2rem;
-  border-radius: 8px;
-  font-weight: 700;
-  font-size: 1rem;
+  padding: 0.95rem 2rem;
+  border-radius: 4px;
+  font-weight: 500;
+  font-size: 0.9rem;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: background-color 0.2s ease, transform 0.15s ease;
   display: inline-block;
   text-decoration: none;
 }
 
 .btn-branch-primary:hover {
-  background-color: #008c44;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 166, 81, 0.4);
+  background-color: #3457b1;
+  transform: translateY(-1px);
 }
 
 .branch-image {
@@ -2144,9 +2150,9 @@ onUnmounted(() => {
   width: 100%;
   max-width: 400px;
   height: 300px;
-  background: linear-gradient(135deg, rgba(0, 166, 81, 0.1) 0%, rgba(0, 0, 0, 0.3) 100%);
-  border: 2px dashed rgba(255, 255, 255, 0.2);
-  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(62, 106, 225, 0.12) 0%, rgba(23, 26, 32, 0.6) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -2155,9 +2161,9 @@ onUnmounted(() => {
 }
 
 .branch-car-icon {
-  width: 80px;
-  height: 80px;
-  color: var(--gobid-green);
+  width: 72px;
+  height: 72px;
+  color: #60a5fa;
 }
 
 .branch-placeholder p {
@@ -2183,15 +2189,20 @@ onUnmounted(() => {
 }
 
 .search-section-title {
-  font-size: 1.5rem;
+  font-size: clamp(1.5rem, 3vw, 2rem);
   font-weight: 600;
-  color: white;
-  margin-bottom: 1.25rem;
+  letter-spacing: -0.02em;
+  color: #171a20;
+  margin-bottom: 1.5rem;
+}
+
+.dark .search-section-title {
+  color: #f3f4f6;
 }
 
 .search-bar-form {
   display: flex;
-  gap: 1rem;
+  gap: 0.75rem;
   width: 100%;
   max-width: 1100px;
   align-items: center;
@@ -2206,14 +2217,20 @@ onUnmounted(() => {
 
 .search-input {
   width: 100%;
-  padding: 0.75rem 3rem 0.75rem 1.25rem;
-  border: none;
+  padding: 0.85rem 3rem 0.85rem 1.15rem;
+  border: 1px solid transparent;
   border-radius: 4px;
-  font-size: 1rem;
+  font-size: 0.95rem;
   color: #171a20;
-  background-color: #ffffff;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  background-color: #f4f4f4;
+  box-shadow: none;
   outline: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.search-input:focus {
+  border-color: #393c41;
+  background-color: #f4f4f4;
 }
 
 .search-icon-btn {
@@ -2221,66 +2238,70 @@ onUnmounted(() => {
   right: 12px;
   background: none;
   border: none;
-  color: var(--gobid-green);
+  color: #393c41;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 4px;
-  transition: transform 0.2s;
+  transition: color 0.2s, transform 0.2s;
 }
 
 .search-icon-btn:hover {
-  transform: scale(1.1);
+  color: #3e6ae1;
+  transform: scale(1.06);
 }
 
 .btn-advanced-search {
-  background-color: transparent;
-  color: white;
-  border: 1px solid white;
+  background-color: #3e6ae1;
+  color: #ffffff;
+  border: none;
   border-radius: 4px;
-  padding: 0.75rem 1.5rem;
-  font-size: 0.9rem;
+  padding: 0.85rem 1.75rem;
+  font-size: 0.875rem;
   font-weight: 500;
-  transition: background-color 0.2s, color 0.2s;
+  transition: background-color 0.2s ease;
   cursor: pointer;
+  text-decoration: none;
 }
 
 .btn-advanced-search:hover {
-  background-color: white;
-  color: var(--gobid-green);
+  background-color: #3457b1;
+  color: #ffffff;
 }
 
 .quick-categories {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: 0.5rem;
   align-items: center;
-  margin-top: 1.5rem;
+  margin-top: 1.25rem;
 }
 
 .quick-categories-label {
-  font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.8125rem;
+  color: #5c5e62;
   font-weight: 500;
   margin-right: 0.25rem;
 }
 
 .quick-cat-btn {
-  background-color: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
-  padding: 0.4rem 1rem;
-  border-radius: 20px;
-  font-size: 0.82rem;
+  background-color: #f4f4f4;
+  color: #171a20;
+  border: 1px solid #e2e4e8;
+  padding: 0.45rem 0.95rem;
+  border-radius: 4px;
+  font-size: 0.8125rem;
   font-weight: 500;
   transition: all 0.2s ease;
   text-decoration: none;
 }
 
 .quick-cat-btn:hover {
-  background-color: #ffffff;
-  color: #1a56db;
-  transform: translateY(-1px);
+  background-color: #eaeaea;
+  border-color: #171a20;
+  color: #171a20;
+  transform: none;
 }
 
 /* Vehicle Quick Filters */
@@ -2290,46 +2311,51 @@ onUnmounted(() => {
   gap: 0.75rem;
   align-items: center;
   margin-top: 1rem;
-  padding: 1rem;
-  background: rgba(255, 255, 255, 0.08);
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 0.85rem 1rem;
+  background: #fafafa;
+  border-radius: 4px;
+  border: 1px solid #e2e4e8;
+}
+
+.dark .vehicle-quick-filters {
+  background: #161b22;
+  border-color: #30363d;
 }
 
 .filter-label {
-  font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.8);
-  font-weight: 600;
-  margin-right: 0.5rem;
+  font-size: 0.8125rem;
+  color: #5c5e62;
+  font-weight: 500;
+  margin-right: 0.25rem;
 }
 
 .quick-filter-select {
-  padding: 0.5rem 0.85rem;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid #d4d7dc;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #171a20;
   font-size: 0.85rem;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: border-color 0.2s ease;
   outline: none;
-  min-width: 140px;
+  min-width: 150px;
 }
 
 .quick-filter-select:hover {
-  background: rgba(255, 255, 255, 0.15);
-  border-color: rgba(255, 255, 255, 0.4);
+  background: #f4f4f4;
+  border-color: #171a20;
 }
 
 .quick-filter-select:focus {
-  border-color: #ffffff;
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.15);
+  border-color: #3e6ae1;
+  box-shadow: none;
 }
 
 .quick-filter-select option {
-  background: #1a1a2e;
-  color: #ffffff;
+  background: #ffffff;
+  color: #171a20;
 }
 
 .clear-filters-btn {
@@ -3225,15 +3251,15 @@ onUnmounted(() => {
   }
 }
 
-/* ─── Newsletter Section (GoBid Green Style) ─── */
+/* ─── Newsletter Section (Clean Architectural Tesla Style) ─── */
 .newsletter-section {
-  padding: clamp(50px, 6vw, 75px) 1.5rem;
-  background: var(--gobid-green);
+  padding: clamp(56px, 6vw, 84px) 1.5rem;
+  background: #171a20;
   color: #ffffff;
   text-align: center;
   position: relative;
   overflow: hidden;
-  border-top: 3px solid var(--gobid-yellow);
+  border-top: 1px solid #2a2d36;
 }
 
 .newsletter-section::before {
@@ -3282,18 +3308,18 @@ onUnmounted(() => {
 .newsletter-input-group {
   display: flex;
   gap: 0.5rem;
-  background: rgba(255, 255, 255, 0.2);
-  border: 2px solid rgba(255, 255, 255, 0.3);
-  border-radius: 50px;
-  padding: 6px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
-  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  padding: 5px;
+  box-shadow: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .newsletter-input-group:focus-within {
-  border-color: rgba(255, 255, 255, 0.6);
-  background: rgba(255, 255, 255, 0.3);
-  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.2), 0 4px 14px rgba(0, 0, 0, 0.15);
+  border-color: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: none;
 }
 
 .newsletter-input {
@@ -3301,38 +3327,38 @@ onUnmounted(() => {
   background: transparent;
   border: none;
   outline: none;
-  padding: 0.75rem 1.5rem;
+  padding: 0.75rem 1.15rem;
   color: #ffffff;
-  font-size: 0.95rem;
-  font-weight: 500;
+  font-size: 0.92rem;
+  font-weight: 400;
 }
 
 .newsletter-input::placeholder {
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(255, 255, 255, 0.55);
 }
 
 .btn-newsletter-submit {
-  background-color: var(--gobid-black);
+  background-color: #3e6ae1;
   color: #ffffff;
   border: none;
-  padding: 0.75rem 2rem;
-  border-radius: 50px;
-  font-weight: 600;
-  font-size: 0.9rem;
+  padding: 0.75rem 1.75rem;
+  border-radius: 4px;
+  font-weight: 500;
+  font-size: 0.875rem;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: background-color 0.2s ease;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   white-space: nowrap;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  box-shadow: none;
 }
 
 .btn-newsletter-submit:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
-  background-color: #333;
+  transform: none;
+  box-shadow: none;
+  background-color: #3457b1;
 }
 
 .btn-newsletter-submit:disabled {

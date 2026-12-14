@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <div class="live-auctions-container">
     <!-- Live Auctions Banner -->
     <section class="live-banner">
@@ -299,7 +299,7 @@ onUnmounted(() => {
 
 /* Live Banner */
 .live-banner {
-  background: linear-gradient(135deg, var(--gobid-green) 0%, #008c44 100%);
+  background: linear-gradient(135deg, var(--btn-primary-bg) 0%, #3457b1 100%);
   padding: 4rem 1.5rem;
   text-align: center;
   color: white;
@@ -441,7 +441,7 @@ onUnmounted(() => {
   display: block;
   font-size: 1.25rem;
   font-weight: 800;
-  color: var(--gobid-green);
+  color: var(--btn-primary-bg);
 }
 
 .countdown-label {
@@ -501,12 +501,12 @@ onUnmounted(() => {
 }
 
 .tab-btn:hover {
-  color: var(--gobid-green);
+  color: var(--btn-primary-bg);
 }
 
 .tab-btn.active {
-  color: var(--gobid-green);
-  border-bottom-color: var(--gobid-green);
+  color: var(--btn-primary-bg);
+  border-bottom-color: var(--btn-primary-bg);
 }
 
 .tab-count {
@@ -516,7 +516,7 @@ onUnmounted(() => {
 }
 
 .tab-btn.active .tab-count {
-  background: var(--gobid-green);
+  background: var(--btn-primary-bg);
   color: white;
   border-radius: 50%;
   width: 24px;
@@ -630,7 +630,7 @@ onUnmounted(() => {
 .feature-icon {
   width: 56px;
   height: 56px;
-  background: var(--gobid-green);
+  background: var(--btn-primary-bg);
   color: white;
   border-radius: 50%;
   display: flex;
@@ -667,7 +667,7 @@ onUnmounted(() => {
   width: 48px;
   height: 48px;
   border: 4px solid #f3f4f6;
-  border-top-color: var(--gobid-green);
+  border-top-color: var(--btn-primary-bg);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
   margin: 0 auto 1rem;
@@ -712,26 +712,26 @@ onUnmounted(() => {
 
 .btn-catalogue-outline {
   background: transparent;
-  color: var(--gobid-green);
-  border: 2px solid var(--gobid-green);
+  color: var(--btn-primary-bg);
+  border: 2px solid var(--btn-primary-bg);
   flex: 1;
 }
 
 .btn-catalogue-outline:hover {
-  background: var(--gobid-green);
+  background: var(--btn-primary-bg);
   color: white;
 }
 
 .btn-join-auction {
-  background: var(--gobid-green);
+  background: var(--btn-primary-bg);
   color: white;
   flex: 1;
 }
 
 .btn-join-auction:hover {
-  background: #008c44;
+  background: #3457b1;
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 166, 81, 0.3);
+  box-shadow: 0 4px 12px rgba(62, 106, 225, 0.3);
 }
 
 .btn-catalogue-small {
@@ -787,7 +787,7 @@ onUnmounted(() => {
   }
 
   .tab-btn.active {
-    border-bottom-color: var(--gobid-green);
+    border-bottom-color: var(--btn-primary-bg);
   }
 
   .auction-card {

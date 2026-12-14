@@ -1,39 +1,15 @@
 <template>
   <div class="auth-container">
-    <div class="auth-split">
-      <!-- Left decorative panel -->
-      <div class="auth-visual">
-        <div class="auth-visual-content">
-          <h2>Junte-se à Prime Auction.</h2>
-          <p>Crie a sua conta gratuitamente e comece a participar nos melhores leilões de Moçambique hoje mesmo.</p>
-          <div class="visual-badges">
-            <span class="v-badge">
-              <Check :size="16" class="v-badge-icon" />
-              Registo gratuito
-            </span>
-            <span class="v-badge">
-              <Zap :size="16" class="v-badge-icon" />
-              Lances em tempo real
-            </span>
-            <span class="v-badge">
-              <ArrowDownToLine :size="16" class="v-badge-icon" />
-              Leilões exclusivos
-            </span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Right: Form -->
+    <div class="auth-tesla-shell">
+      <!-- Left: Form (Tesla "Dados do condutor" style) -->
       <div class="auth-form-side">
         <div class="auth-form-wrap animate-fade-in">
-
-
           <h1 class="auth-title">Criar conta</h1>
           <p class="auth-subtitle">Já tem conta? <router-link to="/login">Iniciar sessão</router-link></p>
 
           <form @submit.prevent="handleRegister" class="auth-form">
             <div class="form-group">
-              <label class="form-label" for="name">Nome Completo</label>
+              <label class="form-label" for="name">Nome completo</label>
               <input
                 type="text"
                 id="name"
@@ -44,8 +20,9 @@
                 required
               />
             </div>
+
             <div class="form-group">
-              <label class="form-label" for="email">Email</label>
+              <label class="form-label" for="email">Endereço de e-mail</label>
               <input
                 type="email"
                 id="email"
@@ -56,6 +33,7 @@
                 required
               />
             </div>
+
             <div class="form-group">
               <label class="form-label" for="password">Senha</label>
               <div class="input-wrapper">
@@ -87,7 +65,11 @@
               </div>
             </div>
 
-            <button type="submit" class="btn btn-primary btn-pill submit-btn" :disabled="loading">
+            <p class="terms-note">
+              Ao registar-se, aceita os nossos Termos de Utilização e Política de Privacidade.
+            </p>
+
+            <button type="submit" class="btn btn-primary submit-btn" :disabled="loading">
               <span v-if="loading" class="btn-spinner"></span>
               {{ loading ? 'A criar conta...' : 'Criar conta grátis' }}
             </button>
@@ -96,8 +78,8 @@
               <span>ou registe-se com</span>
             </div>
 
-            <button @click="handleGoogleLogin" class="btn btn-google">
-              <svg viewBox="0 0 24 24" width="20" height="20">
+            <button type="button" @click="handleGoogleLogin" class="btn btn-google">
+              <svg viewBox="0 0 24 24" width="18" height="18">
                 <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
                 <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
                 <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
@@ -105,11 +87,27 @@
               </svg>
               Continuar com Google
             </button>
-
-            <p class="terms-note">
-              Ao registar-se, aceita os nossos Termos de Utilização e Política de Privacidade.
-            </p>
           </form>
+        </div>
+      </div>
+
+      <!-- Right: Clean automotive showcase -->
+      <div class="auth-visual">
+        <div class="auth-visual-frame">
+          <img
+            src="https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=1200&q=85"
+            alt="Prime Auction — Registo"
+            class="auth-car-img"
+          />
+          <div class="auth-visual-caption">
+            <h2>Junte-se à Prime Auction.</h2>
+            <p>Crie a sua conta gratuitamente e comece a participar nos melhores leilões de Moçambique hoje mesmo.</p>
+            <div class="visual-badges">
+              <span class="v-badge"><Check :size="14" /> Registo gratuito</span>
+              <span class="v-badge"><Zap :size="14" /> Lances em tempo real</span>
+              <span class="v-badge"><ArrowDownToLine :size="14" /> Leilões exclusivos</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -186,143 +184,118 @@ onMounted(() => {
 </script>
 
 <style scoped>
-/* ── Container ── */
+/* ── Container (Tesla "Dados do condutor" layout) ── */
 .auth-container {
   min-height: 100svh;
-  display: flex;
-}
-
-.auth-split {
-  display: flex;
-  width: 100%;
-  min-height: 100svh;
-}
-
-/* ── Left Visual Panel ── */
-.auth-visual {
-  flex: 1;
-  background:
-    linear-gradient(135deg, rgba(15,25,65,0.9) 0%, rgba(40,15,65,0.92) 100%),
-    url('https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=1200&q=80');
-  background-size: cover;
-  background-position: center;
-  display: flex;
-  align-items: flex-end;
-  padding: 3rem;
-  color: white;
-}
-
-.auth-visual-content h2 {
-  font-size: 2rem;
-  font-weight: 700;
-  color: white;
-  margin-bottom: 1rem;
-  line-height: 1.2;
-}
-
-.auth-visual-content p {
-  font-size: 0.95rem;
-  color: rgba(255,255,255,0.72);
-  line-height: 1.7;
-  margin-bottom: 2rem;
-}
-
-.visual-badges {
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-}
-
-.v-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  background: rgba(255,255,255,0.1);
-  border: 1px solid rgba(255,255,255,0.18);
-  backdrop-filter: blur(4px);
-  color: white;
-  padding: 0.45rem 0.875rem;
-  border-radius: 20px;
-  font-size: 0.8rem;
-  font-weight: 500;
-  width: fit-content;
-}
-
-.v-badge-icon {
-  width: 16px;
-  height: 16px;
-  stroke-width: 2;
-}
-
-/* ── Right Form Panel ── */
-.auth-form-side {
-  width: 100%;
-  max-width: 500px;
+  background-color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 2rem 2.5rem;
-  background: white;
-  overflow-y: auto;
+  padding: calc(var(--navbar-height, 56px) + 2.5rem) 2rem 3.5rem;
+}
+
+.dark .auth-container {
+  background-color: #0d0f12;
+}
+
+.auth-tesla-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+  gap: 4.5rem;
+  align-items: center;
+  width: 100%;
+  max-width: 1120px;
+}
+
+/* ── Left Form Panel ── */
+.auth-form-side {
+  width: 100%;
 }
 
 .auth-form-wrap {
   width: 100%;
-  padding: 1rem 0;
-}
-
-.auth-logo {
-  margin-bottom: 2rem;
-  display: flex;
-}
-
-.auth-logo-img {
-  height: 48px;
-  width: auto;
-  object-fit: contain;
 }
 
 .auth-title {
-  font-size: 2rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  margin-bottom: 0.5rem;
+  font-size: clamp(1.85rem, 3vw, 2.25rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: #171a20;
+  margin-bottom: 0.45rem;
+}
+
+.dark .auth-title {
+  color: #f3f4f6;
 }
 
 .auth-subtitle {
   font-size: 0.875rem;
-  color: var(--text-light);
+  color: #5c5e62;
   margin-bottom: 2rem;
 }
 
 .auth-subtitle a {
-  color: var(--btn-primary-bg);
+  color: #171a20;
   font-weight: 600;
-  text-decoration: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.dark .auth-subtitle a {
+  color: #60a5fa;
 }
 
 .auth-subtitle a:hover {
-  text-decoration: underline;
+  color: #3e6ae1;
 }
 
-/* ── Password Toggle ── */
+.form-label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #5c5e62;
+  margin-bottom: 0.45rem;
+}
+
+.form-input {
+  width: 100%;
+  padding: 0.78rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background-color: #f4f4f4;
+  color: #171a20;
+  font-size: 0.9375rem;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.form-input:hover {
+  background-color: #ececec;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #393c41;
+  background-color: #f4f4f4;
+  box-shadow: none;
+}
+
 .input-wrapper {
   position: relative;
 }
 
 .input-wrapper .form-input {
-  padding-right: 3rem;
+  padding-right: 2.75rem;
 }
 
 .toggle-pass {
   position: absolute;
-  right: 0.875rem;
+  right: 0.85rem;
   top: 50%;
   transform: translateY(-50%);
   background: none;
   border: none;
   cursor: pointer;
-  color: var(--text-light);
+  color: #5c5e62;
   display: flex;
   align-items: center;
   padding: 0;
@@ -330,7 +303,7 @@ onMounted(() => {
 }
 
 .toggle-pass:hover {
-  color: var(--text-primary);
+  color: #171a20;
 }
 
 /* ── Password Strength ── */
@@ -343,21 +316,21 @@ onMounted(() => {
 
 .strength-bar {
   flex-grow: 1;
-  height: 4px;
-  background-color: #e5e7eb;
-  border-radius: 4px;
+  height: 3px;
+  background-color: #e2e4e8;
+  border-radius: 2px;
   overflow: hidden;
 }
 
 .strength-fill {
   height: 100%;
-  border-radius: 4px;
+  border-radius: 2px;
   transition: width 0.3s ease, background-color 0.3s ease;
 }
 
 .strength-fill.weak   { background-color: var(--danger-color); }
-.strength-fill.medium { background-color: #ff9800; }
-.strength-fill.strong { background-color: #4caf50; }
+.strength-fill.medium { background-color: #f59e0b; }
+.strength-fill.strong { background-color: #16a34a; }
 
 .strength-label {
   font-size: 0.72rem;
@@ -366,40 +339,42 @@ onMounted(() => {
 }
 
 .strength-label.weak   { color: var(--danger-color); }
-.strength-label.medium { color: #e65100; }
-.strength-label.strong { color: #2e7d32; }
+.strength-label.medium { color: #b45309; }
+.strength-label.strong { color: #15803d; }
 
-/* ── Error ── */
-.error-msg {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--danger-color);
-  font-size: 0.875rem;
-  margin-bottom: 1rem;
-  padding: 0.75rem 1rem;
-  background-color: #fdecea;
-  border-radius: var(--radius-md);
+.terms-note {
+  margin: 0.5rem 0 1.25rem;
+  font-size: 0.75rem;
+  color: #5c5e62;
+  text-align: left;
+  line-height: 1.5;
 }
 
-/* ── Submit ── */
 .submit-btn {
   width: 100%;
-  padding: 0.875rem;
-  font-size: 1rem;
-  font-weight: 600;
-  margin-top: 0.5rem;
+  padding: 0.82rem 1.5rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  background-color: #3e6ae1;
+  color: #ffffff;
+  border-radius: 4px;
+  border: none;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
+  transition: background-color 0.2s ease;
+}
+
+.submit-btn:hover:not(:disabled) {
+  background-color: #3457b1;
 }
 
 .btn-spinner {
   width: 16px;
   height: 16px;
-  border: 2px solid rgba(255,255,255,0.3);
-  border-top-color: white;
+  border: 2px solid rgba(255,255,255,0.35);
+  border-top-color: #ffffff;
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
   flex-shrink: 0;
@@ -407,13 +382,12 @@ onMounted(() => {
 
 @keyframes spin { to { transform: rotate(360deg); } }
 
-/* ── Divider ── */
 .divider {
   display: flex;
   align-items: center;
-  margin: 1.5rem 0;
-  color: var(--text-light);
-  font-size: 0.875rem;
+  margin: 1.25rem 0;
+  color: #5c5e62;
+  font-size: 0.8rem;
 }
 
 .divider::before,
@@ -421,61 +395,126 @@ onMounted(() => {
   content: '';
   flex: 1;
   height: 1px;
-  background: #e5e7eb;
+  background: #e2e4e8;
 }
 
 .divider span {
-  padding: 0 1rem;
+  padding: 0 0.85rem;
 }
 
-/* ── Google Button ── */
 .btn-google {
   width: 100%;
-  padding: 0.875rem;
-  background: white;
-  border: 1px solid #e5e7eb;
-  border-radius: 50px;
-  color: #374151;
-  font-weight: 600;
+  padding: 0.78rem 1.25rem;
+  background: #f4f4f4;
+  border: 1px solid #e2e4e8;
+  border-radius: 4px;
+  color: #171a20;
+  font-weight: 500;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
+  gap: 0.65rem;
   cursor: pointer;
-  transition: all 0.2s;
-  font-size: 0.95rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  font-size: 0.875rem;
 }
 
 .btn-google:hover {
-  background: #f9fafb;
-  border-color: #d1d5db;
-  transform: translateY(-1px);
+  background: #eaeaea;
+  border-color: #cfd2d8;
 }
 
-.btn-google:active {
-  transform: translateY(0);
+.dark .btn-google {
+  background: #161b22;
+  border-color: #30363d;
+  color: #f3f4f6;
 }
 
-/* ── Terms ── */
-.terms-note {
-  margin-top: 1rem;
-  font-size: 0.75rem;
-  color: var(--text-light);
-  text-align: center;
+/* ── Right Clean Visual Panel ── */
+.auth-visual {
+  width: 100%;
+}
+
+.auth-visual-frame {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #f4f4f4;
+}
+
+.auth-car-img {
+  display: block;
+  width: 100%;
+  height: 460px;
+  object-fit: cover;
+}
+
+.auth-visual-caption {
+  padding: 1.5rem 1.75rem;
+  background: #f4f4f4;
+  border-top: 1px solid #e2e4e8;
+}
+
+.dark .auth-visual-caption {
+  background: #161b22;
+  border-top-color: #30363d;
+}
+
+.auth-visual-caption h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #171a20;
+  margin-bottom: 0.35rem;
+}
+
+.auth-visual-caption p {
+  font-size: 0.875rem;
+  color: #5c5e62;
+  margin-bottom: 1rem;
   line-height: 1.5;
 }
 
+.visual-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.v-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: #ffffff;
+  border: 1px solid #e2e4e8;
+  color: #171a20;
+  padding: 0.35rem 0.7rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.dark .v-badge {
+  background: #0d0f12;
+  border-color: #30363d;
+  color: #e5e7eb;
+}
+
 /* ── Mobile ── */
-@media (max-width: 768px) {
+@media (max-width: 900px) {
+  .auth-tesla-shell {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    max-width: 460px;
+  }
+
   .auth-visual {
     display: none;
   }
 
-  .auth-form-side {
-    max-width: 100%;
-    padding: 1.5rem 1.25rem;
-    padding-top: 5rem;
+  .auth-container {
     align-items: flex-start;
+    padding: calc(var(--navbar-height, 56px) + 2rem) 1.25rem 3rem;
   }
 }
 </style>

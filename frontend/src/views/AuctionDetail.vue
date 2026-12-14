@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <div v-if="auction" class="auction-detail-container">
     <div class="split-layout">
       <!-- Left: Image side (Gallery) -->
@@ -2549,8 +2549,8 @@ onUnmounted(() => {
   gap: 1rem;
   margin-bottom: 1.5rem;
   padding: 1rem;
-  background: linear-gradient(135deg, rgba(0, 166, 81, 0.05) 0%, rgba(0, 0, 0, 0.02) 100%);
-  border: 1px solid rgba(0, 166, 81, 0.2);
+  background: linear-gradient(135deg, rgba(62, 106, 225, 0.05) 0%, rgba(0, 0, 0, 0.02) 100%);
+  border: 1px solid rgba(62, 106, 225, 0.2);
   border-radius: 12px;
 }
 
@@ -2579,9 +2579,9 @@ onUnmounted(() => {
   margin-bottom: 1.5rem;
   padding: 1.25rem;
   background: #ffffff;
-  border: 2px solid var(--gobid-green);
+  border: 2px solid var(--btn-primary-bg);
   border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0, 166, 81, 0.1);
+  box-shadow: 0 4px 12px rgba(62, 106, 225, 0.1);
 }
 
 .bidding-info-header {
@@ -2610,7 +2610,7 @@ onUnmounted(() => {
 .lot-number {
   font-size: 1.1rem;
   font-weight: 800;
-  color: var(--gobid-green);
+  color: var(--btn-primary-bg);
 }
 
 .auction-date {
@@ -2625,7 +2625,7 @@ onUnmounted(() => {
 .date-icon {
   width: 16px;
   height: 16px;
-  color: var(--gobid-green);
+  color: var(--btn-primary-bg);
 }
 
 .bidding-info-grid {
@@ -2659,7 +2659,7 @@ onUnmounted(() => {
 }
 
 .bid-value.asking-bid {
-  color: var(--gobid-green);
+  color: var(--btn-primary-bg);
 }
 
 .bid-value.highest-bid {
@@ -2685,20 +2685,20 @@ onUnmounted(() => {
   gap: 0.5rem;
   padding: 0.875rem 1rem;
   background: transparent;
-  border: 2px solid var(--gobid-green);
+  border: 2px solid var(--btn-primary-bg);
   border-radius: 8px;
   font-weight: 600;
   font-size: 0.85rem;
-  color: var(--gobid-green);
+  color: var(--btn-primary-bg);
   cursor: pointer;
   transition: all 0.3s ease;
 }
 
 .btn-action:hover {
-  background: var(--gobid-green);
+  background: var(--btn-primary-bg);
   color: white;
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 166, 81, 0.3);
+  box-shadow: 0 4px 12px rgba(62, 106, 225, 0.3);
 }
 
 .action-icon {
@@ -2714,7 +2714,7 @@ onUnmounted(() => {
 }
 
 .btn-login {
-  background: var(--gobid-green);
+  background: var(--btn-primary-bg);
   color: white;
   border: none;
   padding: 0.625rem 1.25rem;
@@ -2726,13 +2726,13 @@ onUnmounted(() => {
 }
 
 .btn-login:hover {
-  background: #008c44;
+  background: #3457b1;
 }
 
 .btn-signup {
   background: transparent;
-  color: var(--gobid-green);
-  border: 2px solid var(--gobid-green);
+  color: var(--btn-primary-bg);
+  border: 2px solid var(--btn-primary-bg);
   padding: 0.625rem 1.25rem;
   border-radius: 6px;
   font-weight: 600;
@@ -2742,7 +2742,7 @@ onUnmounted(() => {
 }
 
 .btn-signup:hover {
-  background: var(--gobid-green);
+  background: var(--btn-primary-bg);
   color: white;
 }
 
@@ -2779,7 +2779,7 @@ onUnmounted(() => {
 }
 
 .calc-value.highlight {
-  color: var(--gobid-green);
+  color: var(--btn-primary-bg);
   font-size: 1.1rem;
 }
 
@@ -2799,7 +2799,7 @@ onUnmounted(() => {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: var(--gobid-green);
+  background: var(--btn-primary-bg);
   color: white;
   display: flex;
   align-items: center;
@@ -4628,7 +4628,7 @@ onUnmounted(() => {
 
 /* ─── GoBid Style Auction Detail ─── */
 .auction-status-bar {
-  background: var(--gobid-green);
+  background: var(--btn-primary-bg);
   color: white;
   padding: 0.75rem 1rem;
   border-radius: 4px;
@@ -4676,8 +4676,8 @@ onUnmounted(() => {
 }
 
 .yellow-header {
-  background: var(--gobid-yellow);
-  color: #171a20;
+  background: #171a20;
+  color: #ffffff;
 }
 
 .card-body {
@@ -4757,7 +4757,7 @@ onUnmounted(() => {
 }
 
 .bid-value.asking-bid {
-  color: var(--gobid-green);
+  color: var(--btn-primary-bg);
 }
 
 .bid-value.highest-bid {
@@ -4792,7 +4792,7 @@ onUnmounted(() => {
 }
 
 .btn-login {
-  background: var(--gobid-green);
+  background: var(--btn-primary-bg);
   color: white;
   border: none;
   padding: 0.625rem 1.25rem;
@@ -4804,13 +4804,13 @@ onUnmounted(() => {
 }
 
 .btn-login:hover {
-  background: #008c44;
+  background: #3457b1;
 }
 
 .btn-signup {
   background: transparent;
-  color: var(--gobid-green);
-  border: 2px solid var(--gobid-green);
+  color: var(--btn-primary-bg);
+  border: 2px solid var(--btn-primary-bg);
   padding: 0.625rem 1.25rem;
   border-radius: 6px;
   font-weight: 600;
@@ -4820,15 +4820,15 @@ onUnmounted(() => {
 }
 
 .btn-signup:hover {
-  background: var(--gobid-green);
+  background: var(--btn-primary-bg);
   color: white;
 }
 
 .btn-bid-calculator {
   width: 100%;
   background: transparent;
-  color: var(--gobid-green);
-  border: 2px solid var(--gobid-green);
+  color: var(--btn-primary-bg);
+  border: 2px solid var(--btn-primary-bg);
   padding: 0.75rem 1rem;
   border-radius: 6px;
   font-weight: 600;
@@ -4838,7 +4838,7 @@ onUnmounted(() => {
 }
 
 .btn-bid-calculator:hover {
-  background: var(--gobid-green);
+  background: var(--btn-primary-bg);
   color: white;
 }
 
@@ -4920,7 +4920,7 @@ onUnmounted(() => {
 .coming-up-price {
   font-size: 0.85rem;
   font-weight: 700;
-  color: var(--gobid-green);
+  color: var(--btn-primary-bg);
   margin-bottom: 0.5rem;
 }
 

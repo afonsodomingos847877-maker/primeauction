@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <div class="contact-container">
     <!-- Contact Banner -->
     <section class="contact-banner">
@@ -170,10 +170,10 @@ const filteredProvinces = computed(() => {
 
 /* Contact Banner */
 .contact-banner {
-  background-color: var(--gobid-green);
-  padding: 3rem 1.5rem;
+  background-color: #171a20;
+  padding: 4.5rem 1.5rem 3.5rem;
   text-align: center;
-  color: white;
+  color: #ffffff;
 }
 
 .contact-title {
@@ -218,7 +218,7 @@ const filteredProvinces = computed(() => {
 .contact-icon {
   width: 48px;
   height: 48px;
-  background: var(--gobid-green);
+  background: var(--btn-primary-bg);
   color: white;
   border-radius: 12px;
   display: flex;
@@ -240,14 +240,14 @@ const filteredProvinces = computed(() => {
 }
 
 .contact-link {
-  color: var(--gobid-green);
+  color: var(--btn-primary-bg);
   text-decoration: none;
   font-weight: 500;
   transition: color 0.2s;
 }
 
 .contact-link:hover {
-  color: #008c44;
+  color: #3457b1;
   text-decoration: underline;
 }
 
@@ -287,14 +287,14 @@ const filteredProvinces = computed(() => {
 }
 
 .province-btn:hover {
-  border-color: var(--gobid-green);
-  color: var(--gobid-green);
+  border-color: var(--btn-primary-bg);
+  color: var(--btn-primary-bg);
 }
 
 .province-btn.active {
-  background: var(--gobid-green);
+  background: var(--btn-primary-bg);
   color: white;
-  border-color: var(--gobid-green);
+  border-color: var(--btn-primary-bg);
 }
 
 .branch-listings {
@@ -312,7 +312,7 @@ const filteredProvinces = computed(() => {
   margin-bottom: 1.5rem;
   color: #171a20;
   padding-bottom: 0.75rem;
-  border-bottom: 2px solid var(--gobid-green);
+  border-bottom: 2px solid var(--btn-primary-bg);
 }
 
 .branch-cards {
@@ -383,7 +383,7 @@ const filteredProvinces = computed(() => {
 .phone-icon {
   width: 16px;
   height: 16px;
-  color: var(--gobid-green);
+  color: var(--btn-primary-bg);
 }
 
 .btn-map {
@@ -392,18 +392,18 @@ const filteredProvinces = computed(() => {
   gap: 0.5rem;
   padding: 0.5rem 1rem;
   background: transparent;
-  border: 1px solid var(--gobid-green);
+  border: 1px solid var(--btn-primary-bg);
   border-radius: 6px;
   font-size: 0.8rem;
   font-weight: 600;
-  color: var(--gobid-green);
+  color: var(--btn-primary-bg);
   text-decoration: none;
   cursor: pointer;
   transition: all 0.3s ease;
 }
 
 .btn-map:hover {
-  background: var(--gobid-green);
+  background: var(--btn-primary-bg);
   color: white;
 }
 

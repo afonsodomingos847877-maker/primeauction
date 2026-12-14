@@ -68,14 +68,14 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #3e6ae1 0%, #1a56db 60%, #6c3fc5 100%);
+  background: #3e6ae1;
   border-radius: 100px;
   border: 2px solid #111318;
   transition: background 0.3s ease;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #5b84f5 0%, #3e6ae1 60%, #8b5cf6 100%);
+  background: #5b84f5;
 }
 
 ::-webkit-scrollbar-corner {

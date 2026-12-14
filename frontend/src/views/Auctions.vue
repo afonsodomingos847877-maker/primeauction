@@ -246,38 +246,49 @@
           v-for="auction in auctions"
           :key="auction.id"
           v-reveal
-          class="card auction-card"
+          class="auction-card"
           @click="goToAuction(auction._id)"
         >
-          <div class="card-img-wrapper">
-            <img :src="getCardImageUrl(auction.imageUrl)" :alt="auction.title" class="card-img" loading="lazy" decoding="async" />
-            <div class="card-status" :class="auction.status">
+          <img
+            :src="getCardImageUrl(auction.imageUrl)"
+            :alt="auction.title"
+            class="card-img"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="card-scrim"></div>
+
+          <div class="card-top-meta">
+            <span class="card-status" :class="auction.status">
               {{ auction.status === 'active' ? 'Activo' : (auction.status === 'upcoming' ? 'Agendado' : 'Terminado') }}
-            </div>
-            <div class="card-location-tag">
-              <MapPin :size="12" style="vertical-align:-2px" /> {{ auction.location || 'Maputo' }}
-            </div>
+            </span>
+            <span class="card-location-tag">
+              <MapPin :size="12" /> {{ auction.location || 'Maputo' }}
+            </span>
           </div>
-          <div class="card-content">
+
+          <div class="card-overlay-bottom">
             <h3 class="auction-title">{{ auction.title }}</h3>
-            <p class="auction-description">{{ auction.description?.slice(0, 80) }}{{ auction.description?.length > 80 ? '…' : '' }}</p>
-            <div class="card-footer">
-              <div class="price-col">
-                <span class="price-label">{{ auction.status === 'upcoming' ? 'Preço inicial' : 'Lance actual' }}</span>
-                <span class="price-value">{{ formatCurrency(auction.status === 'upcoming' ? auction.startingPrice : auction.currentPrice) }}</span>
-                <span v-if="auction.applyTax !== false" style="display: block; font-size: 10.5px; color: #0284c7; font-weight: 600; margin-top: 1px;">
-                  {{ auction.taxInclusive ? 'IVA (' + (auction.taxRate || 15) + '%) incl.' : '+ ' + (auction.taxRate || 15) + '% IVA' }}
-                </span>
-              </div>
-              <div class="time-col">
-                <span class="price-label">{{ auction.status === 'upcoming' ? 'Começa em' : (auction.status === 'active' ? 'Termina em' : 'Terminado') }}</span>
-                <span class="time-value" :class="{ 'time-urgent': isEndingSoon(auction) }" :style="{ color: auction.status === 'active' ? '#ef4444' : '#6b7280', fontWeight: '600' }">
-                  {{ auction.status === 'finished' ? 'Terminado' : getCountdownText(auction.status === 'upcoming' ? auction.startTime : auction.endTime) }}
-                </span>
-              </div>
-            </div>
-            <div class="card-cta">
-              <span class="cta-text">Ver Leilão <ArrowRight :size="14" style="vertical-align:-2px" /></span>
+            <p class="price-line">
+              {{ auction.status === 'upcoming' ? 'A partir de' : 'Lance actual:' }}
+              <strong>{{ formatCurrency(auction.status === 'upcoming' ? auction.startingPrice : auction.currentPrice) }}</strong>
+              <span v-if="auction.applyTax !== false" class="tax-tag">
+                · {{ auction.taxInclusive ? 'IVA incl.' : '+ IVA' }}
+              </span>
+            </p>
+            <p class="time-line" :class="{ 'time-urgent': isEndingSoon(auction) }">
+              {{ auction.status === 'finished'
+                ? 'Leilão terminado'
+                : (auction.status === 'upcoming' ? 'Começa em ' : 'Termina em ') + getCountdownText(auction.status === 'upcoming' ? auction.startTime : auction.endTime)
+              }}
+            </p>
+            <div class="card-actions">
+              <button type="button" class="btn-card-primary" @click.stop="goToAuction(auction._id)">
+                {{ auction.status === 'active' ? 'Licitar' : 'Ver Leilão' }}
+              </button>
+              <button type="button" class="btn-card-secondary" @click.stop="goToAuction(auction._id)">
+                Saber mais
+              </button>
             </div>
           </div>
         </div>
@@ -852,155 +863,204 @@ onUnmounted(() => {
 /* ─── Auction Grid ─── */
 .auction-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
   gap: 1.5rem;
 }
 
+/* ─── Tesla Showcase Photographic Card ─── */
 .auction-card {
+  position: relative;
+  height: 390px;
   cursor: pointer;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #171a20;
   display: flex;
   flex-direction: column;
-  border-radius: 12px;
-  overflow: hidden;
+  justify-content: space-between;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .auction-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 12px 32px rgba(0,0,0,0.12);
-}
-
-/* ─── Card Image ─── */
-.card-img-wrapper {
-  position: relative;
-  height: 210px;
-  overflow: hidden;
-  background-color: #eee;
+  transform: translateY(-3px);
+  box-shadow: 0 16px 36px rgba(23, 26, 32, 0.16);
 }
 
 .card-img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.5s ease;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 0;
 }
 
 .auction-card:hover .card-img {
-  transform: scale(1.05);
+  transform: scale(1.04);
+}
+
+.card-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    to bottom,
+    rgba(23, 26, 32, 0.38) 0%,
+    rgba(23, 26, 32, 0.05) 38%,
+    rgba(23, 26, 32, 0.72) 78%,
+    rgba(23, 26, 32, 0.9) 100%
+  );
+}
+
+.card-top-meta {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.15rem 1.25rem;
+  gap: 0.5rem;
 }
 
 .card-status {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  padding: 0.25rem 0.65rem;
-  border-radius: 20px;
-  font-size: 0.72rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 4px;
+  font-size: 0.7rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.06em;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 .card-status.active {
-  background-color: rgba(76, 175, 80, 0.9);
-  color: white;
+  background-color: rgba(62, 106, 225, 0.92);
+  color: #ffffff;
 }
 
 .card-status.upcoming {
-  background-color: rgba(255, 152, 0, 0.9);
-  color: white;
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #171a20;
 }
 
 .card-status.finished {
-  background-color: rgba(0,0,0,0.5);
-  color: white;
+  background-color: rgba(23, 26, 32, 0.72);
+  color: rgba(255, 255, 255, 0.85);
 }
 
-/* ─── Card Content ─── */
-.card-content {
-  padding: 1.25rem 1.5rem 1.5rem;
-  flex-grow: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  background: white;
+.card-location-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #ffffff;
+  background: rgba(23, 26, 32, 0.45);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  padding: 0.26rem 0.6rem;
+  border-radius: 4px;
+}
+
+.card-overlay-bottom {
+  position: relative;
+  z-index: 2;
+  padding: 1.5rem 1.35rem 1.35rem;
+  text-align: left;
+  color: #ffffff;
 }
 
 .auction-title {
-  font-size: 1.1rem;
+  font-size: 1.45rem;
   font-weight: 600;
-  color: var(--text-primary);
-  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  line-height: 1.2;
+  margin-bottom: 0.35rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
-.auction-description {
-  font-size: 0.85rem;
-  color: var(--text-light);
-  line-height: 1.55;
-  flex-grow: 1;
+.price-line {
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.92);
+  margin-bottom: 0.2rem;
 }
 
-.card-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  margin-top: 0.75rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid #f0f0f0;
+.price-line strong {
+  color: #ffffff;
+  font-weight: 600;
 }
 
-.price-col, .time-col {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+.tax-tag {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.75);
 }
 
-.time-col {
-  text-align: right;
-}
-
-.price-label {
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  color: var(--text-light);
+.time-line {
+  font-size: 0.78rem;
   font-weight: 500;
-}
-
-.price-value {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--btn-primary-bg);
-}
-
-.time-value {
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: var(--text-secondary);
+  color: rgba(255, 255, 255, 0.78);
+  margin-bottom: 1rem;
 }
 
 .time-urgent {
-  animation: urgentPulse 1s ease-in-out infinite;
+  color: #fca5a5;
+  animation: urgentPulse 1.1s ease-in-out infinite;
 }
 
 @keyframes urgentPulse {
   0%, 100% { opacity: 1; }
-  50% { opacity: 0.45; }
+  50% { opacity: 0.55; }
 }
 
-.card-cta {
-  margin-top: 1rem;
+.card-actions {
+  display: flex;
+  gap: 0.6rem;
 }
 
-.cta-text {
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--btn-primary-bg);
-  transition: letter-spacing 0.2s ease;
+.btn-card-primary,
+.btn-card-secondary {
+  flex: 1;
+  padding: 0.65rem 1rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+  text-align: center;
 }
 
-.auction-card:hover .cta-text {
-  letter-spacing: 0.5px;
+.btn-card-primary {
+  background-color: #3e6ae1;
+  color: #ffffff;
+}
+
+.btn-card-primary:hover {
+  background-color: #3457b1;
+}
+
+.btn-card-secondary {
+  background-color: #ffffff;
+  color: #171a20;
+}
+
+.btn-card-secondary:hover {
+  background-color: #f0f0f0;
+}
+
+@media (max-width: 600px) {
+  .auction-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .auction-card {
+    height: 360px;
+  }
 }
 
 /* ─── Loading skeletons ─── */
