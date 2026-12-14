@@ -73,9 +73,12 @@
       <div class="auth-visual">
         <div class="auth-visual-frame">
           <img
-            src="https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=1200&q=85"
+            :src="authShowcaseImage"
             alt="Prime Auction — Veículos Verificados"
             class="auth-car-img"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
           />
           <div class="auth-visual-caption">
             <h2>Bem-vindo de volta.</h2>
@@ -95,10 +98,35 @@
 <script setup>
 import { API_URL } from '../services/api';
 import { ref, onMounted } from 'vue';
+import axios from 'axios';
 import { useAuthStore } from '../stores/authStore';
 import { useRouter } from 'vue-router';
 import { useToastStore } from '../stores/toastStore';
+import { getDetailImageUrl } from '../utils/imageOptimizer';
 import { Zap, ShieldCheck, ArrowDownToLine, Eye, EyeOff } from '@lucide/vue';
+
+const DEFAULT_AUTH_IMAGE = 'https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=1200&q=85';
+const getCachedAuthImage = () => {
+  try {
+    return localStorage.getItem('prime_auth_image_url') || '';
+  } catch {
+    return '';
+  }
+};
+const authShowcaseImage = ref(getDetailImageUrl(getCachedAuthImage() || DEFAULT_AUTH_IMAGE));
+
+const fetchAuthShowcaseImage = async () => {
+  try {
+    const res = await axios.get(`${API_URL}/api/settings/homepage`);
+    const url = res.data?.data?.authImageUrl;
+    if (url) {
+      authShowcaseImage.value = getDetailImageUrl(url);
+      try { localStorage.setItem('prime_auth_image_url', url); } catch {}
+    }
+  } catch {
+    // keep cached or default
+  }
+};
 
 const email = ref('');
 const password = ref('');
@@ -124,6 +152,7 @@ const handleGoogleLogin = () => {
 
 // Verificar token na URL após callback do Google
 onMounted(() => {
+  fetchAuthShowcaseImage();
   const urlParams = new URLSearchParams(window.location.search);
   const token = urlParams.get('token');
   

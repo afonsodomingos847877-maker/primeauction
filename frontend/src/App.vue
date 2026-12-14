@@ -27,6 +27,34 @@
   </Transition>
 
   <footer class="app-footer">
+    <div class="footer-app-download">
+      <span class="footer-app-label">Baixe o nosso App</span>
+      <div class="footer-app-badges">
+        <a href="#" class="store-badge" aria-label="Download on the App Store">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.59.68-1.11 1.79-.97 2.84 1.04.08 2.09-.52 2.73-1.3z"/>
+          </svg>
+          <span class="store-badge-text">
+            <small>Download on the</small>
+            <strong>App Store</strong>
+          </span>
+        </a>
+
+        <a href="#" class="store-badge" aria-label="Get it on Google Play">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path fill="#4285F4" d="M3.61 1.814L13.793 12 3.61 22.186a1.77 1.77 0 0 1-.61-1.344V3.158c0-.517.224-.994.61-1.344z"/>
+            <path fill="#34A853" d="M17.256 8.537L13.793 12l3.463 3.463 3.914-2.226c.908-.516.908-1.958 0-2.474l-3.914-2.226z"/>
+            <path fill="#FBBC05" d="M3.61 22.186L13.793 12l3.463 3.463-12.164 6.916c-.537.305-1.132.238-1.482-.193z"/>
+            <path fill="#EA4335" d="M17.256 8.537L5.092 1.621c-.537-.305-1.132-.238-1.482.193L13.793 12l3.463-3.463z"/>
+          </svg>
+          <span class="store-badge-text">
+            <small>GET IT ON</small>
+            <strong>Google Play</strong>
+          </span>
+        </a>
+      </div>
+    </div>
+
     <nav class="footer-minimal-nav" aria-label="Rodapé">
       <span class="footer-copy">Prime Auction &copy; {{ new Date().getFullYear() }}</span>
       <router-link to="/auctions" class="footer-link">Leilões Activos</router-link>
@@ -127,10 +155,78 @@ main {
 .app-footer {
   background-color: #ffffff;
   color: #5c5e62;
-  padding: 2rem 1.5rem 2.25rem;
+  padding: 2.25rem 1.5rem 2.25rem;
   border-top: none;
   font-size: 0.75rem;
   margin-top: auto;
+}
+
+.footer-app-download {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.75rem;
+}
+
+.footer-app-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #171a20;
+  letter-spacing: -0.01em;
+}
+
+.dark .footer-app-label {
+  color: #f3f4f6;
+}
+
+.footer-app-badges {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.store-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background-color: #000000;
+  color: #ffffff;
+  border: 1px solid #2a2d36;
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  min-width: 146px;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.15s ease, border-color 0.2s ease;
+}
+
+.store-badge:hover {
+  background-color: #171a20;
+  border-color: #393c41;
+  transform: translateY(-1px);
+}
+
+.store-badge-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  text-align: left;
+}
+
+.store-badge-text small {
+  font-size: 0.62rem;
+  font-weight: 400;
+  opacity: 0.85;
+  letter-spacing: 0.02em;
+}
+
+.store-badge-text strong {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: -0.01em;
 }
 
 .dark .app-footer {

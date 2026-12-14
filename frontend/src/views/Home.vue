@@ -1,11 +1,8 @@
 <template>
   <div class="home-container">
-    <!-- Welcome Experience (Antigravity Interactive Wave Particles) -->
+    <!-- Welcome Experience (Minimalist Tesla Style) -->
     <Transition name="fade-welcome">
-      <div v-if="showWelcomeCard" class="antigravity-welcome-screen" @mousemove="handleMouseMove">
-        <!-- Interactive Canvas for Floating Wave Particles -->
-        <canvas ref="particleCanvasRef" class="antigravity-canvas"></canvas>
-
+      <div v-if="showWelcomeCard" class="antigravity-welcome-screen">
         <button class="antigravity-close-btn" @click="closeWelcomeCard" aria-label="Fechar">
           <X :size="20" />
         </button>
@@ -17,8 +14,8 @@
           </div>
 
           <h1 class="antigravity-title">
-            Descubra o Futuro dos <br />
-            <span class="gradient-text">Leilões em Moçambique</span>
+            Descubra o futuro dos <br />
+            <span class="gradient-text">leilões em Moçambique</span>
           </h1>
 
           <p class="antigravity-subtitle">
@@ -27,8 +24,7 @@
 
           <div class="antigravity-actions">
             <button @click="closeWelcomeCard" class="antigravity-btn-primary">
-              <Play :size="18" />
-              <span>Explorar leilões</span>
+              Explorar leilões
             </button>
             <router-link to="/register" @click="closeWelcomeCard" class="antigravity-btn-secondary">
               Criar conta grátis
@@ -42,13 +38,24 @@
     <section class="hero-section">
       <!-- Background Slides for Cross-Fade -->
       <div class="hero-bg-slides">
-        <div 
-          v-for="(imgUrl, idx) in heroImagesList" 
-          :key="idx" 
+        <div
+          v-for="(imgUrl, idx) in heroImagesList"
+          :key="`${idx}-${imgUrl}`"
           class="hero-bg-slide"
           :class="{ active: idx === activeIndex }"
-          :style="{ backgroundImage: `linear-gradient(to bottom, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.15) 60%, rgba(0,0,0,0.55) 100%), url(${imgUrl})` }"
-        ></div>
+        >
+          <img
+            :src="imgUrl"
+            :alt="heroTitle || 'Prime Auction'"
+            class="hero-bg-img"
+            :loading="idx === 0 ? 'eager' : 'lazy'"
+            :fetchpriority="idx === 0 ? 'high' : 'low'"
+            decoding="async"
+            @load="idx === 0 && (heroLoading = false)"
+            @error="idx === 0 && (heroLoading = false)"
+          />
+          <div class="hero-bg-scrim"></div>
+        </div>
       </div>
 
       <!-- Hero image loading spinner -->
@@ -252,47 +259,62 @@
       </div>
     </section>
 
-    <!-- Bring Your Car to Branch Section -->
-    <section v-reveal class="branch-section" id="branch-section">
+    <!-- Bring Your Car to Branch Section (Expandable on Click) -->
+    <section v-reveal class="branch-toggle-section" id="branch-section">
       <div class="container">
-        <div class="branch-content">
-          <div class="branch-text">
-            <h2 class="branch-title">Traga o Seu Carro para uma Filial Prime Auction</h2>
-            <p class="branch-description">Obtenha uma oferta em dinheiro imediata ou consigne o seu veículo para leilão. Avaliação profissional e processamento rápido.</p>
-            <div class="branch-features">
-              <div class="branch-feature-item">
-                <div class="branch-feature-icon">
-                  <MapPin :size="22" />
-                </div>
-                <h4>Múltiplas localizações</h4>
-                <p>Filiais em todo Moçambique</p>
-              </div>
-              <div class="branch-feature-item">
-                <div class="branch-feature-icon">
-                  <ClipboardCheck :size="22" />
-                </div>
-                <h4>Avaliação gratuita</h4>
-                <p>Avaliação profissional sem custo</p>
-              </div>
-              <div class="branch-feature-item">
-                <div class="branch-feature-icon">
-                  <Banknote :size="22" />
-                </div>
-                <h4>Dinheiro imediato</h4>
-                <p>Receba no local se aceitar</p>
-              </div>
-            </div>
-            <router-link to="/vender" class="btn btn-branch-primary">
-              Agendar avaliação
-            </router-link>
+        <div class="branch-toggle-bar" @click="showBranchSection = !showBranchSection" role="button" tabindex="0" @keydown.enter.prevent="showBranchSection = !showBranchSection" :aria-expanded="showBranchSection">
+          <div class="branch-toggle-text">
+            <strong>Traga o seu carro para uma filial</strong>
+            <span>Avaliação gratuita presencial e oferta imediata em todo Moçambique.</span>
           </div>
-          <div class="branch-image">
-            <div class="branch-placeholder">
-              <Car :size="72" :stroke-width="1.25" class="branch-car-icon" />
-              <p>Traga o seu veículo</p>
-            </div>
-          </div>
+          <button type="button" class="btn-branch-toggle" :class="{ open: showBranchSection }">
+            <span>{{ showBranchSection ? 'Fechar' : 'Saber mais' }}</span>
+            <ChevronRight :size="16" class="branch-toggle-icon" />
+          </button>
         </div>
+
+        <Transition name="branch-expand">
+          <div v-if="showBranchSection" class="branch-expand-panel">
+            <div class="branch-content">
+              <div class="branch-text">
+                <h2 class="branch-title">Traga o Seu Carro para uma Filial Prime Auction</h2>
+                <p class="branch-description">Obtenha uma oferta em dinheiro imediata ou consigne o seu veículo para leilão. Avaliação profissional e processamento rápido.</p>
+                <div class="branch-features">
+                  <div class="branch-feature-item">
+                    <div class="branch-feature-icon">
+                      <MapPin :size="22" />
+                    </div>
+                    <h4>Múltiplas localizações</h4>
+                    <p>Filiais em todo Moçambique</p>
+                  </div>
+                  <div class="branch-feature-item">
+                    <div class="branch-feature-icon">
+                      <ClipboardCheck :size="22" />
+                    </div>
+                    <h4>Avaliação gratuita</h4>
+                    <p>Avaliação profissional sem custo</p>
+                  </div>
+                  <div class="branch-feature-item">
+                    <div class="branch-feature-icon">
+                      <Banknote :size="22" />
+                    </div>
+                    <h4>Dinheiro imediato</h4>
+                    <p>Receba no local se aceitar</p>
+                  </div>
+                </div>
+                <router-link to="/vender" class="btn btn-branch-primary">
+                  Agendar avaliação
+                </router-link>
+              </div>
+              <div class="branch-image">
+                <div class="branch-placeholder">
+                  <Car :size="72" :stroke-width="1.25" class="branch-car-icon" />
+                  <p>Traga o seu veículo</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </Transition>
       </div>
     </section>
 
@@ -726,6 +748,7 @@ const toastStore = useToastStore();
 const authStore = useAuthStore();
 
 const showWelcomeCard = ref(false);
+const showBranchSection = ref(false);
 let welcomeTimeoutId = null;
 const particleCanvasRef = ref(null);
 let animationFrameId = null;
@@ -894,13 +917,31 @@ const handleNewsletterSubscribe = async () => {
   }
 };
 
-// Homepage customizable settings
-const heroTitle = ref('Prime Auctions');
-const heroSubtitle = ref('Leilões Exclusivos. Preços Competitivos. Totalmente Online.');
+// Homepage customizable settings (hydrated from localStorage for instant paint)
+const HERO_CACHE_KEY = 'prime_hero_cache_v1';
+const readHeroCache = () => {
+  try {
+    const raw = localStorage.getItem(HERO_CACHE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+};
+const writeHeroCache = (payload) => {
+  try {
+    localStorage.setItem(HERO_CACHE_KEY, JSON.stringify(payload));
+  } catch {
+    // ignore quota/private mode errors
+  }
+};
+
+const cachedHero = readHeroCache();
+const heroTitle = ref(cachedHero?.heroTitle || 'Prime Auctions');
+const heroSubtitle = ref(cachedHero?.heroSubtitle || 'Leilões Exclusivos. Preços Competitivos. Totalmente Online.');
 // Fallback image used only when no banners are configured in Admin
 const heroImage = ref('');
-const heroImageUrls = ref([]);
-const heroMobileImageUrls = ref([]);
+const heroImageUrls = ref(Array.isArray(cachedHero?.heroImageUrls) ? cachedHero.heroImageUrls : []);
+const heroMobileImageUrls = ref(Array.isArray(cachedHero?.heroMobileImageUrls) ? cachedHero.heroMobileImageUrls : []);
 
 // Partners list and settings
 const partners = ref([]);
@@ -1170,35 +1211,32 @@ const getCountdownText = (targetDateString) => {
   return `${minutes}m ${seconds}s`;
 };
 
-// Hero Slideshow
+// Hero Slideshow (optimized via Cloudinary f_auto,q_auto)
 const heroImagesList = computed(() => {
   if (isMobileViewport.value && heroMobileImageUrls.value.length > 0) {
-    return heroMobileImageUrls.value;
+    return heroMobileImageUrls.value.map((u) => optimizeImageUrl(u, { width: 900 }));
   }
   if (heroImageUrls.value.length > 0) {
-    return heroImageUrls.value;
+    return heroImageUrls.value.map((u) => getBannerImageUrl(u));
   }
-  return heroImage.value ? [heroImage.value] : [];
+  return heroImage.value ? [getBannerImageUrl(heroImage.value)] : [];
 });
 
-const heroLoading = ref(true);
+const heroLoading = ref(heroImagesList.value.length === 0);
 
-// Preload hero images; spinner until the first one is ready
+// Safety fallback so hero spinner never hangs on slow networks
 watch(heroImagesList, (list) => {
   if (!list || list.length === 0) {
     heroLoading.value = false;
     return;
   }
-  heroLoading.value = true;
-  // Preload all slides so slideshow transitions are smooth
-  list.forEach((url) => {
-    const img = new Image();
-    img.src = url;
-  });
-  const first = new Image();
-  first.onload = () => { heroLoading.value = false; };
-  first.onerror = () => { heroLoading.value = false; };
-  first.src = list[0];
+  // Preload only the 2nd slide gently after mount (1st is already eager/fetchpriority="high")
+  if (list.length > 1 && typeof window !== 'undefined') {
+    setTimeout(() => {
+      const nextImg = new Image();
+      nextImg.src = list[1];
+    }, 800);
+  }
 }, { immediate: true });
 
 const restartSlideshow = () => {
@@ -1389,6 +1427,12 @@ const fetchHeroBanners = async () => {
         heroMobileImageUrls.value = data.heroMobileImageUrls;
       }
       if (heroImageUrls.value.length > 0) {
+        writeHeroCache({
+          heroTitle: data.heroTitle || heroTitle.value,
+          heroSubtitle: data.heroSubtitle || heroSubtitle.value,
+          heroImageUrls: heroImageUrls.value,
+          heroMobileImageUrls: heroMobileImageUrls.value
+        });
         restartSlideshow();
         return;
       }
@@ -1405,6 +1449,12 @@ const fetchHeroBanners = async () => {
         heroMobileImageUrls.value = data.mobileUrls;
       }
       if (heroImageUrls.value.length > 0) {
+        writeHeroCache({
+          heroTitle: heroTitle.value,
+          heroSubtitle: heroSubtitle.value,
+          heroImageUrls: heroImageUrls.value,
+          heroMobileImageUrls: heroMobileImageUrls.value
+        });
         restartSlideshow();
       }
     }
@@ -1491,14 +1541,28 @@ onUnmounted(() => {
   left: 0;
   width: 100%;
   height: 100%;
-  background-size: cover;
-  background-position: center;
   opacity: 0;
-  transition: opacity 1.5s ease-in-out;
+  transition: opacity 1.2s ease-in-out;
+  overflow: hidden;
 }
 
 .hero-bg-slide.active {
   opacity: 1;
+}
+
+.hero-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.hero-bg-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.32) 0%, rgba(0,0,0,0.12) 55%, rgba(0,0,0,0.52) 100%);
+  pointer-events: none;
 }
 
 .hero-loading-overlay {
@@ -2049,6 +2113,142 @@ onUnmounted(() => {
 
   .sell-feature {
     min-width: auto;
+  }
+}
+
+/* ─── Expandable Branch Section (Minimal Tesla Trigger + Dynamic Panel) ─── */
+.branch-toggle-section {
+  background-color: #ffffff;
+  padding: 2rem 1.5rem;
+  border-bottom: 1px solid #e2e4e8;
+}
+
+.dark .branch-toggle-section {
+  background-color: #0d0f12;
+  border-bottom-color: #1f2937;
+}
+
+.branch-toggle-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.35rem 1.75rem;
+  background: #f4f4f4;
+  border: 1px solid #e2e4e8;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.branch-toggle-bar:hover {
+  background: #ededed;
+  border-color: #cfd2d8;
+}
+
+.dark .branch-toggle-bar {
+  background: #161b22;
+  border-color: #30363d;
+}
+
+.dark .branch-toggle-bar:hover {
+  background: #1c222b;
+  border-color: #484f58;
+}
+
+.branch-toggle-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  text-align: left;
+}
+
+.branch-toggle-text strong {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #171a20;
+  letter-spacing: -0.015em;
+}
+
+.dark .branch-toggle-text strong {
+  color: #f3f4f6;
+}
+
+.branch-toggle-text span {
+  font-size: 0.875rem;
+  color: #5c5e62;
+}
+
+.dark .branch-toggle-text span {
+  color: #9ca3af;
+}
+
+.btn-branch-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.65rem 1.25rem;
+  background: #171a20;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease;
+}
+
+.btn-branch-toggle:hover {
+  background: #3e6ae1;
+}
+
+.dark .btn-branch-toggle {
+  background: #3e6ae1;
+}
+
+.branch-toggle-icon {
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-branch-toggle.open .branch-toggle-icon {
+  transform: rotate(90deg);
+}
+
+.branch-expand-panel {
+  margin-top: 1rem;
+  background-color: #171a20;
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 2.75rem 2.25rem;
+  overflow: hidden;
+}
+
+.branch-expand-enter-active,
+.branch-expand-leave-active {
+  transition: opacity 0.32s cubic-bezier(0.16, 1, 0.3, 1), transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.branch-expand-enter-from,
+.branch-expand-leave-to {
+  opacity: 0;
+  transform: translateY(-12px);
+}
+
+@media (max-width: 640px) {
+  .branch-toggle-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.25rem;
+  }
+
+  .btn-branch-toggle {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .branch-expand-panel {
+    padding: 2rem 1.25rem;
   }
 }
 
@@ -3417,7 +3617,7 @@ onUnmounted(() => {
   }
 }
 
-/* ── Antigravity Welcome Experience (Fluid Waves, No Box) ── */
+/* ── Minimalist Tesla-Style Welcome Screen ── */
 .antigravity-welcome-screen {
   position: fixed;
   inset: 0;
@@ -3426,28 +3626,21 @@ onUnmounted(() => {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.96) 0%, rgba(248, 250, 252, 0.98) 100%);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: #ffffff;
 }
 
 .dark .antigravity-welcome-screen {
-  background: radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 0.96) 0%, rgba(3, 7, 18, 0.98) 100%);
+  background: #0d0f12;
 }
 
 .antigravity-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 1;
+  display: none;
 }
 
 .antigravity-content {
   position: relative;
   z-index: 2;
-  max-width: 820px;
+  max-width: 680px;
   width: 90%;
   margin: 0 auto;
   text-align: center;
@@ -3455,31 +3648,30 @@ onUnmounted(() => {
   flex-direction: column;
   align-items: center;
   padding: 2rem 1.5rem;
-  pointer-events: auto;
 }
 
 .antigravity-pill-badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  background: rgba(255, 255, 255, 0.7);
-  border: 1px solid rgba(226, 232, 240, 0.8);
-  padding: 0.45rem 1.15rem;
-  border-radius: 9999px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #1e293b;
-  margin-bottom: 2rem;
-  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
-  backdrop-filter: blur(10px);
-  animation: floatBadge 4s ease-in-out infinite;
+  gap: 0.55rem;
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5c5e62;
+  margin-bottom: 1.75rem;
+  box-shadow: none;
+  animation: none;
 }
 
 .dark .antigravity-pill-badge {
-  background: rgba(30, 41, 59, 0.7);
-  border-color: rgba(51, 65, 85, 0.8);
-  color: #f1f5f9;
-  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.3);
+  background: transparent;
+  border: none;
+  color: #9ca3af;
+  box-shadow: none;
 }
 
 .antigravity-logo {
@@ -3489,118 +3681,121 @@ onUnmounted(() => {
 }
 
 .antigravity-title {
-  font-size: clamp(2.2rem, 5.5vw, 4.2rem);
-  font-weight: 800;
+  font-size: clamp(2rem, 4.8vw, 3.35rem);
+  font-weight: 600;
   line-height: 1.12;
-  letter-spacing: -0.035em;
-  color: #0f172a;
-  margin-bottom: 1.4rem;
+  letter-spacing: -0.03em;
+  color: #171a20;
+  margin-bottom: 1.15rem;
 }
 
 .dark .antigravity-title {
-  color: #f8fafc;
+  color: #f3f4f6;
 }
 
 .antigravity-title .gradient-text {
-  background: linear-gradient(135deg, #1d4ed8 0%, #06b6d4 50%, #4338ca 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  background: none;
+  -webkit-background-clip: initial;
+  -webkit-text-fill-color: currentColor;
+  color: inherit;
 }
 
 .antigravity-subtitle {
-  font-size: clamp(1rem, 2vw, 1.25rem);
-  color: #64748b;
+  font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+  color: #5c5e62;
   line-height: 1.6;
-  max-width: 580px;
-  margin: 0 auto 2.5rem;
+  max-width: 500px;
+  margin: 0 auto 2.25rem;
   font-weight: 400;
 }
 
 .dark .antigravity-subtitle {
-  color: #94a3b8;
+  color: #9ca3af;
 }
 
 .antigravity-actions {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 1rem;
+  gap: 0.75rem;
   flex-wrap: wrap;
 }
 
 .antigravity-btn-primary {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  background: #0f172a;
+  justify-content: center;
+  background: #3e6ae1;
   color: #ffffff;
-  padding: 0.95rem 2rem;
-  border-radius: 9999px;
-  font-size: 1.02rem;
-  font-weight: 600;
-  border: 1px solid #1e293b;
+  min-width: 200px;
+  padding: 0.78rem 1.75rem;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border: none;
   cursor: pointer;
-  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.3);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: none;
+  transition: background-color 0.2s ease;
 }
 
 .dark .antigravity-btn-primary {
-  background: #ffffff;
-  color: #0f172a;
-  border-color: #e2e8f0;
-  box-shadow: 0 10px 25px -5px rgba(255, 255, 255, 0.2);
+  background: #3e6ae1;
+  color: #ffffff;
+  border: none;
+  box-shadow: none;
 }
 
 .antigravity-btn-primary:hover {
-  transform: translateY(-2px) scale(1.02);
-  box-shadow: 0 16px 32px -6px rgba(15, 23, 42, 0.4);
+  background: #3457b1;
+  transform: none;
+  box-shadow: none;
 }
 
 .antigravity-btn-secondary {
   display: inline-flex;
   align-items: center;
-  padding: 0.95rem 2rem;
-  border-radius: 9999px;
-  font-size: 1.02rem;
-  font-weight: 600;
-  background: rgba(255, 255, 255, 0.8);
-  color: #334155;
-  border: 1px solid rgba(203, 213, 225, 0.8);
-  backdrop-filter: blur(10px);
+  justify-content: center;
+  min-width: 200px;
+  padding: 0.78rem 1.75rem;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  background: #f4f4f4;
+  color: #171a20;
+  border: none;
   cursor: pointer;
   text-decoration: none;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background-color 0.2s ease;
 }
 
 .dark .antigravity-btn-secondary {
-  background: rgba(30, 41, 59, 0.7);
-  color: #e2e8f0;
-  border-color: rgba(71, 85, 105, 0.7);
+  background: #1f242d;
+  color: #f3f4f6;
+  border: 1px solid #30363d;
 }
 
 .antigravity-btn-secondary:hover {
-  background: rgba(241, 245, 249, 1);
-  transform: translateY(-2px);
-  color: #0f172a;
+  background: #e8e8e8;
+  transform: none;
+  color: #171a20;
 }
 
 .antigravity-close-btn {
   position: absolute;
-  top: 2rem;
-  right: 2.2rem;
+  top: 1.5rem;
+  right: 1.75rem;
   z-index: 10;
-  background: rgba(255, 255, 255, 0.7);
-  border: 1px solid rgba(226, 232, 240, 0.8);
-  color: #64748b;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
+  background: transparent;
+  border: 1px solid #e2e4e8;
+  color: #393c41;
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  backdrop-filter: blur(8px);
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .dark .antigravity-close-btn {

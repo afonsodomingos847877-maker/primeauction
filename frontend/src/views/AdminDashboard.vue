@@ -1334,6 +1334,47 @@
                 </div>
               </div>
 
+              <!-- Auth Showcase Image (Login & Registo) -->
+              <div class="form-group" style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid #e5e7eb;">
+                <label class="form-label" style="font-weight: 600;">Imagem de Destaque (Login &amp; Registo)</label>
+                <p style="font-size: 0.78rem; color: #5c5e62; margin-bottom: 0.65rem;">
+                  Esta imagem aparece ao lado do formulário nas páginas de Entrar e Criar Conta (ex: Lexus).
+                </p>
+                <div style="display: flex; gap: 0.5rem; margin-bottom: 0.6rem;">
+                  <input
+                    type="url"
+                    v-model="homepageForm.authImageUrl"
+                    class="form-input"
+                    placeholder="https://... (URL da imagem do Lexus)"
+                    style="margin-bottom: 0;"
+                  />
+                  <button
+                    v-if="homepageForm.authImageUrl"
+                    type="button"
+                    class="btn"
+                    @click="homepageForm.authImageUrl = ''"
+                    style="flex-shrink: 0; padding: 0 0.85rem; height: 42px; background-color: #f4f4f4; color: #171a20; border: 1px solid #e2e4e8; font-size: 0.75rem; font-weight: 500;"
+                  >
+                    Limpar
+                  </button>
+                </div>
+                <div class="upload-dropzone-wrapper" style="margin-bottom: 0.65rem;">
+                  <div class="upload-dropzone" @click="triggerAuthImageUpload" title="Clique para carregar a imagem de Login/Registo">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5">
+                      <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                      <circle cx="8.5" cy="8.5" r="1.5"/>
+                      <polyline points="21 15 16 10 5 21"/>
+                    </svg>
+                    <span style="font-size: 0.8rem;">{{ uploadingAuthImage ? 'A enviar...' : 'Carregar imagem (Login & Registo)' }}</span>
+                    <input type="file" ref="authImageInput" accept="image/*" style="display: none" @change="handleAuthImageUpload" />
+                  </div>
+                </div>
+                <div v-if="homepageForm.authImageUrl" class="thumb-wrapper" style="max-width: 240px; aspect-ratio: 16/10; height: auto; border-radius: 6px; overflow: hidden; border: 1px solid #e2e4e8; position: relative;">
+                  <img :src="homepageForm.authImageUrl" class="thumb-img" style="height: 100%; width: 100%; object-fit: cover;" alt="Imagem Login/Registo" />
+                  <button type="button" class="btn-remove-thumb" @click="homepageForm.authImageUrl = ''" title="Remover">×</button>
+                </div>
+              </div>
+
               <button class="btn btn-primary btn-pill" @click="saveHomepageSettings" :disabled="savingHomepage">
                 <span v-if="savingHomepage" class="btn-spinner"></span>
                 <Save v-if="!savingHomepage" :size="15" style="vertical-align:-2px" /> {{ savingHomepage ? 'A guardar...' : 'Guardar Configurações da Home' }}
@@ -2406,8 +2447,10 @@ const clearAuctionFilters = () => {
 
 // ── Homepage Settings ──
 const defaultHeroImage = '';
-const homepageForm = ref({ heroTitle: '', heroSubtitle: '', heroImageUrl: '', heroImageUrls: [], heroMobileImageUrls: [] });
+const homepageForm = ref({ heroTitle: '', heroSubtitle: '', heroImageUrl: '', heroImageUrls: [], heroMobileImageUrls: [], authImageUrl: '' });
 const manualHeroImageUrl = ref('');
+const uploadingAuthImage = ref(false);
+const authImageInput = ref(null);
 const manualHeroMobileImageUrl = ref('');
 const savingHomepage = ref(false);
 const uploadingHeroImage = ref(false);
@@ -3800,7 +3843,8 @@ onMounted(async () => {
         heroSubtitle: d.heroSubtitle || '',
         heroImageUrl: d.heroImageUrl || '',
         heroImageUrls: d.heroImageUrls || [],
-        heroMobileImageUrls: d.heroMobileImageUrls || []
+        heroMobileImageUrls: d.heroMobileImageUrls || [],
+        authImageUrl: d.authImageUrl || ''
       };
     }
   } catch (err) {
@@ -4438,6 +4482,34 @@ const removeHeroMobileImage = (index) => {
   homepageForm.value.heroMobileImageUrls.splice(index, 1);
 };
 
+const triggerAuthImageUpload = () => {
+  authImageInput.value?.click();
+};
+
+const handleAuthImageUpload = async (e) => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+
+  const formData = new FormData();
+  formData.append('images', file);
+
+  uploadingAuthImage.value = true;
+  try {
+    const res = await axios.post(`${apiUrl}/api/auctions/upload-images`, formData, {
+      headers: { Authorization: `Bearer ${authStore.token}`, 'Content-Type': 'multipart/form-data' }
+    });
+    if (res.data.success && res.data.imageUrls?.length > 0) {
+      homepageForm.value.authImageUrl = res.data.imageUrls[0];
+      showAlert('Imagem de Login/Registo carregada! Clique em Guardar.');
+    }
+  } catch (err) {
+    showAlert('Erro ao carregar imagem: ' + (err.response?.data?.error || err.message), 'error');
+  } finally {
+    uploadingAuthImage.value = false;
+    if (authImageInput.value) authImageInput.value.value = '';
+  }
+};
+
 const saveHomepageSettings = async () => {
   savingHomepage.value = true;
   try {
@@ -4446,8 +4518,24 @@ const saveHomepageSettings = async () => {
       heroSubtitle: homepageForm.value.heroSubtitle,
       heroImageUrl: homepageForm.value.heroImageUrl,
       heroImageUrls: homepageForm.value.heroImageUrls,
-      heroMobileImageUrls: homepageForm.value.heroMobileImageUrls
+      heroMobileImageUrls: homepageForm.value.heroMobileImageUrls,
+      authImageUrl: homepageForm.value.authImageUrl
     }, { headers: { Authorization: `Bearer ${authStore.token}` } });
+    try {
+      if (homepageForm.value.authImageUrl) {
+        localStorage.setItem('prime_auth_image_url', homepageForm.value.authImageUrl);
+      } else {
+        localStorage.removeItem('prime_auth_image_url');
+      }
+      localStorage.setItem('prime_hero_cache_v1', JSON.stringify({
+        heroTitle: homepageForm.value.heroTitle,
+        heroSubtitle: homepageForm.value.heroSubtitle,
+        heroImageUrls: homepageForm.value.heroImageUrls,
+        heroMobileImageUrls: homepageForm.value.heroMobileImageUrls
+      }));
+    } catch {
+      // ignore storage errors
+    }
     showAlert('Configurações da página inicial guardadas com sucesso!');
   } catch (err) {
     showAlert('Erro ao guardar: ' + (err.response?.data?.error || err.message), 'error');
