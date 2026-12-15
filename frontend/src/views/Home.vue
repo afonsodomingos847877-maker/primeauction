@@ -73,6 +73,21 @@
         <router-link to="/register" class="btn btn-secondary btn-pill hero-btn">Criar conta grátis</router-link>
       </div>
 
+      <!-- Hero Lexus Color Switcher -->
+      <div class="hero-color-dots" role="group" aria-label="Escolher cor do Lexus">
+        <button
+          v-for="(slide, idx) in heroLexusSlides"
+          :key="slide.id"
+          type="button"
+          class="hero-color-dot"
+          :class="{ active: activeIndex === idx }"
+          :style="{ backgroundColor: slide.hex }"
+          :title="slide.label"
+          :aria-label="`Cor ${slide.label}`"
+          @click="selectHeroColor(idx)"
+        ></button>
+      </div>
+
       <!-- Floating Ribbon Bar at the bottom of Hero -->
       <div class="hero-floating-ribbon animate-fade-in">
         <div class="ribbon-item">
@@ -1204,41 +1219,44 @@ const getCountdownText = (targetDateString) => {
   return `${minutes}m ${seconds}s`;
 };
 
-// Hero Slideshow (optimized via Cloudinary f_auto,q_auto)
-const heroImagesList = computed(() => {
-  if (isMobileViewport.value && heroMobileImageUrls.value.length > 0) {
-    return heroMobileImageUrls.value.map((u) => optimizeImageUrl(u, { width: 900 }));
-  }
-  if (heroImageUrls.value.length > 0) {
-    return heroImageUrls.value.map((u) => getBannerImageUrl(u));
-  }
-  return heroImage.value ? [getBannerImageUrl(heroImage.value)] : [];
-});
+// Hero Slideshow - Local Studio Lexus 4-color crossfade (instant load)
+const heroLexusSlides = [
+  { id: 'white', label: 'Branco', hex: '#ffffff', src: '/auth-lexus.jpg' },
+  { id: 'black', label: 'Preto', hex: '#171a20', src: '/auth-lexus-black.jpg' },
+  { id: 'red', label: 'Vermelho', hex: '#cc1f26', src: '/auth-lexus-red.jpg' },
+  { id: 'yellow', label: 'Amarelo', hex: '#f5c400', src: '/auth-lexus-yellow.jpg' }
+];
 
-const heroLoading = ref(heroImagesList.value.length === 0);
+const heroImagesList = computed(() => heroLexusSlides.map((s) => s.src));
 
-// Safety fallback so hero spinner never hangs on slow networks
+const heroLoading = ref(false);
+
+const selectHeroColor = (idx) => {
+  activeIndex.value = idx;
+  if (intervalId) clearInterval(intervalId);
+  intervalId = setInterval(() => {
+    activeIndex.value = (activeIndex.value + 1) % heroImagesList.value.length;
+  }, 4500);
+};
+
+// Preload other colors gently after mount for silky crossfade
 watch(heroImagesList, (list) => {
-  if (!list || list.length === 0) {
-    heroLoading.value = false;
-    return;
-  }
-  // Preload only the 2nd slide gently after mount (1st is already eager/fetchpriority="high")
-  if (list.length > 1 && typeof window !== 'undefined') {
+  if (typeof window !== 'undefined' && list.length > 1) {
     setTimeout(() => {
-      const nextImg = new Image();
-      nextImg.src = list[1];
-    }, 800);
+      list.slice(1).forEach((src) => {
+        const img = new Image();
+        img.src = src;
+      });
+    }, 300);
   }
 }, { immediate: true });
 
 const restartSlideshow = () => {
   if (intervalId) clearInterval(intervalId);
-  activeIndex.value = 0;
   if (heroImagesList.value.length > 1) {
     intervalId = setInterval(() => {
       activeIndex.value = (activeIndex.value + 1) % heroImagesList.value.length;
-    }, 5000);
+    }, 4500);
   }
 };
 
@@ -1535,12 +1553,48 @@ onUnmounted(() => {
   width: 100%;
   height: 100%;
   opacity: 0;
-  transition: opacity 1.2s ease-in-out;
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity;
   overflow: hidden;
 }
 
 .hero-bg-slide.active {
   opacity: 1;
+}
+
+.hero-color-dots {
+  position: relative;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(23, 26, 32, 0.08);
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(23, 26, 32, 0.12);
+  margin-top: 1.25rem;
+}
+
+.hero-color-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(23, 26, 32, 0.22);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.hero-color-dot:hover {
+  transform: scale(1.14);
+}
+
+.hero-color-dot.active {
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 3.5px #171a20;
+  transform: scale(1.08);
 }
 
 .hero-bg-img {
